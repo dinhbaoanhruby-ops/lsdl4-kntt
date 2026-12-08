@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Tập Công Nghệ 4</title>
+  <title>Ôn Tập Cuối Học Kì 1 - Công Nghệ Lớp 4</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -11,10 +11,10 @@
       background: #f4f6f9;
       color: #1f2937;
       margin: 0;
-      padding: 20px;
+      padding: 18px;
     }
     .wrap {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
     }
     .header {
@@ -28,10 +28,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      position: sticky;
+      top: 10px;
+      z-index: 10;
     }
     .header h1 {
       margin: 0;
-      font-size: 22px;
+      font-size: 20px;
       color: #0f766e;
     }
     .controls {
@@ -39,24 +42,21 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    select, button {
+    button {
       font-size: 15px;
-      padding: 9px 14px;
+      padding: 9px 15px;
       border-radius: 8px;
-      border: 1px solid #cbd5e1;
+      border: none;
       cursor: pointer;
+      font-weight: 600;
     }
     button.primary {
       background: #0f766e;
       color: #fff;
-      border: none;
-      font-weight: 600;
     }
     button.secondary {
       background: #e2e8f0;
       color: #0f172a;
-      border: none;
-      font-weight: 600;
     }
     .q-card {
       background: #ffffff;
@@ -65,46 +65,39 @@
       margin-bottom: 16px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
-    .topic-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #0f766e;
-      background: #ccfbf1;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
     .q-text {
       font-size: 17px;
       font-weight: 600;
       margin-bottom: 14px;
       line-height: 1.45;
     }
-    .q-img {
-      max-width: 260px;
-      max-height: 180px;
-      display: block;
-      margin: 0 0 14px 0;
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
-    }
     .options {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .options.img-grid {
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
     }
     .opt {
       border: 2px solid #e2e8f0;
       border-radius: 10px;
-      padding: 12px;
+      padding: 11px 14px;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       background: #fff;
       transition: 0.15s;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .options.img-grid .opt {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
     }
     .opt:hover {
       border-color: #0f766e;
@@ -123,8 +116,8 @@
       background: #fee2e2;
     }
     .opt img {
-      max-width: 150px;
-      max-height: 115px;
+      max-width: 175px;
+      max-height: 130px;
       object-fit: contain;
       border-radius: 6px;
     }
@@ -132,9 +125,10 @@
       background: #ffffff;
       border-radius: 12px;
       padding: 18px 22px;
-      margin-top: 18px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      font-size: 17px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-left: 6px solid #0f766e;
+      font-size: 18px;
       font-weight: 700;
       color: #0f766e;
       display: none;
@@ -144,74 +138,324 @@
 <body>
   <div class="wrap">
     <div class="header">
-      <h1>ÔN TẬP CÔNG NGHỆ 4</h1>
+      <h1>ÔN TẬP CUỐI HỌC KÌ 1 - CÔNG NGHỆ 4</h1>
       <div class="controls">
-        <select id="topicFilter" onchange="renderQuiz()">
-          <option value="all">Tất cả chủ đề</option>
-          <option value="Chủ đề 1">Chủ đề 1</option>
-          <option value="Chủ đề 2">Chủ đề 2</option>
-          <option value="Chủ đề 3">Chủ đề 3</option>
-        </select>
         <button class="secondary" onclick="restartQuiz()">Làm lại (Đảo đề)</button>
         <button class="primary" onclick="submitQuiz()">Nộp bài</button>
       </div>
     </div>
 
-    <div id="quizContainer"></div>
     <div id="resultBox" class="result-box"></div>
+    <div id="quizContainer"></div>
   </div>
 
   <script>
-    // Ảnh nằm cùng cấp congnghe4.html trên GitHub thì ghi thẳng tên file: "c23-a.jpg"
-    // Nếu đặt fixed: true ở lựa chọn (vd: "Tất cả đều đúng"), lựa chọn đó sẽ giữ nguyên vị trí
+    const IMG_XUONG_RONG = "data:image/jpeg;base64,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";
+
     const RAW_QUESTIONS = [
       {
-        topic: "Chủ đề 2",
-        q: "Chọn hình ảnh đúng tương ứng với câu hỏi 23:",
-        img: "",
+        q: "Thân cây hoa hồng thường có đặc điểm gì?",
         options: [
-          { text: "Hình A", img: "c23-a.jpg" },
-          { text: "Hình B", img: "c23-b.jpg" },
-          { text: "Hình C", img: "c23-c.jpg" },
-          { text: "Hình D", img: "c23-d.jpg" }
+          { text: "Thân rỗng, mọc dưới nước" },
+          { text: "Thân rất to, cao như cây cổ thụ" },
+          { text: "Thân có nhiều gai nhọn" },
+          { text: "Thân mọng nước, không có lá" }
         ],
-        ans: 0
+        ans: 2
       },
       {
-        topic: "Chủ đề 2",
-        q: "Chọn hình ảnh đúng tương ứng với câu hỏi 24:",
-        img: "",
+        q: "Cây cảnh nào sau đây có thân mọng nước, nhiều gai và chịu hạn tốt?",
         options: [
-          { text: "Hình A", img: "c24-a.jpg" },
-          { text: "Hình B", img: "c24-b.jpg" },
-          { text: "Hình C", img: "c24-c.jpg" },
-          { text: "Hình D", img: "c24-d.jpg" }
+          { text: "Cây vạn niên thanh" },
+          { text: "Cây xương rồng" },
+          { text: "Cây kim tiền" },
+          { text: "Cây trầu bà" }
         ],
-        ans: 0
+        ans: 1
       },
       {
-        topic: "Chủ đề 2",
-        q: "Chọn hình ảnh đúng tương ứng với câu hỏi 26:",
-        img: "",
+        q: "Loài hoa nào sau đây thường được dùng để pha trà?",
         options: [
-          { text: "Hình A", img: "c26-a.jpg" },
-          { text: "Hình B", img: "c26-b.jpg" },
-          { text: "Hình C", img: "c26-c.jpg" },
-          { text: "Hình D", img: "c26-d.jpg" }
+          { text: "Hoa mười giờ" },
+          { text: "Hoa cúc" },
+          { text: "Hoa đồng tiền" },
+          { text: "Hoa giấy" }
         ],
-        ans: 0
+        ans: 1
       },
       {
-        topic: "Chủ đề 1",
-        q: "Câu hỏi mẫu chỉ có chữ (không có ảnh):",
-        img: "",
+        q: "Vật liệu nào sau đây KHÔNG dùng làm giá thể trồng cây trong chậu?",
         options: [
-          { text: "Đáp án 1" },
-          { text: "Đáp án 2" },
-          { text: "Đáp án 3" },
-          { text: "Tất cả các ý trên đều đúng", fixed: true }
+          { text: "Đất trồng" },
+          { text: "Xơ dừa" },
+          { text: "Túi ni lông" },
+          { text: "Trấu hun" }
+        ],
+        ans: 2
+      },
+      {
+        q: "Đặc điểm nào giúp em phân biệt hoa đào và hoa mai?",
+        options: [
+          { text: "Hoa đào mọc dưới nước; hoa mai mọc trên cạn" },
+          { text: "Hoa đào có gai; hoa mai không có gai" },
+          { text: "Hoa đào nở mùa hè; hoa mai nở mùa thu" },
+          { text: "Hoa đào thường màu hồng; hoa mai thường màu vàng" }
         ],
         ans: 3
+      },
+      {
+        q: "Vì sao hoa đào, hoa mai thường được trưng bày trong dịp Tết Nguyên đán?",
+        options: [
+          { text: "Vì hoa không cần chăm sóc" },
+          { text: "Vì hoa mọc dưới nước" },
+          { text: "Vì hoa có nhiều gai" },
+          { text: "Vì hoa nở vào mùa xuân, mang ý nghĩa may mắn, sum vầy" }
+        ],
+        ans: 3
+      },
+      {
+        q: "Hành động nào thể hiện em biết bảo vệ hoa, cây cảnh nơi công cộng?",
+        options: [
+          { text: "Không giẫm lên thảm cỏ, bồn hoa" },
+          { text: "Khắc tên lên thân cây" },
+          { text: "Hái hoa trong công viên mang về nhà" },
+          { text: "Bẻ cành cây để chơi" }
+        ],
+        ans: 0
+      },
+      {
+        q: "Việc bón phân đúng cách giúp cây:",
+        options: [
+          { text: "Rụng hết lá" },
+          { text: "Không cần tưới nước" },
+          { text: "Giúp cây phát triển tốt, phát huy hiệu quả của phân bón." },
+          { text: "Chết nhanh hơn" }
+        ],
+        ans: 2
+      },
+      {
+        q: "Hùng vừa gieo hạt xong thì trời sắp mưa to. Hùng nên làm gì?",
+        options: [
+          { text: "Bới đất lên để xem hạt" },
+          { text: "Đưa chậu vào nơi có mái che để mưa không làm trôi hạt" },
+          { text: "Đổ thêm nước vào chậu" },
+          { text: "Mang chậu ra giữa sân hứng mưa" }
+        ],
+        ans: 1
+      },
+      {
+        q: "Sau khi trồng và chăm sóc cây xong, em nên làm gì?",
+        options: [
+          { text: "Để đất rơi vãi khắp nơi" },
+          { text: "Rửa sạch dụng cụ, cất đúng nơi quy định và rửa tay sạch sẽ" },
+          { text: "Không cần rửa tay, đi ăn luôn" },
+          { text: "Để dụng cụ bừa bãi" }
+        ],
+        ans: 1
+      },
+      {
+        q: "Khi trồng cây con trong chậu, nên chọn cây con như thế nào?",
+        options: [
+          { text: "Cây bị thối rễ" },
+          { text: "Cây bị gãy ngọn" },
+          { text: "Cây bị héo úa" },
+          { text: "Cây khỏe mạnh, không sâu bệnh" }
+        ],
+        ans: 3
+      },
+      {
+        q: "Đặc điểm của chậu trồng hoa và cây cảnh bằng nhựa là:",
+        options: [
+          { text: "Có nhiều kiểu dáng, kích thước và màu sắc, nhẹ, dễ thoát nước, thân thiện với môi trường." },
+          { text: "Có nhiều kiểu dáng, kích thước và màu sắc, nặng, khó thoát nước, dễ vỡ." },
+          { text: "Có nhiều kiểu dáng, kích thước và màu sắc, nhẹ, hạn chế thoát nước. Không thân thiện với môi trường." },
+          { text: "Có nhiều kiểu dáng, kích thước và màu sắc, rất nặng, dễ thoát nước." }
+        ],
+        ans: 2
+      },
+      {
+        q: "Giá thể xơ dừa, đất nung, trấu hun có đặc điểm gì?",
+        options: [
+          { text: "Có độ tơi xốp, thoáng khí, thoát nước." },
+          { text: "Có độ tơi xốp, giữ nước vừa phải." },
+          { text: "Giữ nước rất tốt." },
+          { text: "Có thể phối trộn với các loại giá thể khác." }
+        ],
+        ans: 1
+      },
+      {
+        q: "Đặc điểm của chậu trồng hoa và cây cảnh bằng gỗ là:",
+        options: [
+          { text: "Có nhiều kiểu dáng, kích thước và thường có màu của gỗ, thân thiện với môi trường." },
+          { text: "Có nhiều kiểu dáng, kích thước và thường có màu xám, tính thẩm mĩ không cao." },
+          { text: "Nhẹ, khó thoát nước, giữ ẩm kém, chịu nhiệt, chịu lạnh tốt nhưng có độ bền không cao." },
+          { text: "Có nhiều kiểu dáng, kích thước và thường có màu của gỗ, không thân thiện với môi trường." }
+        ],
+        ans: 0
+      },
+      {
+        q: "Bước 2 của công việc gieo hạt hoa, cây cảnh trong chậu là:",
+        options: [
+          { text: "Chuẩn bị vật liệu, vật dụng và dụng cụ gieo hạt." },
+          { text: "Tưới nhẹ nước (dạng phun sương) lên bề mặt giá thể." },
+          { text: "Cho giá thể vào chậu cho đến khi giá thể cách miệng chậu từ 2 cm đến 5 cm." },
+          { text: "Gieo hạt giống đã được xử lí vào chậu. Sau khi gieo cần lấp giá thể kín hạt." }
+        ],
+        ans: 2
+      },
+      {
+        q: "Khi tưới nước cho cây cảnh trong chậu, em phải:",
+        options: [
+          { text: "Cho giá thể vào chậu sao cho thấp hơn miệng chậu khoảng 2 cm – 5 cm." },
+          { text: "Tạo các hốc sát nhau trên bề mặt giá thể." },
+          { text: "Vun giá thể để giữ cố định chắc chắn gốc cây, không nén quá chặt." },
+          { text: "Dùng bình tưới cây tưới nước đủ ẩm xung quanh gốc cây." }
+        ],
+        ans: 3
+      },
+      {
+        q: "Giá thể dùng để trồng cây trong chậu là:",
+        options: [
+          { text: "Các vật làm bằng cao su." },
+          { text: "Mảnh thủy tinh nhỏ." },
+          { text: "Than bùn, xơ dừa." },
+          { text: "Mảnh gốm, sứ." }
+        ],
+        ans: 2
+      },
+      {
+        q: "Hoa phượng thường nở vào mùa nào trong năm?",
+        options: [
+          { text: "Mùa xuân." },
+          { text: "Mùa hè." },
+          { text: "Mùa thu." },
+          { text: "Mùa đông." }
+        ],
+        ans: 1
+      },
+      {
+        q: "Đâu là dụng cụ dùng để trồng hoa, cây cảnh trong chậu?",
+        options: [
+          { text: "Bón phân." },
+          { text: "Tỉa, giặm." },
+          { text: "Xẻng nhỏ." },
+          { text: "Tưới, tiêu nước." }
+        ],
+        ans: 2
+      },
+      {
+        q: "Vật liệu, dụng cụ dùng để tưới nước khi gieo hạt, trồng cây hoa trong chậu là gì?",
+        options: [
+          { text: "Chậu trồng có lỗ thoát nước." },
+          { text: "Bình tưới cây." },
+          { text: "Giá thể." },
+          { text: "Xẻng nhỏ." }
+        ],
+        ans: 1
+      },
+      {
+        q: "Đặc điểm của giá thể đất mùn, than bùn, rơm mục, mùn cưa là:",
+        options: [
+          { text: "Giá thể giữ nước tốt." },
+          { text: "Giá thể có độ tơi xốp, giữ nước vừa phải." },
+          { text: "Giá thể có độ tơi xốp, thoáng khí, thoát nước." },
+          { text: "Giá thể không tơi xốp, thoát nước." }
+        ],
+        ans: 0
+      },
+      {
+        q: "Đâu là công việc chăm sóc hoa, cây cảnh trong chậu?",
+        options: [
+          { text: "Bón phân." },
+          { text: "Găng tay." },
+          { text: "Kéo cắt cành." },
+          { text: "Rơm mục." }
+        ],
+        ans: 0
+      },
+      {
+        q: "Hình ảnh dưới đây nói về công việc bón phân chăm sóc hoa, cây cảnh trong chậu?",
+        hasImages: true,
+        options: [
+          { img: "c23-a.jpg" },
+          { img: "c23-b.jpg" },
+          { img: "c23-c.jpg" },
+          { img: "c23-d.jpg" }
+        ],
+        ans: 3
+      },
+      {
+        q: "Đâu là hình ảnh hoa sen trong các hình dưới đây?",
+        hasImages: true,
+        options: [
+          { img: "c24-a.jpg" },
+          { img: "c24-b.jpg" },
+          { img: "c24-c.jpg" },
+          { img: "c24-d.jpg" }
+        ],
+        ans: 2
+      },
+      {
+        q: "Dụng cụ dùng để trồng hoa và cây cảnh trong chậu?",
+        options: [
+          { text: "Xẻng, bình tưới nước." },
+          { text: "Rơm mục, trấu hun." },
+          { text: "Than bùn, xơ dừa." },
+          { text: "Hỗn hợp, đất nung." }
+        ],
+        ans: 0
+      },
+      {
+        q: "Hình ảnh dưới đây nói về công việc tưới nước cho hoa, cây cảnh trong chậu?",
+        hasImages: true,
+        options: [
+          { img: "c26-a.jpg" },
+          { img: "c26-b.jpg" },
+          { img: "c26-c.jpg" },
+          { img: "c26-d.jpg" }
+        ],
+        ans: 0
+      },
+      {
+        q: "Đâu là dụng cụ dùng để trồng hoa, cây cảnh trong chậu?",
+        options: [
+          { text: "Chĩa ba." },
+          { text: "Mùn cưa." },
+          { text: "Than bùn, xơ dừa." },
+          { text: "Vỏ trấu." }
+        ],
+        ans: 0
+      },
+      {
+        q: "Đâu là cây cảnh trong các hình dưới đây?",
+        hasImages: true,
+        options: [
+          { img: "c24-a.jpg" },
+          { img: IMG_XUONG_RONG },
+          { img: "c24-b.jpg" },
+          { img: "c24-d.jpg" }
+        ],
+        ans: 1
+      },
+      {
+        q: "Hoa mai thường nở vào mùa nào trong năm?",
+        options: [
+          { text: "Mùa xuân." },
+          { text: "Mùa hè." },
+          { text: "Mùa thu." },
+          { text: "Mùa đông." }
+        ],
+        ans: 0
+      },
+      {
+        q: "Đâu là công việc chăm sóc hoa, cây cảnh trong chậu?",
+        options: [
+          { text: "Gieo hạt." },
+          { text: "Làm cỏ, vun xới." },
+          { text: "Chuẩn bị vật liệu." },
+          { text: "Trồng cây con vào chậu." }
+        ],
+        ans: 1
       }
     ];
 
@@ -230,7 +474,14 @@
     function isFixedOption(opt) {
       if (opt.fixed) return true;
       const t = (opt.text || "").toLowerCase().trim();
-      return t.startsWith("cả ") || t.startsWith("tất cả");
+      return (
+        t.startsWith("cả ") ||
+        t.startsWith("tất cả") ||
+        t.includes("cả a, b") ||
+        t.includes("cả a và b") ||
+        t.includes("tất cả đều đúng") ||
+        t.includes("tất cả các ý")
+      );
     }
 
     function shuffleOptionsKeepingFixed(options, correctIdx) {
@@ -249,24 +500,16 @@
     }
 
     function buildSessionQuestions() {
-      const selectedTopic = document.getElementById("topicFilter").value;
-      const filtered = selectedTopic === "all"
-        ? RAW_QUESTIONS
-        : RAW_QUESTIONS.filter(item => item.topic === selectedTopic);
-
-      const shuffledQs = shuffleArray(filtered).map((qItem, qIdx) => {
+      activeQuestions = shuffleArray(RAW_QUESTIONS).map((qItem, qIdx) => {
         const { shuffledOptions, newAns } = shuffleOptionsKeepingFixed(qItem.options, qItem.ans);
         return {
           uid: qIdx,
-          topic: qItem.topic,
           q: qItem.q,
-          img: qItem.img || "",
+          hasImages: !!qItem.hasImages,
           options: shuffledOptions,
           ans: newAns
         };
       });
-
-      activeQuestions = shuffledQs;
       userAnswers = {};
       document.getElementById("resultBox").style.display = "none";
     }
@@ -276,22 +519,18 @@
       const container = document.getElementById("quizContainer");
       container.innerHTML = "";
 
+      const labels = ["A", "B", "C", "D", "E"];
       activeQuestions.forEach((item, index) => {
         const card = document.createElement("div");
         card.className = "q-card";
 
-        let html = `<div class="topic-tag">${item.topic}</div>`;
-        html += `<div class="q-text">Câu ${index + 1}: ${item.q}</div>`;
-        if (item.img) {
-          html += `<img class="q-img" src="${item.img}" alt="Hình minh họa" />`;
-        }
+        let html = `<div class="q-text">Câu ${index + 1}: ${item.q}</div>`;
+        html += `<div class="options ${item.hasImages ? "img-grid" : ""}" id="opts-${item.uid}">`;
 
-        html += `<div class="options" id="opts-${item.uid}">`;
-        const labels = ["A", "B", "C", "D", "E"];
         item.options.forEach((opt, optIdx) => {
           html += `
             <div class="opt" id="opt-${item.uid}-${optIdx}" onclick="selectOpt(${item.uid}, ${optIdx})">
-              ${opt.img ? `<img src="${opt.img}" alt="${opt.text || "Đáp án"}" />` : ""}
+              ${opt.img ? `<img src="${opt.img}" alt="Hình ${labels[optIdx] || optIdx + 1}" />` : ""}
               <div><strong>${labels[optIdx] || (optIdx + 1)}.</strong> ${opt.text || ""}</div>
             </div>
           `;
@@ -307,8 +546,7 @@
       userAnswers[uid] = optIdx;
       const qObj = activeQuestions.find(x => x.uid === uid);
       qObj.options.forEach((_, idx) => {
-        const el = document.getElementById(`opt-${uid}-${idx}`);
-        el.classList.remove("selected");
+        document.getElementById(`opt-${uid}-${idx}`).classList.remove("selected");
       });
       document.getElementById(`opt-${uid}-${optIdx}`).classList.add("selected");
     }
@@ -330,9 +568,10 @@
         if (chosen === qObj.ans) correctCount++;
       });
 
+      const score10 = ((correctCount / activeQuestions.length) * 10).toFixed(1);
       const box = document.getElementById("resultBox");
       box.style.display = "block";
-      box.textContent = `Kết quả: Đúng ${correctCount}/${activeQuestions.length} câu.`;
+      box.textContent = `Kết quả: Đúng ${correctCount}/${activeQuestions.length} câu (Điểm: ${score10}/10).`;
       box.scrollIntoView({ behavior: "smooth" });
     }
 
