@@ -9,9 +9,7 @@
       --primary: #1d4ed8;
       --primary-light: #eff6ff;
       --success: #15803d;
-      --success-bg: #dcfce7;
       --danger: #b91c1c;
-      --danger-bg: #fee2e2;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
@@ -142,7 +140,7 @@
     }
 
     .q-meta {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       color: var(--muted);
       margin-bottom: 4px;
       font-weight: 600;
@@ -214,81 +212,75 @@
   </div>
 
   <script>
-    const QUESTIONS = [
+    const RAW_QUESTIONS = [
       // CHỦ ĐỀ 1
-      { id: "cd1_1", topic: "cd1", part: "Phần 1 - Câu 1", type: "mcq", q: "Thành phố Đồng Nai thuộc khu vực nào?", options: ["Trung du", "Bắc Bộ", "Trung Bộ", "Đông Nam Bộ"], ans: 3 },
-      { id: "cd1_2", topic: "cd1", part: "Phần 1 - Câu 2", type: "mcq", q: "Thành phố Đồng Nai gồm bao nhiêu đơn vị hành chính:", options: ["90 phường xã", "92 phường xã", "93 phường xã", "95 phường xã"], ans: 3 },
-      { id: "cd1_3", topic: "cd1", part: "Phần 1 - Câu 3", type: "mcq", q: "Văn Miếu Trấn Biên thuộc phường nào của Thành phố Đồng Nai?", options: ["Trấn Biên", "Hiệp Hòa", "Long Bình", "Tam Hiệp"], ans: 0 },
-      { id: "cd1_4", topic: "cd1", part: "Phần 1 - Câu 4", type: "mcq", q: "Đặc điểm khí hậu của Thành phố Đồng Nai là:", options: ["Khí hậu nhiệt đới gió mùa", "Quanh năm nóng", "Mùa mưa và khô", "Câu a và c đúng"], ans: 3 },
-      { id: "cd1_5", topic: "cd1", part: "Phần 1 - Câu 5", type: "mcq", q: "Sản phẩm thủ công mỹ nghệ chiếu lùng của dân tộc nào?", options: ["Dân tộc Kinh", "Dân tộc Khmer", "Dân tộc Chơ Ro", "Dân tộc Stiêng"], ans: 1 },
-      { id: "cd1_6", topic: "cd1", part: "Phần 1 - Câu 6", type: "mcq", q: "Khu du lịch nào sau đây thuộc Thành phố Đồng Nai?", options: ["Khu du lịch Suối Tiên", "Khu du lịch Bửu Long", "Khu du lịch Đại Nam", "Khu du lịch Thủy Châu"], ans: 1 },
-
-      { id: "cd1_7", topic: "cd1", part: "Phần 2 - Câu 1", type: "mcq", q: "Thành phố Đồng Nai có các cửa khẩu nào?", options: ["Hoa Lư, Lộc Thịnh", "Hoàng Diệu, Tân Tiến", "Cả a, b đúng", "Cả a, b sai"], ans: 2 },
-      { id: "cd1_8", topic: "cd1", part: "Phần 2 - Câu 2", type: "mcq", q: "Lễ hội Cầu Bông của dân tộc nào?", options: ["Dân tộc Kinh", "Dân tộc Tày", "Dân tộc Mông", "Dân tộc Nùng"], ans: 0 },
-      { id: "cd1_9", topic: "cd1", part: "Phần 2 - Câu 3", type: "mcq", q: "Đồng Nai có những tuyến đường giao thông nào?", options: ["Đường bộ, đường thủy", "Đường sắt", "Cả a, b sai", "Cả a, b đúng"], ans: 3 },
-      { id: "cd1_10", topic: "cd1", part: "Phần 2 - Câu 4", type: "mcq", q: "Thành phố Đồng Nai có thác nước nào?", options: ["Thác Mơ", "Thác Giang Điền", "Thác Yali", "Cả a, b đúng"], ans: 3 },
-      { id: "cd1_11", topic: "cd1", part: "Phần 2 - Câu 5", type: "mcq", q: "Loại trái cây nào nổi tiếng ở Đồng Nai?", options: ["Nhãn tiêu da bò", "Bưởi Tân Triều", "Cả a, b đúng", "Cả a, b sai"], ans: 2 },
-      { id: "cd1_12", topic: "cd1", part: "Phần 2 - Câu 6", type: "mcq", q: "Vùng nào trồng nhiều cây ăn quả nhất của Thành phố Đồng Nai?", options: ["Xuân Lộc", "Vĩnh Cửu", "Long Khánh", "Nhơn Trạch"], ans: 2 },
-
-      { id: "cd1_13", topic: "cd1", part: "Phần 3 - Câu 1", type: "mcq", q: "Đền thờ ông Nguyễn Hữu Cảnh hiện nay ở phường nào của Thành phố Đồng Nai?", options: ["Phường Tam Hiệp", "Phường Long Bình", "Phường Trảng Dài", "Phường Trấn Biên"], ans: 3 },
-      { id: "cd1_14", topic: "cd1", part: "Phần 3 - Câu 2", type: "mcq", q: "Thành phố Đồng Nai giáp ranh với các tỉnh và quốc gia nào?", options: ["Lâm Đồng, Tây Ninh", "Thành phố Hồ Chí Minh", "Vương quốc Campuchia", "Tất cả các ý trên đúng"], ans: 3 },
-      { id: "cd1_15", topic: "cd1", part: "Phần 3 - Câu 3", type: "mcq", q: "Anh hùng lao động nào thuộc Thành phố Đồng Nai?", options: ["Anh hùng Lâm Búp", "Anh hùng Võ Thị Sáu", "Anh hùng Lý Tự Trọng", "Anh hùng Núp"], ans: 0 },
-      { id: "cd1_16", topic: "cd1", part: "Phần 3 - Câu 4", type: "mcq", q: "Năm 1698, chúa Nguyễn cử Nguyễn Hữu Cảnh vào kinh lược đất Gia Định để làm gì?", options: ["Thiết lập hệ thống quản lí hành chính", "Ổn định trật tự an toàn xã hội", "Tổ chức việc khai thác đất đai", "Tất cả các ý trên đúng"], ans: 3 },
-      { id: "cd1_17", topic: "cd1", part: "Phần 3 - Câu 5", type: "mcq", q: "Nghề thủ công truyền thống nổi tiếng ở Đồng Nai là:", options: ["Thủy điện, trồng cây ăn quả", "Gốm, điêu khắc, gỗ, khai thác đá, vật liệu xây dựng…", "Trồng lúa, đánh bắt cá", "Vật liệu xây dựng, buôn bán"], ans: 1 },
-      { id: "cd1_18", topic: "cd1", part: "Phần 3 - Câu 6", type: "mcq", q: "Đồng Nai trồng những loại cây công nghiệp nào?", options: ["Cao su, điều, cà phê, sầu riêng", "Cao su, điều, mía, hồ tiêu", "Cao su, điều, cà phê, hồ tiêu", "Cao su, điều, cà phê, chè"], ans: 2 },
+      { id: "cd1_1", topic: "cd1", type: "mcq", q: "Thành phố Đồng Nai thuộc khu vực nào?", options: ["Trung du", "Bắc Bộ", "Trung Bộ", "Đông Nam Bộ"], ans: 3 },
+      { id: "cd1_2", topic: "cd1", type: "mcq", q: "Thành phố Đồng Nai gồm bao nhiêu đơn vị hành chính:", options: ["90 phường xã", "92 phường xã", "93 phường xã", "95 phường xã"], ans: 3 },
+      { id: "cd1_3", topic: "cd1", type: "mcq", q: "Văn Miếu Trấn Biên thuộc phường nào của Thành phố Đồng Nai?", options: ["Trấn Biên", "Hiệp Hòa", "Long Bình", "Tam Hiệp"], ans: 0 },
+      { id: "cd1_4", topic: "cd1", type: "mcq", q: "Đặc điểm khí hậu của Thành phố Đồng Nai là:", options: ["Khí hậu nhiệt đới gió mùa", "Quanh năm nóng", "Mùa mưa và khô", "Câu a và c đúng"], ans: 3 },
+      { id: "cd1_5", topic: "cd1", type: "mcq", q: "Sản phẩm thủ công mỹ nghệ chiếu lùng của dân tộc nào?", options: ["Dân tộc Kinh", "Dân tộc Khmer", "Dân tộc Chơ Ro", "Dân tộc Stiêng"], ans: 1 },
+      { id: "cd1_6", topic: "cd1", type: "mcq", q: "Khu du lịch nào sau đây thuộc Thành phố Đồng Nai?", options: ["Khu du lịch Suối Tiên", "Khu du lịch Bửu Long", "Khu du lịch Đại Nam", "Khu du lịch Thủy Châu"], ans: 1 },
+      { id: "cd1_7", topic: "cd1", type: "mcq", q: "Thành phố Đồng Nai có các cửa khẩu nào?", options: ["Hoa Lư, Lộc Thịnh", "Hoàng Diệu, Tân Tiến", "Cả a, b đúng", "Cả a, b sai"], ans: 2 },
+      { id: "cd1_8", topic: "cd1", type: "mcq", q: "Lễ hội Cầu Bông của dân tộc nào?", options: ["Dân tộc Kinh", "Dân tộc Tày", "Dân tộc Mông", "Dân tộc Nùng"], ans: 0 },
+      { id: "cd1_9", topic: "cd1", type: "mcq", q: "Đồng Nai có những tuyến đường giao thông nào?", options: ["Đường bộ, đường thủy", "Đường sắt", "Cả a, b sai", "Cả a, b đúng"], ans: 3 },
+      { id: "cd1_10", topic: "cd1", type: "mcq", q: "Thành phố Đồng Nai có thác nước nào?", options: ["Thác Mơ", "Thác Giang Điền", "Thác Yali", "Cả a, b đúng"], ans: 3 },
+      { id: "cd1_11", topic: "cd1", type: "mcq", q: "Loại trái cây nào nổi tiếng ở Đồng Nai?", options: ["Nhãn tiêu da bò", "Bưởi Tân Triều", "Cả a, b đúng", "Cả a, b sai"], ans: 2 },
+      { id: "cd1_12", topic: "cd1", type: "mcq", q: "Vùng nào trồng nhiều cây ăn quả nhất của Thành phố Đồng Nai?", options: ["Xuân Lộc", "Vĩnh Cửu", "Long Khánh", "Nhơn Trạch"], ans: 2 },
+      { id: "cd1_13", topic: "cd1", type: "mcq", q: "Đền thờ ông Nguyễn Hữu Cảnh hiện nay ở phường nào của Thành phố Đồng Nai?", options: ["Phường Tam Hiệp", "Phường Long Bình", "Phường Trảng Dài", "Phường Trấn Biên"], ans: 3 },
+      { id: "cd1_14", topic: "cd1", type: "mcq", q: "Thành phố Đồng Nai giáp ranh với các tỉnh và quốc gia nào?", options: ["Lâm Đồng, Tây Ninh", "Thành phố Hồ Chí Minh", "Vương quốc Campuchia", "Tất cả các ý trên đúng"], ans: 3 },
+      { id: "cd1_15", topic: "cd1", type: "mcq", q: "Anh hùng lao động nào thuộc Thành phố Đồng Nai?", options: ["Anh hùng Lâm Búp", "Anh hùng Võ Thị Sáu", "Anh hùng Lý Tự Trọng", "Anh hùng Núp"], ans: 0 },
+      { id: "cd1_16", topic: "cd1", type: "mcq", q: "Năm 1698, chúa Nguyễn cử Nguyễn Hữu Cảnh vào kinh lược đất Gia Định để làm gì?", options: ["Thiết lập hệ thống quản lí hành chính", "Ổn định trật tự an toàn xã hội", "Tổ chức việc khai thác đất đai", "Tất cả các ý trên đúng"], ans: 3 },
+      { id: "cd1_17", topic: "cd1", type: "mcq", q: "Nghề thủ công truyền thống nổi tiếng ở Đồng Nai là:", options: ["Thủy điện, trồng cây ăn quả", "Gốm, điêu khắc, gỗ, khai thác đá, vật liệu xây dựng…", "Trồng lúa, đánh bắt cá", "Vật liệu xây dựng, buôn bán"], ans: 1 },
+      { id: "cd1_18", topic: "cd1", type: "mcq", q: "Đồng Nai trồng những loại cây công nghiệp nào?", options: ["Cao su, điều, cà phê, sầu riêng", "Cao su, điều, mía, hồ tiêu", "Cao su, điều, cà phê, hồ tiêu", "Cao su, điều, cà phê, chè"], ans: 2 },
 
       // CHỦ ĐỀ 2
-      { id: "cd2_1", topic: "cd2", part: "Phần 1 - Câu 1", type: "mcq", q: "Đỉnh núi cao nhất dãy Hoàng Liên Sơn tên là:", options: ["Trường Sơn", "Phan-xi-păng", "Cả a, b đều đúng", "Cả a, b đều sai"], ans: 1 },
-      { id: "cd2_2", topic: "cd2", part: "Phần 1 - Câu 2", type: "mcq", q: "Đỉnh Phan-xi-păng nằm trên dãy núi nào?", options: ["Sông Gâm", "Trường Sơn", "Hoàng Liên Sơn", "Cả a, b đều sai"], ans: 2 },
-      { id: "cd2_3", topic: "cd2", part: "Phần 1 - Câu 3", type: "mcq", q: "Khoáng sản nào là nguồn tài nguyên phong phú trong vùng Trung du và miền núi phía Bắc?", options: ["Dầu mỏ", "Vàng", "Bạc", "Than đá"], ans: 3 },
-      { id: "cd2_4", topic: "cd2", part: "Phần 1 - Câu 4", type: "mcq", q: "Lễ hội Gầu Tào là lễ hội của dân tộc nào?", options: ["Mông", "Tày", "Thái", "Nùng"], ans: 0 },
-      { id: "cd2_5", topic: "cd2", part: "Phần 1 - Câu 5", type: "mcq", q: "Lễ hội Lồng Tồng là nghi lễ nông nghiệp của dân tộc nào?", options: ["Tày - Chăm", "Thái - Hoa", "Nùng - Tày", "Mông - Nùng"], ans: 2 },
-      { id: "cd2_6", topic: "cd2", part: "Phần 1 - Câu 6", type: "mcq", q: "Khu di tích Đền Hùng được xây dựng để tưởng nhớ công lao dựng nước của ai?", options: ["Vua Hùng", "Lạc Long Quân", "Âu Cơ", "Gióng"], ans: 0 },
-      { id: "cd2_7", topic: "cd2", part: "Phần 1 - Câu 7", type: "mcq", q: "Cột cờ Lũng Cú nằm ở tỉnh nào?", options: ["Hưng Yên", "Ninh Bình", "Hải Phòng", "Tuyên Quang"], ans: 3 },
-      { id: "cd2_8", topic: "cd2", part: "Phần 1 - Câu 8", type: "mcq", q: "Vùng Trung du và miền núi phía Bắc nổi tiếng với lễ hội nào sau đây?", options: ["Gầu Tào", "Lồng Tồng", "Cả a, b đều đúng", "Cả a, b đều sai"], ans: 2 },
-      { id: "cd2_9", topic: "cd2", part: "Phần 1 - Câu 9", type: "mcq", q: "Đỉnh Phan-xi-păng cao bao nhiêu mét?", options: ["3147", "1343", "4143", "3144"], ans: 0 },
-
-      { id: "cd2_10", topic: "cd2", part: "Phần 2 - Câu 1", type: "mcq", q: "Lễ Giỗ Tổ Hùng Vương được tổ chức vào ngày nào?", options: ["Ngày 3/10 âm lịch", "Ngày 10/3 âm lịch", "Ngày 10/5 âm lịch", "Ngày 10/9 âm lịch"], ans: 1 },
-      { id: "cd2_11", topic: "cd2", part: "Phần 2 - Câu 2", type: "mcq", q: "Lễ Giỗ Tổ Hùng Vương thể hiện truyền thống gì của người Việt Nam?", options: ["Uống nước nhớ nguồn", "Tôn vinh Vua Hùng", "Làm lễ hội văn hóa", "Dựng nước và giữ nước"], ans: 0 },
-      { id: "cd2_12", topic: "cd2", part: "Phần 2 - Câu 3", type: "mcq", q: "Truyền thuyết \"Thánh Gióng\" diễn ra vào thời kỳ nào?", options: ["Thời kỳ Lạc Việt", "Thời kỳ Đồng Sơn", "Thời kỳ Hùng Vương", "Thời kỳ Nguyên"], ans: 2 },
-      { id: "cd2_13", topic: "cd2", part: "Phần 2 - Câu 4", type: "mcq", q: "Hát Then và Xòe Thái được UNESCO ghi danh là:", options: ["Di sản văn hóa vật thể", "Di sản văn hóa phi vật thể đại diện của nhân loại năm 2022", "Di sản văn hóa phi vật thể", "Di sản văn hóa phi vật thể đại diện của nhân loại 2019, 2021"], ans: 3 },
-      { id: "cd2_14", topic: "cd2", part: "Phần 2 - Câu 5", type: "mcq", q: "Phan-xi-păng được mệnh danh là nóc nhà của:", options: ["Đông Dương", "Đông Nam Á", "Châu Á", "Cả a, b đều sai"], ans: 0 },
-      { id: "cd2_15", topic: "cd2", part: "Phần 2 - Câu 6", type: "mcq", q: "Cột cờ Lũng Cú được xây dựng trên đỉnh núi nào?", options: ["Rồng", "Phượng", "Mây", "Gió"], ans: 0 },
-      { id: "cd2_16", topic: "cd2", part: "Phần 2 - Câu 7", type: "text", q: "Điền vào chỗ chấm: Trung du và miền núi phía Bắc có ______ lạnh nhất cả nước, thường kéo dài ______. Ở vùng núi cao rất lạnh, đôi khi có tuyết rơi.", ansText: "Trung du và miền núi phía Bắc có mùa đông lạnh nhất cả nước, thường kéo dài 3 đến 4 tháng." },
-      { id: "cd2_17", topic: "cd2", part: "Phần 2 - Câu 8", type: "text", q: "Điền vào chỗ chấm: Lễ Giỗ Tổ ______ là ngày lễ lớn nhất của dân tộc ta, được tổ chức ngày 10/3 âm lịch tại ______ - Phú Thọ.", ansText: "Lễ Giỗ Tổ Hùng Vương là ngày lễ lớn nhất của dân tộc ta, được tổ chức ngày 10/3 âm lịch tại Đền Hùng - Phú Thọ." },
-
-      { id: "cd2_18", topic: "cd2", part: "Phần 3 - Câu 1", type: "mcq", q: "Mục đích, ý nghĩa của lễ hội Gầu Tào là:", options: ["Cầu mưa thuận gió hoà và mùa màng bội thu", "Cầu may mắn trong công việc", "Cầu bình an và sức khỏe", "Cầu trí tuệ và thành công"], ans: 0 },
-      { id: "cd2_19", topic: "cd2", part: "Phần 3 - Câu 2", type: "mcq", q: "Truyền thuyết \"Con Rồng cháu Tiên\" kể về việc nào sau đây?", options: ["Sự sinh ra của Âu Cơ", "Sự chia nhau trị vì của các con", "Sự thành lập Văn Lang", "Sự kết duyên của Lạc Long Quân và Âu Cơ"], ans: 3 },
-      { id: "cd2_20", topic: "cd2", part: "Phần 3 - Câu 3", type: "mcq", q: "Vùng Trung du và miền núi phía Bắc có địa hình bao gồm:", options: ["Dãy núi, cao nguyên, thung lũng", "Dãy núi, đồng bằng, thung lũng", "Dãy núi, cao nguyên, đồng bằng", "Đồng bằng, cao nguyên, thung lũng"], ans: 0 },
-      { id: "cd2_21", topic: "cd2", part: "Phần 3 - Câu 4", type: "mcq", q: "Ở vùng Trung du và miền núi phía Bắc vào mùa hè thường xảy ra lũ gây thiệt hại lớn vì:", options: ["Mưa nhiều vào mùa hạ", "Bão và gió mạnh", "Sự xả nước từ các hồ lớn", "Sự sụt lún đất đai"], ans: 0 },
-      { id: "cd2_22", topic: "cd2", part: "Phần 3 - Câu 5", type: "mcq", q: "Một số dân tộc của vùng Trung du và miền núi phía Bắc là:", options: ["Kinh, Mông", "Dao, Tày", "Thái, Mường, Nùng,…", "Các ý trên đúng"], ans: 3 },
-      { id: "cd2_23", topic: "cd2", part: "Phần 3 - Câu 6", type: "text", q: "Điền vào chỗ chấm: Thông thường chợ mỗi tuần họp ______ và bán các nông sản, sản phẩm thủ công do chính ______ làm ra.", ansText: "Thông thường chợ mỗi tuần họp một lần và bán các nông sản, sản phẩm thủ công do chính người dân làm ra." },
+      { id: "cd2_1", topic: "cd2", type: "mcq", q: "Đỉnh núi cao nhất dãy Hoàng Liên Sơn tên là:", options: ["Trường Sơn", "Phan-xi-păng", "Cả a, b đều đúng", "Cả a, b đều sai"], ans: 1 },
+      { id: "cd2_2", topic: "cd2", type: "mcq", q: "Đỉnh Phan-xi-păng nằm trên dãy núi nào?", options: ["Sông Gâm", "Trường Sơn", "Hoàng Liên Sơn", "Cả a, b đều sai"], ans: 2 },
+      { id: "cd2_3", topic: "cd2", type: "mcq", q: "Khoáng sản nào là nguồn tài nguyên phong phú trong vùng Trung du và miền núi phía Bắc?", options: ["Dầu mỏ", "Vàng", "Bạc", "Than đá"], ans: 3 },
+      { id: "cd2_4", topic: "cd2", type: "mcq", q: "Lễ hội Gầu Tào là lễ hội của dân tộc nào?", options: ["Mông", "Tày", "Thái", "Nùng"], ans: 0 },
+      { id: "cd2_5", topic: "cd2", type: "mcq", q: "Lễ hội Lồng Tồng là nghi lễ nông nghiệp của dân tộc nào?", options: ["Tày - Chăm", "Thái - Hoa", "Nùng - Tày", "Mông - Nùng"], ans: 2 },
+      { id: "cd2_6", topic: "cd2", type: "mcq", q: "Khu di tích Đền Hùng được xây dựng để tưởng nhớ công lao dựng nước của ai?", options: ["Vua Hùng", "Lạc Long Quân", "Âu Cơ", "Gióng"], ans: 0 },
+      { id: "cd2_7", topic: "cd2", type: "mcq", q: "Cột cờ Lũng Cú nằm ở tỉnh nào?", options: ["Hưng Yên", "Ninh Bình", "Hải Phòng", "Tuyên Quang"], ans: 3 },
+      { id: "cd2_8", topic: "cd2", type: "mcq", q: "Vùng Trung du và miền núi phía Bắc nổi tiếng với lễ hội nào sau đây?", options: ["Gầu Tào", "Lồng Tồng", "Cả a, b đều đúng", "Cả a, b đều sai"], ans: 2 },
+      { id: "cd2_9", topic: "cd2", type: "mcq", q: "Đỉnh Phan-xi-păng cao bao nhiêu mét?", options: ["3147", "1343", "4143", "3144"], ans: 0 },
+      { id: "cd2_10", topic: "cd2", type: "mcq", q: "Lễ Giỗ Tổ Hùng Vương được tổ chức vào ngày nào?", options: ["Ngày 3/10 âm lịch", "Ngày 10/3 âm lịch", "Ngày 10/5 âm lịch", "Ngày 10/9 âm lịch"], ans: 1 },
+      { id: "cd2_11", topic: "cd2", type: "mcq", q: "Lễ Giỗ Tổ Hùng Vương thể hiện truyền thống gì của người Việt Nam?", options: ["Uống nước nhớ nguồn", "Tôn vinh Vua Hùng", "Làm lễ hội văn hóa", "Dựng nước và giữ nước"], ans: 0 },
+      { id: "cd2_12", topic: "cd2", type: "mcq", q: "Truyền thuyết \"Thánh Gióng\" diễn ra vào thời kỳ nào?", options: ["Thời kỳ Lạc Việt", "Thời kỳ Đồng Sơn", "Thời kỳ Hùng Vương", "Thời kỳ Nguyên"], ans: 2 },
+      { id: "cd2_13", topic: "cd2", type: "mcq", q: "Hát Then và Xòe Thái được UNESCO ghi danh là:", options: ["Di sản văn hóa vật thể", "Di sản văn hóa phi vật thể đại diện của nhân loại năm 2022", "Di sản văn hóa phi vật thể", "Di sản văn hóa phi vật thể đại diện của nhân loại 2019, 2021"], ans: 3 },
+      { id: "cd2_14", topic: "cd2", type: "mcq", q: "Phan-xi-păng được mệnh danh là nóc nhà của:", options: ["Đông Dương", "Đông Nam Á", "Châu Á", "Cả a, b đều sai"], ans: 0 },
+      { id: "cd2_15", topic: "cd2", type: "mcq", q: "Cột cờ Lũng Cú được xây dựng trên đỉnh núi nào?", options: ["Rồng", "Phượng", "Mây", "Gió"], ans: 0 },
+      { id: "cd2_16", topic: "cd2", type: "text", q: "Điền vào chỗ chấm: Trung du và miền núi phía Bắc có ______ lạnh nhất cả nước, thường kéo dài ______. Ở vùng núi cao rất lạnh, đôi khi có tuyết rơi.", ansText: "Trung du và miền núi phía Bắc có mùa đông lạnh nhất cả nước, thường kéo dài 3 đến 4 tháng." },
+      { id: "cd2_17", topic: "cd2", type: "text", q: "Điền vào chỗ chấm: Lễ Giỗ Tổ ______ là ngày lễ lớn nhất của dân tộc ta, được tổ chức ngày 10/3 âm lịch tại ______ - Phú Thọ.", ansText: "Lễ Giỗ Tổ Hùng Vương là ngày lễ lớn nhất của dân tộc ta, được tổ chức ngày 10/3 âm lịch tại Đền Hùng - Phú Thọ." },
+      { id: "cd2_18", topic: "cd2", type: "mcq", q: "Mục đích, ý nghĩa của lễ hội Gầu Tào là:", options: ["Cầu mưa thuận gió hoà và mùa màng bội thu", "Cầu may mắn trong công việc", "Cầu bình an và sức khỏe", "Cầu trí tuệ và thành công"], ans: 0 },
+      { id: "cd2_19", topic: "cd2", type: "mcq", q: "Truyền thuyết \"Con Rồng cháu Tiên\" kể về việc nào sau đây?", options: ["Sự sinh ra của Âu Cơ", "Sự chia nhau trị vì của các con", "Sự thành lập Văn Lang", "Sự kết duyên của Lạc Long Quân và Âu Cơ"], ans: 3 },
+      { id: "cd2_20", topic: "cd2", type: "mcq", q: "Vùng Trung du và miền núi phía Bắc có địa hình bao gồm:", options: ["Dãy núi, cao nguyên, thung lũng", "Dãy núi, đồng bằng, thung lũng", "Dãy núi, cao nguyên, đồng bằng", "Đồng bằng, cao nguyên, thung lũng"], ans: 0 },
+      { id: "cd2_21", topic: "cd2", type: "mcq", q: "Ở vùng Trung du và miền núi phía Bắc vào mùa hè thường xảy ra lũ gây thiệt hại lớn vì:", options: ["Mưa nhiều vào mùa hạ", "Bão và gió mạnh", "Sự xả nước từ các hồ lớn", "Sự sụt lún đất đai"], ans: 0 },
+      { id: "cd2_22", topic: "cd2", type: "mcq", q: "Một số dân tộc của vùng Trung du và miền núi phía Bắc là:", options: ["Kinh, Mông", "Dao, Tày", "Thái, Mường, Nùng,…", "Các ý trên đúng"], ans: 3 },
+      { id: "cd2_23", topic: "cd2", type: "text", q: "Điền vào chỗ chấm: Thông thường chợ mỗi tuần họp ______ và bán các nông sản, sản phẩm thủ công do chính ______ làm ra.", ansText: "Thông thường chợ mỗi tuần họp một lần và bán các nông sản, sản phẩm thủ công do chính người dân làm ra." },
 
       // CHỦ ĐỀ 3
-      { id: "cd3_1", topic: "cd3", part: "Phần 1 - Câu 1", type: "mcq", q: "Đồng bằng Bắc Bộ được bồi đắp bởi phù sa của hệ thống sông nào?", options: ["Sông Hồng và sông Cửu Long", "Sông Hồng và sông Thái Bình", "Sông Sài Gòn và sông Đồng Nai", "Sông Đà và sông Lô"], ans: 1 },
-      { id: "cd3_2", topic: "cd3", part: "Phần 1 - Câu 2", type: "mcq", q: "Đồng bằng Bắc Bộ có địa hình như thế nào?", options: ["Đồi núi cao và đồng bằng rất bằng phẳng", "Đồi núi trung bình và rừng nhiệt đới", "Bán đảo và đồng bằng sông ngòi", "Tương đối bằng phẳng"], ans: 3 },
-      { id: "cd3_3", topic: "cd3", part: "Phần 1 - Câu 3", type: "mcq", q: "Nghề thủ công nào nổi tiếng của vùng Đồng bằng Bắc Bộ?", options: ["Dệt lụa", "Gốm Bát Tràng", "Cả a, b đúng", "Cả a, b sai"], ans: 2 },
-      { id: "cd3_4", topic: "cd3", part: "Phần 1 - Câu 4", type: "mcq", q: "Phong cảnh quen thuộc ở làng quê thường có những điểm gì sau đây?", options: ["Cổng làng, cây đa, lũy tre", "Giếng nước, chùa, đình làng", "Cả a, b đều đúng", "Cả a, b đều sai"], ans: 2 },
-      { id: "cd3_5", topic: "cd3", part: "Phần 1 - Câu 5", type: "mcq", q: "Mỗi làng đều có một ngôi đình thờ ai?", options: ["Thành hoàng", "Chùa Hương", "Chùa Keo", "Lim"], ans: 0 },
-      { id: "cd3_6", topic: "cd3", part: "Phần 1 - Câu 6", type: "mcq", q: "Các lễ hội ở Đồng bằng Bắc Bộ thường được tổ chức vào mùa nào?", options: ["Mùa xuân", "Mùa hạ", "Mùa thu", "Mùa đông"], ans: 0 },
-      { id: "cd3_7", topic: "cd3", part: "Phần 1 - Câu 7", type: "mcq", q: "Thủ đô Hà Nội là trung tâm chính trị quan trọng của quốc gia nào?", options: ["Lào", "Việt Nam", "Campuchia", "Thái Lan"], ans: 1 },
-      { id: "cd3_8", topic: "cd3", part: "Phần 1 - Câu 8", type: "mcq", q: "Sông Hồng bắt nguồn từ tỉnh nào của Trung Quốc?", options: ["Vân Nam", "Hồ Bắc", "Giang Tây", "Quảng Tây"], ans: 0 },
-      { id: "cd3_9", topic: "cd3", part: "Phần 1 - Câu 9", type: "mcq", q: "Sông Hồng còn được gọi là gì?", options: ["Hồng Hà", "Sông Cái", "Sông Nhị Hà", "Tất cả đều đúng"], ans: 3 },
-      { id: "cd3_11", topic: "cd3", part: "Phần 1 - Câu 11", type: "text", q: "Điền từ thích hợp: Phần lớn vùng Đồng bằng ______ có địa hình tương đối bằng phẳng, thấp dần về phía biển. Các bộ phận rìa lãnh thổ có ______ lớn hơn.", ansText: "Phần lớn vùng Đồng bằng Bắc Bộ có địa hình tương đối bằng phẳng, thấp dần về phía biển. Các bộ phận rìa lãnh thổ có độ cao lớn hơn." },
-      { id: "cd3_12", topic: "cd3", part: "Phần 1 - Câu 12", type: "text", q: "Điền từ thích hợp: Vùng Đồng bằng Bắc Bộ có ______ nhiệt đới ẩm gió mùa, có ______ lạnh. Mùa hè nóng, mưa nhiều, có bão gây lũ lụt.", ansText: "Vùng Đồng bằng Bắc Bộ có khí hậu nhiệt đới ẩm gió mùa, có mùa đông lạnh." },
-      { id: "cd3_13", topic: "cd3", part: "Phần 1 - Câu 13", type: "text", q: "Nêu một số câu chuyện, sự kiện về lịch sử Thăng Long - Hà Nội:", ansText: "Gợi ý: Năm 1010 Lý Thái Tổ dời đô về Thăng Long; truyền thuyết Sự tích Hồ Gươm; trận Điện Biên Phủ trên không (1972)..." },
-
-      { id: "cd3_14", topic: "cd3", part: "Phần 2 - Câu 1", type: "mcq", q: "Hệ thống sông nào lớn nhất ở vùng Đồng bằng Bắc Bộ?", options: ["Sông Mê Kông", "Sông Cửu Long", "Sông Sài Gòn", "Sông Hồng và sông Thái Bình"], ans: 3 },
-      { id: "cd3_15", topic: "cd3", part: "Phần 2 - Câu 2", type: "mcq", q: "Ai đứng đầu Nhà nước Âu Lạc?", options: ["Hùng Vương", "An Dương Vương", "Trần Thủ Độ", "Lý Thường Kiệt"], ans: 1 },
-      { id: "cd3_16", topic: "cd3", part: "Phần 2 - Câu 3", type: "mcq", q: "Trong sự tích Hồ Gươm, gươm thần được cho ai mượn?", options: ["Lý Thái Tổ", "Lê Lợi", "Hoàng Diệu", "Minh Mạng"], ans: 1 },
-      { id: "cd3_17", topic: "cd3", part: "Phần 2 - Câu 4", type: "mcq", q: "Ai là người đặt niên hiệu Thuận Thiên và lập nhà Lý?", options: ["Lê Lợi", "Lý Thái Tổ", "Hoàng Diệu", "Minh Mạng"], ans: 1 },
-      { id: "cd3_18", topic: "cd3", part: "Phần 2 - Câu 5", type: "mcq", q: "Lý Thái Tổ dời kinh đô từ Hoa Lư về Đại La vào năm nào?", options: ["1010", "1831", "1945", "1972"], ans: 0 },
-      { id: "cd3_19", topic: "cd3", part: "Phần 2 - Câu 6", type: "text", q: "Điền từ thích hợp: Phần lớn vùng Đồng bằng Bắc Bộ có ______ tương đối bằng phẳng, thấp dần về ______.", ansText: "Phần lớn vùng Đồng bằng Bắc Bộ có địa hình tương đối bằng phẳng, thấp dần về phía biển." },
-
-      { id: "cd3_20", topic: "cd3", part: "Phần 3 - Câu 1", type: "mcq", q: "Trận \"Điện Biên Phủ trên không\" diễn ra trong năm nào?", options: ["1009", "1831", "1945", "1972"], ans: 3 },
-      { id: "cd3_21", topic: "cd3", part: "Phần 3 - Câu 2", type: "mcq", q: "Hoạt động nào mang đậm nét văn hoá của người dân vùng Đồng bằng Bắc Bộ?", options: ["Lễ hội Chùa Hương", "Hội Lim", "Lễ hội Chùa Keo", "Cả a, b, c đúng"], ans: 3 },
-      { id: "cd3_22", topic: "cd3", part: "Phần 3 - Câu 3", type: "mcq", q: "Đồng bằng Bắc Bộ là vựa lúa lớn thứ mấy của cả nước?", options: ["Thứ nhất", "Thứ hai", "Thứ ba", "Thứ tư"], ans: 1 },
-      { id: "cd3_23", topic: "cd3", part: "Phần 3 - Câu 4", type: "text", q: "Nối cột A với cột B (ghi kết quả dạng 1-b, 2-a, ...):\n1. Hội Lim bắt đầu từ ngày nào? | a. Ngày 10 tháng 3 âm lịch\n2. Giỗ Tổ Hùng Vương ngày nào? | b. Từ ngày 12 tháng Giêng âm lịch\n3. Ngày hội chính của Hội Lim? | c. Từ ngày 6 tháng Giêng âm lịch\n4. Hội Chùa Hương bắt đầu từ ngày nào? | d. Ngày 13 tháng Giêng âm lịch", ansText: "1 - b; 2 - a; 3 - d; 4 - c" }
+      { id: "cd3_1", topic: "cd3", type: "mcq", q: "Đồng bằng Bắc Bộ được bồi đắp bởi phù sa của hệ thống sông nào?", options: ["Sông Hồng và sông Cửu Long", "Sông Hồng và sông Thái Bình", "Sông Sài Gòn và sông Đồng Nai", "Sông Đà và sông Lô"], ans: 1 },
+      { id: "cd3_2", topic: "cd3", type: "mcq", q: "Đồng bằng Bắc Bộ có địa hình như thế nào?", options: ["Đồi núi cao và đồng bằng rất bằng phẳng", "Đồi núi trung bình và rừng nhiệt đới", "Bán đảo và đồng bằng sông ngòi", "Tương đối bằng phẳng"], ans: 3 },
+      { id: "cd3_3", topic: "cd3", type: "mcq", q: "Nghề thủ công nào nổi tiếng của vùng Đồng bằng Bắc Bộ?", options: ["Dệt lụa", "Gốm Bát Tràng", "Cả a, b đúng", "Cả a, b sai"], ans: 2 },
+      { id: "cd3_4", topic: "cd3", type: "mcq", q: "Phong cảnh quen thuộc ở làng quê thường có những điểm gì sau đây?", options: ["Cổng làng, cây đa, lũy tre", "Giếng nước, chùa, đình làng", "Cả a, b đều đúng", "Cả a, b đều sai"], ans: 2 },
+      { id: "cd3_5", topic: "cd3", type: "mcq", q: "Mỗi làng đều có một ngôi đình thờ ai?", options: ["Thành hoàng", "Chùa Hương", "Chùa Keo", "Lim"], ans: 0 },
+      { id: "cd3_6", topic: "cd3", type: "mcq", q: "Các lễ hội ở Đồng bằng Bắc Bộ thường được tổ chức vào mùa nào?", options: ["Mùa xuân", "Mùa hạ", "Mùa thu", "Mùa đông"], ans: 0 },
+      { id: "cd3_7", topic: "cd3", type: "mcq", q: "Thủ đô Hà Nội là trung tâm chính trị quan trọng của quốc gia nào?", options: ["Lào", "Việt Nam", "Campuchia", "Thái Lan"], ans: 1 },
+      { id: "cd3_8", topic: "cd3", type: "mcq", q: "Sông Hồng bắt nguồn từ tỉnh nào của Trung Quốc?", options: ["Vân Nam", "Hồ Bắc", "Giang Tây", "Quảng Tây"], ans: 0 },
+      { id: "cd3_9", topic: "cd3", type: "mcq", q: "Sông Hồng còn được gọi là gì?", options: ["Hồng Hà", "Sông Cái", "Sông Nhị Hà", "Tất cả đều đúng"], ans: 3 },
+      { id: "cd3_11", topic: "cd3", type: "text", q: "Điền từ thích hợp: Phần lớn vùng Đồng bằng ______ có địa hình tương đối bằng phẳng, thấp dần về phía biển. Các bộ phận rìa lãnh thổ có ______ lớn hơn.", ansText: "Phần lớn vùng Đồng bằng Bắc Bộ có địa hình tương đối bằng phẳng, thấp dần về phía biển. Các bộ phận rìa lãnh thổ có độ cao lớn hơn." },
+      { id: "cd3_12", topic: "cd3", type: "text", q: "Điền từ thích hợp: Vùng Đồng bằng Bắc Bộ có ______ nhiệt đới ẩm gió mùa, có ______ lạnh. Mùa hè nóng, mưa nhiều, có bão gây lũ lụt.", ansText: "Vùng Đồng bằng Bắc Bộ có khí hậu nhiệt đới ẩm gió mùa, có mùa đông lạnh." },
+      { id: "cd3_13", topic: "cd3", type: "text", q: "Nêu một số câu chuyện, sự kiện về lịch sử Thăng Long - Hà Nội:", ansText: "Gợi ý: Năm 1010 Lý Thái Tổ dời đô về Thăng Long; truyền thuyết Sự tích Hồ Gươm; trận Điện Biên Phủ trên không (1972)..." },
+      { id: "cd3_14", topic: "cd3", type: "mcq", q: "Hệ thống sông nào lớn nhất ở vùng Đồng bằng Bắc Bộ?", options: ["Sông Mê Kông", "Sông Cửu Long", "Sông Sài Gòn", "Sông Hồng và sông Thái Bình"], ans: 3 },
+      { id: "cd3_15", topic: "cd3", type: "mcq", q: "Ai đứng đầu Nhà nước Âu Lạc?", options: ["Hùng Vương", "An Dương Vương", "Trần Thủ Độ", "Lý Thường Kiệt"], ans: 1 },
+      { id: "cd3_16", topic: "cd3", type: "mcq", q: "Trong sự tích Hồ Gươm, gươm thần được cho ai mượn?", options: ["Lý Thái Tổ", "Lê Lợi", "Hoàng Diệu", "Minh Mạng"], ans: 1 },
+      { id: "cd3_17", topic: "cd3", type: "mcq", q: "Ai là người đặt niên hiệu Thuận Thiên và lập nhà Lý?", options: ["Lê Lợi", "Lý Thái Tổ", "Hoàng Diệu", "Minh Mạng"], ans: 1 },
+      { id: "cd3_18", topic: "cd3", type: "mcq", q: "Lý Thái Tổ dời kinh đô từ Hoa Lư về Đại La vào năm nào?", options: ["1010", "1831", "1945", "1972"], ans: 0 },
+      { id: "cd3_19", topic: "cd3", type: "text", q: "Điền từ thích hợp: Phần lớn vùng Đồng bằng Bắc Bộ có ______ tương đối bằng phẳng, thấp dần về ______.", ansText: "Phần lớn vùng Đồng bằng Bắc Bộ có địa hình tương đối bằng phẳng, thấp dần về phía biển." },
+      { id: "cd3_20", topic: "cd3", type: "mcq", q: "Trận \"Điện Biên Phủ trên không\" diễn ra trong năm nào?", options: ["1009", "1831", "1945", "1972"], ans: 3 },
+      { id: "cd3_21", topic: "cd3", type: "mcq", q: "Hoạt động nào mang đậm nét văn hoá của người dân vùng Đồng bằng Bắc Bộ?", options: ["Lễ hội Chùa Hương", "Hội Lim", "Lễ hội Chùa Keo", "Cả a, b, c đúng"], ans: 3 },
+      { id: "cd3_22", topic: "cd3", type: "mcq", q: "Đồng bằng Bắc Bộ là vựa lúa lớn thứ mấy của cả nước?", options: ["Thứ nhất", "Thứ hai", "Thứ ba", "Thứ tư"], ans: 1 },
+      { id: "cd3_23", topic: "cd3", type: "text", q: "Nối cột A với cột B (ghi kết quả dạng 1-b, 2-a, ...):\n1. Hội Lim bắt đầu từ ngày nào? | a. Ngày 10 tháng 3 âm lịch\n2. Giỗ Tổ Hùng Vương ngày nào? | b. Từ ngày 12 tháng Giêng âm lịch\n3. Ngày hội chính của Hội Lim? | c. Từ ngày 6 tháng Giêng âm lịch\n4. Hội Chùa Hương bắt đầu từ ngày nào? | d. Ngày 13 tháng Giêng âm lịch", ansText: "1 - b; 2 - a; 3 - d; 4 - c" }
     ];
 
     const TOPIC_NAMES = {
@@ -299,13 +291,49 @@
 
     const LABELS = ["a", "b", "c", "d"];
     let currentTopic = "all";
+    let activeQuestions = [];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildShuffledQuestions(topic) {
+      const baseList = topic === "all"
+        ? RAW_QUESTIONS
+        : RAW_QUESTIONS.filter(x => x.topic === topic);
+
+      return shuffleArray(baseList).map(item => {
+        if (item.type !== "mcq") {
+          return { ...item };
+        }
+
+        const indexedOptions = item.options.map((text, origIdx) => ({
+          text,
+          isCorrect: origIdx === item.ans
+        }));
+
+        const shuffledOptions = shuffleArray(indexedOptions);
+        const newAnsIndex = shuffledOptions.findIndex(opt => opt.isCorrect);
+
+        return {
+          ...item,
+          options: shuffledOptions.map(opt => opt.text),
+          ans: newAnsIndex
+        };
+      });
+    }
 
     function render() {
       const container = document.getElementById("quizContainer");
-      const list = currentTopic === "all" ? QUESTIONS : QUESTIONS.filter(x => x.topic === currentTopic);
+      activeQuestions = buildShuffledQuestions(currentTopic);
       container.innerHTML = "";
 
-      list.forEach((item, idx) => {
+      activeQuestions.forEach((item, idx) => {
         const card = document.createElement("div");
         card.className = "question-card";
         card.id = `card_${item.id}`;
@@ -323,7 +351,7 @@
         }
 
         card.innerHTML = `
-          <div class="q-meta">${TOPIC_NAMES[item.topic]} • ${item.part}</div>
+          <div class="q-meta">${TOPIC_NAMES[item.topic]}</div>
           <div class="q-text">${idx + 1}. ${item.q}</div>
           ${bodyHtml}
           <div class="feedback" id="fb_${item.id}"></div>
@@ -344,11 +372,10 @@
     });
 
     document.getElementById("btnSubmit").addEventListener("click", () => {
-      const list = currentTopic === "all" ? QUESTIONS : QUESTIONS.filter(x => x.topic === currentTopic);
       let mcqTotal = 0;
       let mcqCorrect = 0;
 
-      list.forEach(item => {
+      activeQuestions.forEach(item => {
         const card = document.getElementById(`card_${item.id}`);
         const fb = document.getElementById(`fb_${item.id}`);
         card.classList.remove("correct", "wrong");
@@ -383,9 +410,4 @@
     render();
   </script>
 </body>
-  <script>
-  if (window.location.search.includes("hk1")) {
-    window.location.replace("./ontap-hk1.html");
-  }
-</script>
 </html>
