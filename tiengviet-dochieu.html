@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ôn tập Tiếng Việt - Đọc hiểu (Lớp 4)</title>
+<title>Ôn tập Tiếng Việt Cuối Học Kì 1 - Đọc hiểu (Lớp 4)</title>
 <style>
   :root {
     --primary: #1b7a43;
@@ -26,10 +26,9 @@
     margin: 0;
     background-color: var(--bg-page);
     color: var(--text-main);
-    line-height: 1.6;
+    line-height: 1.65;
   }
 
-  /* Header xanh mát */
   header {
     background: linear-gradient(135deg, var(--primary-dark), var(--primary));
     color: #fff;
@@ -39,7 +38,7 @@
   }
   header h1 {
     margin: 0;
-    font-size: 1.45rem;
+    font-size: 1.4rem;
     letter-spacing: 0.3px;
   }
   header p {
@@ -49,31 +48,29 @@
   }
 
   .container {
-    max-width: 880px;
-    margin: 18px auto 40px;
+    max-width: 900px;
+    margin: 18px auto 44px;
     padding: 0 14px;
   }
 
-  /* Thanh chọn từng bài riêng biệt */
+  /* Thanh chọn từng đề riêng biệt */
   .lesson-tabs {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 8px;
     margin-bottom: 14px;
   }
   .tab-btn {
-    flex: 1 1 auto;
-    min-width: 140px;
-    padding: 10px 14px;
+    padding: 10px 12px;
     background: #fff;
     border: 2px solid var(--border);
     border-radius: 10px;
     color: var(--primary-dark);
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     cursor: pointer;
     transition: all 0.2s;
-    text-align: center;
+    text-align: left;
   }
   .tab-btn:hover {
     background: var(--primary-light);
@@ -86,7 +83,7 @@
     box-shadow: 0 3px 8px rgba(27, 122, 67, 0.25);
   }
 
-  /* Thanh điều khiển trên cùng (Nút Làm lại + Trạng thái lưu) */
+  /* Thanh công cụ trên cùng */
   .top-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -102,9 +99,6 @@
   .save-status {
     font-size: 0.88rem;
     color: var(--primary-dark);
-    display: flex;
-    align-items: center;
-    gap: 6px;
     font-weight: 500;
   }
   .btn-reset {
@@ -123,7 +117,7 @@
     border-color: #f97316;
   }
 
-  /* Khung bài đọc hiểu */
+  /* Khung bài đọc */
   .reading-box {
     background: var(--card-bg);
     border: 1px solid var(--border);
@@ -141,7 +135,7 @@
     text-transform: uppercase;
   }
   .reading-content {
-    font-size: 1.05rem;
+    font-size: 1.04rem;
     color: #1e293b;
     text-align: justify;
   }
@@ -190,7 +184,7 @@
     font-weight: 700;
   }
 
-  /* Các lựa chọn đáp án */
+  /* Trắc nghiệm nhiều lựa chọn */
   .options-list {
     display: flex;
     flex-direction: column;
@@ -222,8 +216,6 @@
     border-color: var(--primary);
     font-weight: 500;
   }
-
-  /* Trạng thái đúng / sai sau khi chấm */
   .opt-item.opt-correct {
     background: var(--correct-bg) !important;
     border-color: var(--correct-border) !important;
@@ -235,6 +227,91 @@
     border-color: var(--wrong-border) !important;
     color: #7f1d1d;
   }
+
+  /* Điền từ vào chỗ trống */
+  .word-bank {
+    background: var(--primary-light);
+    border: 1px dashed var(--accent);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: var(--primary-dark);
+  }
+  .fill-passage {
+    background: #fafdfb;
+    border: 1px solid #dcebe2;
+    padding: 14px 16px;
+    border-radius: 9px;
+    font-size: 1.02rem;
+    line-height: 2.1;
+  }
+  .fill-select {
+    padding: 4px 10px;
+    border: 1.5px solid var(--primary);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 0.96rem;
+    cursor: pointer;
+    margin: 0 3px;
+  }
+  .fill-select.sel-correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: #064e3b;
+  }
+  .fill-select.sel-wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: #7f1d1d;
+  }
+
+  /* Đúng / Sai */
+  .tf-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tf-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1.5px solid #dcebe2;
+    border-radius: 9px;
+    background: #fafdfb;
+  }
+  .tf-row.tf-correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+  }
+  .tf-row.tf-wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+  }
+  .tf-btns {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .tf-btn {
+    padding: 5px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text-main);
+  }
+  .tf-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
   .feedback-tag {
     margin-top: 10px;
     font-size: 0.92rem;
@@ -246,7 +323,7 @@
   .fb-ok { background: var(--correct-bg); color: #15803d; }
   .fb-err { background: var(--wrong-bg); color: #b91c1c; }
 
-  /* Khu vực nộp bài ở dưới cùng */
+  /* Phần nộp bài dưới cùng */
   .bottom-submit-area {
     margin-top: 24px;
     background: #fff;
@@ -290,21 +367,21 @@
 <body>
 
 <header>
-  <h1>ÔN TẬP TIẾNG VIỆT - ĐỌC HIỂU</h1>
-  <p>Đọc kĩ văn bản và chọn đáp án đúng nhất cho từng câu hỏi</p>
+  <h1>ÔN TẬP TIẾNG VIỆT CUỐI HỌC KÌ 1 – ĐỌC HIỂU</h1>
+  <p>Đọc kĩ văn bản và hoàn thành các câu hỏi bên dưới</p>
 </header>
 
 <div class="container">
-  <!-- Danh sách chọn từng bài riêng -->
+  <!-- Chọn từng bài đọc -->
   <div class="lesson-tabs" id="lessonTabs"></div>
 
-  <!-- Thanh công cụ phía trên: Trạng thái lưu & Nút Làm lại -->
+  <!-- Thanh công cụ trên cùng -->
   <div class="top-toolbar">
-    <div class="save-status" id="saveStatus">💾 Tự động lưu bài làm trên máy</div>
-    <button class="btn-reset" onclick="resetCurrentLesson()">🔄 Làm lại bài này (Đảo đề)</button>
+    <div class="save-status" id="saveStatus">💾 Tự động lưu tiến độ trên máy</div>
+    <button class="btn-reset" onclick="resetCurrentLesson()">🔄 Làm lại bài này </button>
   </div>
 
-  <!-- Nội dung bài đọc -->
+  <!-- Khung bài đọc -->
   <div class="reading-box">
     <h2 class="reading-title" id="readingTitle"></h2>
     <div class="reading-content" id="readingContent"></div>
@@ -323,132 +400,616 @@
 
 <script>
 // =========================================================================
-// DỮ LIỆU CÁC BÀI ĐỌC HIỂU (Bạn có thể sửa hoặc thêm bài mới tại đây)
-// Lưu ý: Đáp án đúng luôn đặt ở vị trí đầu tiên (index 0) trong mảng options,
-// hệ thống sẽ tự động xáo trộn khi hiển thị cho học sinh!
+// DỮ LIỆU 6 ĐỀ ÔN TẬP TIẾNG VIỆT CUỐI HỌC KÌ 1 - ĐỌC HIỂU
 // =========================================================================
 const LESSONS = [
   {
-    id: "bai1",
-    tabName: "Bài 1: Mùa thu ở vùng cao",
-    title: "MÙA THU Ở VÙNG CAO",
+    id: "de1_vet_phan",
+    tabName: "Đề 1: Vệt phấn trên mặt bàn",
+    title: "VỆT PHẤN TRÊN MẶT BÀN",
     paragraphs: [
-      "Mùa thu về, bầu trời vùng cao trong xanh như một tấm gương khổng lồ. Những đám mây trắng xốp nhẹ nhàng trôi lững lờ qua các đỉnh núi mờ sương. Gió heo may bắt đầu thổi se lạnh, mang theo hương thơm ngào ngạt của lúa chín trên các thửa ruộng bậc thang.",
-      "Nhìn từ xa, những thửa ruộng bậc thang trông như những dải lụa vàng óng ả uốn lượn quanh sườn đồi. Tiếng suối chảy róc rách hòa cùng tiếng cười nói rộn ràng của bà con đi gặt lúa tạo nên một bức tranh quê hương thật thanh bình và ấm áp."
+      "Lớp Minh có thêm học sinh mới. Đó là một cô bạn có cái tên rất ngộ: Thi Ca. Cô giáo xếp Thi Ca ngồi ngay cạnh Minh. Minh tò mò ngó mái tóc xù lông nhím của bạn, định bụng sẽ làm quen với \"người hàng xóm\" mới thật vui vẻ.",
+      "Nhưng cô bạn tóc xù toàn làm Minh bực mình. Trong lúc Minh bặm môi, nắn nót từng dòng chữ trên trang vở thì hai cái cùi chỏ đụng nhau đánh cộp làm chữ nhảy chồm lên, rớt khỏi dòng. Tất cả rắc rối là do Thi Ca viết tay trái.",
+      "Hai, ba lần, Minh phải kêu lên:",
+      "— Bạn xê ra chút coi! Đụng tay mình rồi nè!",
+      "Tới lần thứ tư, Minh lấy phấn kẻ một đường chia đôi mặt bàn:",
+      "— Đây là ranh giới. Bạn không được để tay thò qua chỗ mình nhé!",
+      "Thi Ca nhìn đường phấn trắng, gương mặt thoảng buồn. Đường ranh giới cứ thế tồn tại trên mặt bàn hết một tuần.",
+      "Hôm ấy, trống vào lớp lâu rồi mà không thấy Thi Ca xuất hiện. Thì ra bạn ấy phải vào bệnh viện. Cô giáo nói:",
+      "— Hi vọng lần này bác sĩ sẽ giúp chữa lành cánh tay phải để bạn không phải viết bằng tay trái nữa!",
+      "Lời cô giáo làm Minh chợt nhớ ra Thi Ca hay giấu bàn tay phải trong hộc bàn. Minh nhớ ánh mắt buồn của bạn lúc nhìn Minh vạch đường phấn trắng. Càng nhớ càng ân hận. Mím môi, Minh đè mạnh chiếc khăn, xoá vệt phấn trên mặt bàn.",
+      "“Mau về nhé, Thi Ca!” — Minh nói với vệt phấn chỉ còn là một đường mờ nhạt trên mặt gỗ lốm đốm vân nâu."
     ],
-    author: "Theo Sưu tầm",
+    author: "Theo Nguyễn Thị Kim Hoà (Tiếng Việt 4, Tập 1 – Sách Cánh Diều)",
     questions: [
       {
-        q: "Bầu trời vùng cao vào mùa thu được so sánh với hình ảnh nào?",
+        type: "mcq",
+        q: "Đặc điểm nào của người bạn mới khiến Minh chú ý?",
         options: [
-          "Một tấm gương khổng lồ",
-          "Những dải lụa vàng óng ả",
-          "Những đám mây trắng xốp",
-          "Một bức tranh quê hương"
+          "Có cái tên rất ngộ.",
+          "Rất xinh đẹp.",
+          "Khó gần.",
+          "Ít nói."
         ]
       },
       {
-        q: "Gió heo may thổi mang theo hương thơm gì?",
+        type: "mcq",
+        q: "Minh có suy nghĩ gì khi cô giáo xếp Thi Ca ngồi cạnh mình?",
         options: [
-          "Hương thơm ngào ngạt của lúa chín",
-          "Hương thơm của hoa rừng",
-          "Hương thơm của cỏ non",
-          "Hương thơm của sương sớm"
+          "Tò mò và định bụng sẽ làm quen với bạn mới thật vui vẻ.",
+          "Không thích bạn mới cho lắm.",
+          "Thấy Thi Ca rất kì quặc.",
+          "Không muốn làm quen với Thi Ca."
         ]
       },
       {
-        q: "Những thửa ruộng bậc thang trông giống hình ảnh gì khi nhìn từ xa?",
+        type: "mcq",
+        q: "Điều gì làm cho Minh bực mình khi ngồi chung bàn với Thi Ca?",
         options: [
-          "Những dải lụa vàng óng ả uốn lượn quanh sườn đồi",
-          "Những bậc thang bắc lên tận mây xanh",
-          "Những tấm thảm xanh mướt trải dài",
-          "Tất cả các ý trên đều đúng"
+          "Cùi chỏ của Thi Ca và cùi chỏ của Minh đụng nhau làm cho chữ của Minh bị lệch.",
+          "Thi Ca cứ nói chuyện với các bạn làm Minh không tập trung học được.",
+          "Thi Ca nói rất nhiều.",
+          "Thi Ca suốt ngày châm chọc Minh."
         ]
       },
       {
-        q: "Âm thanh nào làm cho bức tranh vùng cao thêm rộn ràng, ấm áp?",
+        type: "mcq",
+        q: "Khi đang viết thì bị Thi Ca đụng vào tay, Minh đã làm những gì?",
         options: [
-          "Tiếng suối chảy róc rách và tiếng cười nói của bà con đi gặt lúa",
-          "Tiếng chim hót líu lo trên cành cây cao",
-          "Tiếng gió thổi vi vu qua rừng thông",
-          "Tiếng sáo diều vi vu buổi chiều tà"
+          "Kêu lên và chia đôi mặt bàn với Thi Ca.",
+          "Hất tay Thi Ca ra.",
+          "Bảo Thi Ca xin lỗi mình.",
+          "Cáu giận và mắng Thi Ca."
         ]
       },
       {
-        q: "Từ nào dưới đây là tính từ miêu tả màu sắc trong bài đọc?",
+        type: "mcq",
+        q: "Khi cô giáo cho biết Thi Ca phải vào bệnh viện, Minh đã nhớ lại những gì?",
         options: [
-          "Trong xanh, vàng óng ả",
-          "Nhẹ nhàng, lững lờ",
-          "Róc rách, rộn ràng",
-          "Uốn lượn, thanh bình"
+          "Nhớ ra Thi Ca hay giấu tay mặt trong hộc bàn, ánh mắt buồn của bạn lúc nhìn Minh kẻ vạch đường phấn trắng.",
+          "Những lần nói chuyện cùng với Thi Ca.",
+          "Những lần cùng với Thi Ca gây lộn.",
+          "Mái tóc xù lông nhím dễ thương của bạn."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Khi biết tin Thi Ca phải đi bệnh viện chữa tay, Minh có những thay đổi gì trong suy nghĩ và việc làm?",
+        options: [
+          "Cả a, b đúng.",
+          "Mong bạn sớm đi học trở lại.",
+          "Hối hận về hành động của mình và xóa vệt phấn trên mặt bàn.",
+          "Những lần cùng với Thi Ca gây lộn."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Thông điệp của câu chuyện là gì?",
+        options: [
+          "Hãy thấu hiểu cho người khác.",
+          "Phải biết yêu thương bản thân mình.",
+          "Đừng chỉ quan tâm tới người khác mà hãy nghĩ tới cảm nhận của mình.",
+          "Không nên quá ích kỉ."
+        ]
+      },
+      {
+        type: "fill",
+        q: "Chọn từ thích hợp điền vào chỗ trống để hoàn thành đoạn văn sau:",
+        wordBank: ["quan tâm", "tình cảm", "cảm xúc"],
+        segments: [
+          "Câu chuyện muốn nói với chúng ta, hãy biết ",
+          " và thấu hiểu cho người khác, không nên ích kỷ chỉ suy nghĩ đến ",
+          " của mình mà bỏ qua những người xung quanh."
+        ],
+        answers: ["quan tâm", "cảm xúc"]
+      }
+    ]
+  },
+  {
+    id: "de2_van_hay_chu_tot",
+    tabName: "Đề 2: Văn hay chữ tốt",
+    title: "VĂN HAY CHỮ TỐT",
+    paragraphs: [
+      "Thuở đi học, Cao Bá Quát viết chữ rất xấu nên nhiều bài văn dù hay vẫn bị thầy cho điểm kém.",
+      "Một hôm, có bà cụ hàng xóm sang khẩn khoản:",
+      "— Gia đình già có một việc oan uổng muốn kêu quan, nhờ cậu viết giúp cho lá đơn, có được không?",
+      "Cao Bá Quát vui vẻ trả lời:",
+      "— Tưởng việc gì khó, chứ việc ấy cháu xin sẵn lòng.",
+      "Lá đơn viết lí lẽ rõ ràng, Cao Bá Quát yên trí quan sẽ xét nỗi oan cho bà cụ. Nào ngờ, chữ ông xấu quá, quan đọc không được nên thét lính đuổi bà ra khỏi huyện đường. Về nhà, bà kể lại câu chuyện khiến Cao Bá Quát vô cùng ân hận. Ông biết dù văn hay đến đâu mà chữ không ra chữ cũng chẳng ích gì. Từ đó, ông dốc hết sức luyện viết chữ sao cho đẹp.",
+      "Sáng sáng, ông cầm que vạch lên cột nhà luyện chữ cho cứng cáp. Mỗi buổi tối, ông viết xong mười trang vở mới chịu đi ngủ. Chữ viết đã tiến bộ, ông lại mượn những cuốn sách chữ viết đẹp làm mẫu để luyện nhiều kiểu chữ khác nhau.",
+      "Kiên trì luyện tập suốt mấy năm, chữ ông mỗi ngày một đẹp. Tài viết chữ đẹp của Cao Bá Quát đã vang xa khắp vùng. Người dân thường tới nhà ông xin câu đối về treo, nhất là vào dịp Tết.",
+      "Không những viết chữ đẹp, Cao Bá Quát còn nổi tiếng về tài văn thơ. Ông có thể \"xuất khẩu thành thơ\", làm câu đối mọi lúc, mọi nơi, ý tứ rất chuẩn mực, sắc sảo. Tài năng văn chương của ông khiến cả nhà vua cũng phải khâm phục. Ông nổi danh khắp nước là người văn hay chữ tốt."
+    ],
+    author: "Theo Trương Chính – Đỗ Lê Chẩn (Tiếng Việt 4, Tập 1 – Sách Cánh Diều)",
+    questions: [
+      {
+        type: "mcq",
+        q: "Thuở đi học, vì sao Cao Bá Quát thường bị điểm kém?",
+        options: [
+          "Vì Cao Bá Quát viết chữ rất xấu.",
+          "Vì Cao Bá Quát lười học.",
+          "Vì Cao Bá Quát mải chơi.",
+          "Vì Cao Bá Quát không chịu khó làm bài tập."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Thái độ Cao Bá Quát như thế nào khi nhận lời viết đơn giúp bà cụ hàng xóm?",
+        options: [
+          "Vui vẻ nhận lời.",
+          "Do dự, e ngại.",
+          "Từ chối không giúp.",
+          "Phân vân, do dự nhưng cuối cùng vẫn giúp đỡ bà cụ."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Sự việc gì xảy ra khiến Cao Bá Quát vô cùng ân hận?",
+        options: [
+          "Lá đơn của Cao Bá Quát viết chữ quá xấu, quan không đọc được nên thét lính đuổi bà cụ về, khiến bà cụ không giải được nỗi oan.",
+          "Bà cụ nói năng không rõ ràng.",
+          "Quan không chịu đọc lá đơn của bà cụ.",
+          "Cả a, b, c đều đúng."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Cao Bá Quát rút ra bài học gì sau khi nghe bà cụ kể lại sự việc?",
+        options: [
+          "Văn hay mà chữ không ra chữ thì chẳng ích gì.",
+          "Chữ xấu hay đẹp không quan trọng.",
+          "Chữ đẹp quan trọng hơn văn hay.",
+          "Cần phải chăm chỉ đọc sách nhiều hơn nữa để giúp ích cho những người xung quanh mình."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Buổi tối ông viết bao nhiêu trang vở mới đi ngủ?",
+        options: [
+          "Mười trang.",
+          "Mười quyển.",
+          "Chín trang.",
+          "Một quyển vở."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Cao Bá Quát mượn những cuốn có chữ viết đẹp để làm gì?",
+        options: [
+          "Để ông luyện thêm nhiều kiểu chữ khác nhau.",
+          "Để ông luyện chép lại các bài thơ.",
+          "Để ông học thuộc các tác phẩm.",
+          "Để ông trình nộp lên cho quan huyện."
+        ]
+      },
+      {
+        type: "fill",
+        q: "Chọn từ thích hợp điền vào chỗ trống để hoàn thành nội dung sau:",
+        wordBank: ["kiên trì", "nổi danh", "thông minh"],
+        segments: [
+          "Ca ngợi tính ",
+          ", quyết tâm sửa chữ viết xấu của Cao Bá Quát. Sau khi hiểu chữ xấu rất có hại, Cao Bá Quát đã dốc sức rèn luyện, trở thành người ",
+          " văn hay chữ tốt."
+        ],
+        answers: ["kiên trì", "nổi danh"]
+      },
+      {
+        type: "tf",
+        q: "Câu chuyện khuyên các em điều gì? (Chọn Đúng hoặc Sai cho mỗi ý)",
+        statements: [
+          { text: "Kiên trì luyện viết, nhất định chữ sẽ đẹp.", answer: "Đ" },
+          { text: "Kiên trì làm một việc gì đó, nhất định sẽ thành công.", answer: "Đ" },
+          { text: "Có chí thì nên.", answer: "Đ" },
+          { text: "Công thành danh toại.", answer: "S" }
         ]
       }
     ]
   },
   {
-    id: "bai2",
-    tabName: "Bài 2: Bài học từ đàn kiến",
-    title: "BÀI HỌC TỪ ĐÀN KIẾN",
+    id: "de3_khu_vuon",
+    tabName: "Đề 3: Nếu em có một khu vườn",
+    title: "NẾU EM CÓ MỘT KHU VƯỜN",
     paragraphs: [
-      "Một buổi chiều mùa hạ, Nam ngồi quan sát một đàn kiến nhỏ đang tìm cách đưa một mẩu bánh mì lớn về tổ. Mẩu bánh nặng gấp nhiều lần cơ thể bé xíu của từng chú kiến, nên một con không thể nào nhấc nổi.",
-      "Thế nhưng, chẳng con nào bỏ cuộc. Chúng nhanh chóng gọi thêm đồng đội tới. Hàng chục chú kiến xúm lại, con đẩy phía sau, con kéo phía trước, cùng nhịp nhàng di chuyển từng chút một. Cuối cùng, mẩu bánh cũng được đưa về tổ an toàn trước khi cơn mưa rào ập xuống."
+      "Nếu em có một khu vườn thật rộng, em sẽ trồng thật nhiều loại cây.",
+      "Em sẽ trồng cây mít, hái lá mít làm một bầy trâu chia cho các bạn. Mỗi chiều, chiếc lá mít sẽ thành chong chóng, em chạy ù ù để gió thổi lồng lộng cho chong chóng xoay tít. Em sẽ xâu những chiếc lá vàng, lá đỏ thành vòng lá, đội lên đầu, hoá thành công chúa.",
+      "Em sẽ trồng cây me. Gốc me mát rượi. Mẹ quét sạch bong đất cát, để mỗi xế trưa ngủ dậy, hai chị em dẫn nhau ra ngồi chơi. Lá me non mẹ nấu canh cá nục, vị chua thơm ăn quanh năm không ngán.",
+      "Em sẽ trồng những cây anh đào làm hàng rào. Hoa sẽ nở rộ mỗi độ xuân về. Những chùm hoa phơn phớt hồng, phơn phớt tím, thoang thoảng hương, hoà lẫn với mùi rơm rạ trong buổi sáng đẫm sương.",
+      "Em cũng sẽ dành một khoảnh vườn để trồng hoa giấy, hoa hồng, hoa nhài và cả những khóm hoa dại bé xíu, trắng muốt. Từng đàn bướm vàng, bướm trắng,… sẽ cứ thế rủ nhau bay về…",
+      "Tiếng chim nhao nhác ngoài ban công khiến em sực tỉnh. Chắc là đàn chim sẻ đang nhảy nhót trong chậu cải mới nhú mầm li ti. Từ ngày cả nhà chuyển ra thành phố, mẹ dạy em trồng cây trong những chiếc chậu be bé xinh xinh. Và ngày nào em cũng không thôi mơ ước, nếu em có một khu vườn như ở quê…"
     ],
-    author: "Truyện đọc lớp 4",
+    author: "Theo Trương Huỳnh Như Trân (Tiếng Việt 4, Tập 1 – Kết nối tri thức)",
     questions: [
       {
-        q: "Đàn kiến trong câu chuyện đang làm công việc gì?",
+        type: "mcq",
+        q: "Bạn nhỏ mong muốn điều gì?",
         options: [
-          "Tìm cách đưa một mẩu bánh mì lớn về tổ",
-          "Xây dựng lại chiếc tổ mới trước cơn mưa",
-          "Đi tìm kiếm nguồn nước uống trong vườn",
-          "Chạy trốn khỏi cơn mưa rào mùa hạ"
+          "Có một khu vườn thật rộng.",
+          "Có đồ chơi đẹp.",
+          "Được đi du lịch.",
+          "Được về quê."
         ]
       },
       {
-        q: "Vì sao lúc đầu một chú kiến không thể đưa mẩu bánh về tổ?",
+        type: "mcq",
+        q: "Nếu có một khu vườn thật rộng, bạn nhỏ sẽ làm gì?",
         options: [
-          "Vì mẩu bánh nặng gấp nhiều lần cơ thể bé xíu của nó",
-          "Vì đường về tổ quá xa và nhiều sỏi đá",
-          "Vì trời đang bắt đầu đổ cơn mưa lớn",
-          "Vì chú kiến bị đau chân không đi được"
+          "Trồng rất nhiều loại cây.",
+          "Cắm trại trong vườn nhà.",
+          "Làm nhà bằng đất.",
+          "Cả a, b, c đúng."
         ]
       },
       {
-        q: "Đàn kiến đã làm gì để đưa được mẩu bánh về tổ?",
+        type: "mcq",
+        q: "Trong khu vườn mơ ước, bạn nhỏ muốn trồng những loại cây gì?",
         options: [
-          "Gọi thêm đồng đội tới, cùng nhau kẻ đẩy người kéo nhịp nhàng",
-          "Chia nhỏ mẩu bánh thành từng vụn nhỏ",
-          "Đợi cơn mưa tạnh rồi mới tiếp tục tha về",
-          "Cả a và b đều đúng"
+          "Tất cả các đáp án trên đúng.",
+          "Cây mít, cây me, cây anh đào.",
+          "Hoa giấy, hoa hồng, hoa nhài.",
+          "Những khóm hoa dại."
         ]
       },
       {
-        q: "Câu chuyện khuyên chúng ta điều gì?",
+        type: "mcq",
+        q: "Từ ngày cả nhà chuyển ra thành phố, mẹ dạy bạn nhỏ trồng cây ở đâu?",
         options: [
-          "Biết đoàn kết, hợp sức và kiên trì thì việc khó mấy cũng thành công",
-          "Cần chăm chỉ tích trữ thức ăn cho mùa mưa",
-          "Không nên đi chơi xa khi trời sắp có mưa rào",
-          "Nên biết quan sát thế giới thiên nhiên xung quanh"
+          "Trong những chiếc chậu bé xinh.",
+          "Trong những thùng xốp cồng kềnh.",
+          "Trong thùng nhựa.",
+          "Trong hộp."
         ]
+      },
+      {
+        type: "mcq",
+        q: "Âm thanh gì đã khiến bạn nhỏ sực tỉnh?",
+        options: [
+          "Tiếng chim.",
+          "Tiếng hát.",
+          "Tiếng mẹ gọi.",
+          "Tiếng còi xe."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Vì sao khu vườn hiện ra rất sống động trong trí tưởng tượng của bạn nhỏ?",
+        options: [
+          "Vì bạn nhỏ đã trải nghiệm về một khu vườn ở quê.",
+          "Vì bạn nhỏ có trí tưởng tượng rất phong phú.",
+          "Vì bạn nhỏ rất yêu cây cỏ.",
+          "Vì bạn nhỏ rất thích làm vườn."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Trong câu: “Những chùm hoa phơn phớt hồng, phơn phớt tím, thoang thoảng hương, hòa lẫn với mùi rơm rạ trong buổi sáng đẫm sương.” Có các tính từ là:",
+        options: [
+          "Phơn phớt hồng, phơn phớt tím, thoang thoảng.",
+          "Anh đào, hàng rào, nở rộ, phơn phớt hồng, phơn phớt tím.",
+          "Trồng cây, hàng rào, nở rộ, xuân về.",
+          "Chùm hoa, phơn phớt hồng, phơn phớt tím, thoang thoảng, hương, hòa lẫn."
+        ]
+      },
+      {
+        type: "fill",
+        q: "Chọn từ thích hợp điền vào chỗ trống để hoàn thành đoạn văn sau:",
+        wordBank: ["ước mơ", "hoài bão", "ý nghĩa"],
+        segments: [
+          "Bài văn đề cập đến ước mơ của bạn nhỏ là có một khu vườn. Nếu bạn thực hiện được ",
+          " đấy, bạn sẽ trồng thật nhiều các loại cây khác nhau. Mỗi loại cây mang một ",
+          " nhất định."
+        ],
+        answers: ["ước mơ", "ý nghĩa"]
+      }
+    ]
+  },
+  {
+    id: "de4_nhung_vet_dinh",
+    tabName: "Đề 4: Những vết đinh",
+    title: "NHỮNG VẾT ĐINH",
+    paragraphs: [
+      "Có một cậu bé nọ tính hay cáu kỉnh. Cha cậu bèn đưa cho cậu một túi đinh và bảo:",
+      "— Mỗi lần con cáu kỉnh với ai, con hãy đóng một cái đinh lên hàng rào gỗ.",
+      "Ngày đầu tiên, cậu bé đã đóng 15 cái đinh lên hàng rào. Nhưng sau vài tuần, cậu đã biết kiềm chế những cơn nóng giận, số đinh cậu đóng trên hàng rào ngày một ít đi. Cậu nhận thấy kiềm chế cơn giận còn dễ hơn là phải đóng một cái đinh lên hàng rào.",
+      "Đến một hôm, cậu đã không còn cáu giận với ai trong suốt cả ngày. Cậu thưa với cha. Người cha bảo:",
+      "— Sau một ngày mà con không hề cáu giận ai, con hãy nhổ một cái đinh ra khỏi hàng rào.",
+      "Ngày lại trôi qua, rồi cũng đến một hôm cậu bé hãnh diện khoe với cha rằng không còn một cái đinh nào trên hàng rào. Cha liền dẫn cậu đến bên hàng rào, bảo:",
+      "— Con đã làm mọi việc rất tốt. Nhưng hãy nhìn lên hàng rào: Dù con đã nhổ đinh đi, vết đinh vẫn còn. Nếu con xúc phạm ai đó trong cơn giận, lời xúc phạm của con cũng giống như những chiếc đinh này: Chúng để lại những vết thương khó lành trong lòng người khác và cả trong lòng con nữa. Mà vết thương tinh thần còn tệ hơn những vết đinh rất nhiều."
+    ],
+    author: "Mai Văn Khôi (Tiếng Việt 4, Tập 1 – Sách Cánh Diều)",
+    questions: [
+      {
+        type: "mcq",
+        q: "Cậu bé trong bài đọc có tính cách như thế nào?",
+        options: [
+          "Hay cáu kỉnh.",
+          "Hiếu động và vui tính.",
+          "Hiền lành và ngoan ngoãn.",
+          "Hay giúp đỡ người khác."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Người bố đã nghĩ ra cách gì để giúp cậu bé thay đổi tính cách của mình?",
+        options: [
+          "Mỗi khi cậu bé cáu kỉnh với ai thì yêu cầu cậu đóng một cái đinh lên hàng rào gỗ.",
+          "Mỗi khi cậu bé cáu kỉnh với ai thì sẽ phạt cậu bé thật nặng.",
+          "Mỗi khi cậu bé cáu kỉnh với ai thì yêu cầu cậu đi xin lỗi người đó ngay.",
+          "Mỗi khi cậu bé cáu kỉnh với ai thì yêu cầu cậu viết một bản kiểm điểm."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Sau vài tuần, cậu bé đã thay đổi như thế nào?",
+        options: [
+          "Cậu bé đã biết kiềm chế những cơn nóng giận.",
+          "Cậu bé ngày càng hay cáu kỉnh hơn.",
+          "Cậu bé trở nên yêu thích việc đóng đinh.",
+          "Cậu bé chẳng thay đổi gì cả."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Người cha yêu cầu con trai “Sau một ngày mà con không hề cáu giận ai, con hãy nhổ một cái đinh ra khỏi hàng rào” nhằm mục đích gì?",
+        options: [
+          "Nhằm giúp cậu bé nhận ra những dấu vết của chiếc đinh vẫn sẽ còn mãi trên hàng rào dù chiếc đinh đã được gỡ ra.",
+          "Nhằm giúp hàng rào không còn những chiếc đinh xấu xí nữa.",
+          "Nhằm giúp cậu bé thu hoạch lại được những chiếc đinh để sử dụng cho mục đích khác.",
+          "Nhằm giúp cậu bé hiểu ra việc đóng đinh vào hàng rào thì dễ, nhưng để gỡ ra thì mất nhiều công sức hơn."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Lời xúc phạm ai đó trong cơn giận giống như những vết đinh đã đóng, chúng để lại gì?",
+        options: [
+          "Để lại những vết thương khó lành trong lòng người khác và cả trong lòng người nói ra.",
+          "Để lại sự giận dữ cho cả hai bên.",
+          "Để lại vết thương ngoài da khó lành.",
+          "Cả a, b, c đúng."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Chi tiết “số lượng đinh cậu đóng trên hàng rào ngày một ít đi” cho chúng ta thấy sự thay đổi gì ở cậu bé?",
+        options: [
+          "Cậu bé đã bắt đầu kiềm chế dần cơn giận của mình, không dễ dàng bị tác động bởi môi trường xung quanh.",
+          "Cậu bé ngày càng lười biếng hơn.",
+          "Cậu bé không còn nổi nóng với bất cứ người nào hay việc gì nữa."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Theo em, người cha trong truyện là người như thế nào?",
+        options: [
+          "Biết dạy con cách kiềm chế cơn tức giận.",
+          "Biết cách dạy con về lòng nhân hậu.",
+          "Biết cách chữa vết thương tinh thần.",
+          "Biết cách tránh xúc phạm người khác."
+        ]
+      },
+      {
+        type: "fill",
+        q: "Chọn từ thích hợp điền vào chỗ trống để hoàn thành đoạn văn sau:",
+        wordBank: ["nhớ thương", "tình yêu", "tổn thương"],
+        segments: [
+          "Hãy luôn biết trân trọng các mối quan hệ quanh mình. Cần đối xử với người khác bằng ",
+          " và sự tôn trọng. Bởi vì, một khi đã khiến người khác ",
+          ", dù có nói lời xin lỗi đi chăng nữa, những vết sẹo cũng chẳng hề biến mất."
+        ],
+        answers: ["tình yêu", "tổn thương"]
+      }
+    ]
+  },
+  {
+    id: "de5_mon_qua",
+    tabName: "Đề 5: Món quà",
+    title: "MÓN QUÀ",
+    paragraphs: [
+      "Mấy hôm nay, Chi đang rất bối rối. Tuần sau là đến sinh nhật Vy – nhỏ bạn rất thân của Chi rồi. Chi nghĩ mãi mà chẳng biết tặng Vy cái gì. Chợt nhớ hôm trước, trong giờ học tiếng Anh, Chi có nghe Vy tâm sự với Thư: \"Vy thích lật từng trang từ điển hơn là tra nghĩa trên máy tính.\".",
+      "Tan học, Chi ra nhà sách, nhưng khi nhìn bảng giá thì em lè lưỡi: “Eo ôi, hơn trăm ngàn!”. Nhưng tặng Vy món quà gì khác thì em cũng không biết. Em xin phép má cho mổ con heo đất. Nhưng mổ heo ra, vẫn còn thiếu mười ngàn. Má đưa cho Chi mười ngàn, cười: \"Má cho vay nhé!\". Chi thích quá. Vậy là em đã có đủ tiền mua quyển từ điển tặng Vy rồi.",
+      "Vậy mà đùng một cái, có tin Thư phải mổ ruột thừa. Nhà Thư nghèo nên khi Thư bị bệnh bất ngờ thế này chắc ba má bạn không xoay xở kịp. Cô chủ nhiệm và cả lớp quyết định mở đợt quyên góp nhanh để đỡ đần một phần viện phí cho Thư. Tự nhiên lúc đó, Chi nhớ tới sinh nhật Vy, nhớ tới quyển từ điển vẫn còn nằm trong nhà sách.",
+      "Nhưng Chi lại nghĩ tới Thư đang nằm thiêm thiếp trong bệnh viện. Thế là không một chút đắn đo, Chi đem góp số tiền tiết kiệm, trong đó có mười ngàn đồng sáng nay má vừa cho vay.",
+      "Vậy là sinh nhật Vy, Chi không có quyển từ điển để tặng bạn như dự kiến. Nhưng mà không sao, Chi sẽ làm cho bạn cái móc khoá thật đặc biệt, một cái móc khoá có hình quyển từ điển nhỏ xíu thật dễ thương."
+    ],
+    author: "Theo Trần Tùng Chinh (Tiếng Việt 4, Tập 2 – Sách Cánh Diều)",
+    questions: [
+      {
+        type: "mcq",
+        q: "Người bạn thân của Chi là ai?",
+        options: [
+          "Vy.",
+          "Thư.",
+          "Dũng.",
+          "Linh."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Chi định tặng Vy món quà gì trong dịp sinh nhật?",
+        options: [
+          "Quyển từ điển.",
+          "Cái móc khóa.",
+          "Con heo đất.",
+          "Quyển sổ tay."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Chi đã có hành động như thế nào khi không đủ tiền mua quyển từ điển tặng Vy?",
+        options: [
+          "Xin phép má mổ heo đất nhưng không đủ, má đã đưa cho Chi thêm mười ngàn.",
+          "Xin phép má mổ heo đất.",
+          "Xin tiền má.",
+          "Xin thêm tiền của ba."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Tại sao Chi lại không một chút đắn đo quyên góp tiền tiết kiệm của mình cho Thư?",
+        options: [
+          "Tại vì Thư cần phải mổ ruột thừa nhưng nhà Thư lại có hoàn cảnh khó khăn.",
+          "Tại vì Thư là bạn cùng lớp của Chi.",
+          "Tại vì mẹ khuyên Chi quyên góp.",
+          "Tại vì cô giáo khuyên Chi quyên góp."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Em có cảm nhận gì về nhân vật Chi trong câu chuyện trên?",
+        options: [
+          "Là một người có trái tim yêu thương và biết giúp đỡ người khác.",
+          "Là một người lạnh lùng và mặc kệ bạn cùng lớp khi bạn bị bệnh.",
+          "Là một người ích kỉ không quan tâm tới ai.",
+          "Là một người học sinh giỏi."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Hành động quyên góp ủng hộ Thư của cô giáo và các bạn cùng lớp có ý nghĩa gì?",
+        options: [
+          "Tất cả các đáp án trên đúng.",
+          "Thể hiện sự đoàn kết của một tập thể.",
+          "Thể hiện tình yêu thương, quan tâm, giúp đỡ đến Thư.",
+          "Thể hiện sự chia sẻ, đồng cảm với những khó khăn của gia đình Thư."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Bài học em rút ra từ câu chuyện Món quà là gì?",
+        options: [
+          "Cả a và b đúng.",
+          "Mỗi chúng ta cần phải có tình yêu thương giữa con người với con người.",
+          "Quan tâm, chia sẻ đồng cảm với những người có hoàn cảnh khó khăn.",
+          "Lắng nghe ý kiến của mọi người."
+        ]
+      },
+      {
+        type: "fill",
+        q: "Chọn từ thích hợp điền vào chỗ trống để hoàn thành nội dung bài:",
+        wordBank: ["niềm vui", "nhân ái"],
+        segments: [
+          "Câu chuyện ca ngợi tấm lòng ",
+          " của bạn Chi. Chính sự yêu thương, cảm thông, chia sẻ của Chi là ",
+          ", là sợi dây gắn kết tình bạn."
+        ],
+        answers: ["nhân ái", "niềm vui"]
+      }
+    ]
+  },
+  {
+    id: "de6_bao_tuong",
+    tabName: "Đề 6: Tờ báo tường của tôi",
+    title: "TỜ BÁO TƯỜNG CỦA TÔI",
+    paragraphs: [
+      "Chiều nay, tôi phải xuống nhà thằng Eng để bàn với nó về tên tờ báo tường đón Tết Trung thu. Con đường đến nhà Eng đi qua một con dốc. Đang đi, tôi bỗng khựng lại, suýt nữa hét toáng lên vì sợ hãi. Ngay trước mặt tôi, có người nằm bên gốc cây. Bên cạnh chiếc xe máy, ngổn ngang những bao hàng. Người bị nạn kêu yếu ớt:",
+      "— Cháu ơi, gọi người cứu bác với!",
+      "Tôi đứng ngây ra, tim đập thình thịch. Cố trấn tĩnh, tôi đáp:",
+      "— Bác đợi cháu nhé!",
+      "“Phải đến đồn biên phòng”... Thoáng nghĩ thế, tôi liền chạy theo con đường gần nhất. Trời bắt đầu nhá nhem tối. Khu rừng âm u. Tiếng mấy con chim kêu “túc... túc...” không ngớt. Tôi chạy nhanh hơn. Gió thổi vù vù bên tai, bàn chân đau nhói vì giẫm lên đá răng mèo. “Phải cố lên! Người bị nạn nguy mất...”. Cuối cùng, cánh cổng của đồn biên phòng cũng hiện ra. Một chú bộ đội đứng gác cất tiếng hỏi tôi:",
+      "— Có việc gì thế cháu?",
+      "— Cháu thấy người bị tai nạn bên đường nên tới báo cho các chú ạ.",
+      "Nhìn khuôn mặt đỏ bừng, nhễ nhại mồ hôi của tôi, chú như đoán được câu chuyện. Nhấc điện thoại lên, chú liên lạc với đồng đội đang đi tuần tra địa bàn để thông báo sự việc. Xong xuôi, chú vỗ vai tôi cười bảo:",
+      "— Cháu gan dạ và tốt bụng quá! Hi vọng, người gặp nạn sẽ được cứu kịp thời.",
+      "Ngày hôm sau, câu chuyện tôi giúp các chú bộ đội biên phòng cứu được người bị nạn lan đi khắp nơi. Tôi thấy rất vui. Tôi còn vui hơn khi tìm được nhan đề “Trăng Rằm yêu thương” cho tờ báo tường. Thằng Eng chắc hẳn sẽ rất thích cái tên đó."
+    ],
+    author: "Nguyễn Luân (Tiếng Việt 4, Tập 2 – Kết nối tri thức)",
+    questions: [
+      {
+        type: "mcq",
+        q: "Cậu bé xuống nhà Eng để làm gì?",
+        options: [
+          "Để bàn về tên tờ báo tường đón Tết Trung thu.",
+          "Để chơi với Eng.",
+          "Để bàn về chuyến đi chơi của hai đứa.",
+          "Để thăm Eng bị ốm."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Trên con đường đến nhà bạn, cậu bé đã nhìn thấy sự việc gì?",
+        options: [
+          "Một người nằm bên gốc cây, bên cạnh chiếc xe máy, ngổn ngang những bao hàng.",
+          "Một cụ già đang qua đường khi có rất nhiều phương tiện đi lại.",
+          "Một vụ va chạm giao thông nghiêm trọng.",
+          "Cậu bé nhìn thấy cánh cổng của đồn biên phòng hiện ra và có một chú bộ đội đứng ở đó."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Cậu bé có cảm xúc thế nào khi nhìn thấy cảnh tượng đó?",
+        options: [
+          "Sợ hãi.",
+          "Ngạc nhiên.",
+          "Hoảng loạn.",
+          "Lo lắng."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Để cứu người bị nạn, cậu bé đã làm gì?",
+        options: [
+          "Chạy theo con đường gần nhất đến đồn biên phòng.",
+          "Kêu gọi mọi người đến giúp đỡ.",
+          "Đỡ người bị nạn dậy.",
+          "Đưa người bị nạn đến bệnh viện gần nhất."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Qua câu chuyện trên, em thấy cậu bé là người như thế nào?",
+        options: [
+          "Tốt bụng, dũng cảm.",
+          "Nhiệt tình, hoạt bát.",
+          "Năng nổ, hòa đồng.",
+          "Chăm chỉ, siêng năng."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Tờ báo tường của cậu bé có nhan đề là gì?",
+        options: [
+          "Trăng Rằm yêu thương.",
+          "Đêm Trăng Rằm.",
+          "Trung thu nhớ thương.",
+          "Trung thu mến thương."
+        ]
+      },
+      {
+        type: "mcq",
+        q: "Vì sao cậu bé lại dùng từ yêu thương đặt tên cho tờ báo tường?",
+        options: [
+          "Vì cậu bé muốn lan toả tình yêu thương đến các bạn của mình.",
+          "Vì cậu bé đã hiểu được ý nghĩa của tình yêu thương trong cuộc sống.",
+          "Vì cậu bé đã làm được một việc thể hiện tình yêu thương với người gặp hoạn nạn.",
+          "Vì cậu bé thấy được tình yêu thương của mình dành cho người khác."
+        ]
+      },
+      {
+        type: "fill",
+        q: "Chọn từ thích hợp điền vào chỗ trống để hoàn thành nội dung bài:",
+        wordBank: ["can đảm", "nhân hậu"],
+        segments: [
+          "Câu chuyện thể hiện sự dũng cảm, tấm lòng ",
+          " của cậu bé. Cậu đã ",
+          " vượt qua nỗi sợ hãi cùng với những khó khăn khi một mình phải chạy trên con đường rừng vắng vẻ vào lúc chiều muộn để báo tin cho các chú bộ đội kịp thời cứu giúp người bị nạn."
+        ],
+        answers: ["nhân hậu", "can đảm"]
       }
     ]
   }
 ];
 
 // =========================================================================
-// HỆ THỐNG XỬ LÝ LOGIC: ĐẢO ĐỀ, GIỮ ĐÁP ÁN TỔNG HỢP, LƯU TRẠNG THÁI
+// LOGIC XỬ LÝ: ĐẢO ĐỀ, ĐẢO ĐÁP ÁN, LƯU TIẾN ĐỘ & CHẤM ĐIỂM
 // =========================================================================
-const STORAGE_PREFIX = "tv_dochieu_v1_";
+const STORAGE_PREFIX = "tv4_hk1_dochieu_";
 let currentLessonIndex = 0;
 let currentState = null;
 
-// Kiểm tra đáp án dạng tổng hợp để không đảo lên trên
 function isFixedOption(text) {
   const t = text.trim().toLowerCase();
-  return /^(tất cả|cả a|cả b|cả hai|cả ba|cả 2|cả 3|các ý trên|tất cả các ý)/.test(t);
+  return /^(tất cả|cả a|cả b|cả hai|cả ba|cả 2|cả 3|các ý trên|tất cả các ý|tất cả các đáp án)/.test(t);
 }
 
-// Hàm xáo trộn mảng (Fisher-Yates)
 function shuffleArray(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -458,36 +1019,49 @@ function shuffleArray(arr) {
   return copy;
 }
 
-// Tạo đề đã xáo trộn cho 1 bài học
 function createShuffledState(lesson) {
   const qIndices = shuffleArray(lesson.questions.map((_, idx) => idx));
   const items = qIndices.map(qIdx => {
     const qObj = lesson.questions[qIdx];
-    // Gắn nhãn gốc: index 0 luôn là đáp án đúng
-    const taggedOpts = qObj.options.map((text, idx) => ({
-      text,
-      isCorrect: idx === 0,
-      fixed: isFixedOption(text)
-    }));
 
-    const movable = shuffleArray(taggedOpts.filter(o => !o.fixed));
-    const fixed = taggedOpts.filter(o => o.fixed);
-    const finalOpts = [...movable, ...fixed];
+    if (qObj.type === "mcq") {
+      const taggedOpts = qObj.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === 0,
+        fixed: isFixedOption(text)
+      }));
+      const movable = shuffleArray(taggedOpts.filter(o => !o.fixed));
+      const fixed = taggedOpts.filter(o => o.fixed);
+      return {
+        qIdx,
+        type: "mcq",
+        options: [...movable, ...fixed],
+        selectedOptIdx: null
+      };
+    }
 
-    return {
-      qIdx,
-      options: finalOpts,
-      selectedOptIdx: null
-    };
+    if (qObj.type === "fill") {
+      return {
+        qIdx,
+        type: "fill",
+        shuffledBank: shuffleArray(qObj.wordBank),
+        userAnswers: qObj.answers.map(() => "")
+      };
+    }
+
+    if (qObj.type === "tf") {
+      return {
+        qIdx,
+        type: "tf",
+        statementOrder: shuffleArray(qObj.statements.map((_, i) => i)),
+        userAnswers: qObj.statements.map(() => "")
+      };
+    }
   });
 
-  return {
-    items,
-    submitted: false
-  };
+  return { items, submitted: false };
 }
 
-// Tải hoặc khởi tạo trạng thái bài học
 function loadLessonState(lesson) {
   const saved = localStorage.getItem(STORAGE_PREFIX + lesson.id);
   if (saved) {
@@ -508,10 +1082,9 @@ function saveLessonState(lessonId, state) {
   const statusEl = document.getElementById("saveStatus");
   const now = new Date();
   const timeStr = now.getHours().toString().padStart(2, '0') + ":" + now.getMinutes().toString().padStart(2, '0');
-  statusEl.innerHTML = `💾 Đã lưu tiến độ lúc ${timeStr}`;
+  statusEl.textContent = `💾 Đã tự động lưu tiến độ lúc ${timeStr}`;
 }
 
-// Hiển thị danh sách thẻ chọn bài
 function renderTabs() {
   const tabsEl = document.getElementById("lessonTabs");
   tabsEl.innerHTML = LESSONS.map((lesson, idx) => `
@@ -521,14 +1094,33 @@ function renderTabs() {
   `).join("");
 }
 
-// Chuyển bài
 function selectLesson(idx) {
   currentLessonIndex = idx;
   renderTabs();
   renderCurrentLesson();
 }
 
-// Hiển thị nội dung bài đọc và câu hỏi
+function isQuestionAnswered(item) {
+  if (item.type === "mcq") return item.selectedOptIdx !== null;
+  if (item.type === "fill") return item.userAnswers.every(a => a !== "");
+  if (item.type === "tf") return item.userAnswers.every(a => a !== "");
+  return false;
+}
+
+function isQuestionCorrect(lesson, item) {
+  const qData = lesson.questions[item.qIdx];
+  if (item.type === "mcq") {
+    return item.selectedOptIdx !== null && item.options[item.selectedOptIdx].isCorrect;
+  }
+  if (item.type === "fill") {
+    return qData.answers.every((ans, i) => item.userAnswers[i] === ans);
+  }
+  if (item.type === "tf") {
+    return item.statementOrder.every((origIdx, pos) => item.userAnswers[pos] === qData.statements[origIdx].answer);
+  }
+  return false;
+}
+
 function renderCurrentLesson() {
   const lesson = LESSONS[currentLessonIndex];
   currentState = loadLessonState(lesson);
@@ -544,52 +1136,108 @@ function renderCurrentLesson() {
     const qData = lesson.questions[item.qIdx];
     let cardClass = "question-card";
     let feedbackHtml = "";
+    let bodyHtml = "";
 
     if (currentState.submitted) {
-      const chosen = item.selectedOptIdx !== null ? item.options[item.selectedOptIdx] : null;
-      if (chosen && chosen.isCorrect) {
+      if (isQuestionCorrect(lesson, item)) {
         cardClass += " card-correct";
         feedbackHtml = `<div class="feedback-tag fb-ok">✔ Chính xác!</div>`;
       } else {
         cardClass += " card-wrong";
-        const correctLetter = letters[item.options.findIndex(o => o.isCorrect)];
-        feedbackHtml = `<div class="feedback-tag fb-err">✘ Chưa đúng — Đáp án đúng là ${correctLetter}</div>`;
       }
     }
 
-    const optionsHtml = item.options.map((opt, optIdx) => {
-      const isChecked = item.selectedOptIdx === optIdx;
-      let optClass = "opt-item";
-      if (isChecked) optClass += " selected";
-
-      if (currentState.submitted) {
-        if (opt.isCorrect) {
-          optClass += " opt-correct";
-        } else if (isChecked && !opt.isCorrect) {
-          optClass += " opt-wrong";
-        }
+    // 1. Dạng trắc nghiệm 4 lựa chọn
+    if (item.type === "mcq") {
+      if (currentState.submitted && !isQuestionCorrect(lesson, item)) {
+        const correctLetter = letters[item.options.findIndex(o => o.isCorrect)];
+        feedbackHtml = `<div class="feedback-tag fb-err">✘ Chưa đúng — Đáp án đúng là ${correctLetter}</div>`;
       }
 
-      return `
-        <label class="${optClass}">
-          <input type="radio" name="q_${displayIdx}" ${isChecked ? "checked" : ""} 
-                 ${currentState.submitted ? "disabled" : ""} 
-                 onchange="chooseOption(${displayIdx}, ${optIdx})">
-          <span><strong>${letters[optIdx]}.</strong> ${opt.text}</span>
-        </label>
+      bodyHtml = `<div class="options-list">` + item.options.map((opt, optIdx) => {
+        const isChecked = item.selectedOptIdx === optIdx;
+        let optClass = "opt-item";
+        if (isChecked) optClass += " selected";
+        if (currentState.submitted) {
+          if (opt.isCorrect) optClass += " opt-correct";
+          else if (isChecked && !opt.isCorrect) optClass += " opt-wrong";
+        }
+        return `
+          <label class="${optClass}">
+            <input type="radio" name="q_${displayIdx}" ${isChecked ? "checked" : ""}
+                   ${currentState.submitted ? "disabled" : ""}
+                   onchange="chooseMcq(${displayIdx}, ${optIdx})">
+            <span><strong>${letters[optIdx]}.</strong> ${opt.text}</span>
+          </label>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    // 2. Dạng điền từ vào chỗ trống
+    if (item.type === "fill") {
+      if (currentState.submitted && !isQuestionCorrect(lesson, item)) {
+        feedbackHtml = `<div class="feedback-tag fb-err">✘ Chưa đúng — Đáp án đúng lần lượt là: <strong>${qData.answers.join(", ")}</strong></div>`;
+      }
+
+      let passageHtml = qData.segments[0];
+      for (let b = 0; b < qData.answers.length; b++) {
+        const userVal = item.userAnswers[b];
+        let selClass = "fill-select";
+        if (currentState.submitted) {
+          selClass += (userVal === qData.answers[b]) ? " sel-correct" : " sel-wrong";
+        }
+        const optsHtml = `<option value="">-- Chọn từ --</option>` +
+          item.shuffledBank.map(w => `<option value="${w}" ${userVal === w ? "selected" : ""}>${w}</option>`).join("");
+
+        passageHtml += `<select class="${selClass}" ${currentState.submitted ? "disabled" : ""} onchange="chooseFill(${displayIdx}, ${b}, this.value)">${optsHtml}</select>`;
+        passageHtml += qData.segments[b + 1];
+      }
+
+      bodyHtml = `
+        <div class="word-bank"><strong>Từ gợi ý:</strong> ${item.shuffledBank.join(" &nbsp;|&nbsp; ")}</div>
+        <div class="fill-passage">${passageHtml}</div>
       `;
-    }).join("");
+    }
+
+    // 3. Dạng Đúng / Sai
+    if (item.type === "tf") {
+      if (currentState.submitted && !isQuestionCorrect(lesson, item)) {
+        const rightSeq = item.statementOrder.map((origIdx, pos) => `${letters[pos].toLowerCase()}-${qData.statements[origIdx].answer}`).join(", ");
+        feedbackHtml = `<div class="feedback-tag fb-err">✘ Chưa đúng — Đáp án đúng là: <strong>${rightSeq}</strong></div>`;
+      }
+
+      bodyHtml = `<div class="tf-list">` + item.statementOrder.map((origIdx, pos) => {
+        const st = qData.statements[origIdx];
+        const chosen = item.userAnswers[pos];
+        let rowClass = "tf-row";
+        if (currentState.submitted) {
+          rowClass += (chosen === st.answer) ? " tf-correct" : " tf-wrong";
+        }
+        return `
+          <div class="${rowClass}">
+            <span><strong>${letters[pos].toLowerCase()}.</strong> ${st.text}</span>
+            <div class="tf-btns">
+              <button type="button" class="tf-btn ${chosen === 'Đ' ? 'active' : ''}"
+                      ${currentState.submitted ? "disabled" : ""}
+                      onclick="chooseTf(${displayIdx}, ${pos}, 'Đ')">Đúng (Đ)</button>
+              <button type="button" class="tf-btn ${chosen === 'S' ? 'active' : ''}"
+                      ${currentState.submitted ? "disabled" : ""}
+                      onclick="chooseTf(${displayIdx}, ${pos}, 'S')">Sai (S)</button>
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
 
     return `
       <div class="${cardClass}">
         <div class="q-text"><span class="q-num">Câu ${displayIdx + 1}</span> ${qData.q}</div>
-        <div class="options-list">${optionsHtml}</div>
+        ${bodyHtml}
         ${feedbackHtml}
       </div>
     `;
   }).join("");
 
-  // Cập nhật khu vực điểm ở dưới cùng
   const resultBox = document.getElementById("resultBox");
   const btnSubmit = document.getElementById("btnSubmit");
   if (currentState.submitted) {
@@ -601,45 +1249,52 @@ function renderCurrentLesson() {
   }
 }
 
-// Học sinh chọn đáp án
-function chooseOption(displayIdx, optIdx) {
+function chooseMcq(displayIdx, optIdx) {
   if (currentState.submitted) return;
   currentState.items[displayIdx].selectedOptIdx = optIdx;
-  const lesson = LESSONS[currentLessonIndex];
-  saveLessonState(lesson.id, currentState);
+  saveLessonState(LESSONS[currentLessonIndex].id, currentState);
   renderCurrentLesson();
 }
 
-// Nộp bài và chấm điểm
+function chooseFill(displayIdx, blankIdx, val) {
+  if (currentState.submitted) return;
+  currentState.items[displayIdx].userAnswers[blankIdx] = val;
+  saveLessonState(LESSONS[currentLessonIndex].id, currentState);
+  renderCurrentLesson();
+}
+
+function chooseTf(displayIdx, pos, val) {
+  if (currentState.submitted) return;
+  currentState.items[displayIdx].userAnswers[pos] = val;
+  saveLessonState(LESSONS[currentLessonIndex].id, currentState);
+  renderCurrentLesson();
+}
+
 function submitQuiz() {
-  const unanswered = currentState.items.filter(it => it.selectedOptIdx === null).length;
+  const unanswered = currentState.items.filter(it => !isQuestionAnswered(it)).length;
   if (unanswered > 0) {
-    const confirmSubmit = confirm(`Em còn ${unanswered} câu chưa chọn đáp án. Em vẫn muốn nộp bài chứ?`);
-    if (!confirmSubmit) return;
+    if (!confirm(`Em còn ${unanswered} câu chưa hoàn thành. Em vẫn muốn nộp bài chứ?`)) return;
   }
   currentState.submitted = true;
-  const lesson = LESSONS[currentLessonIndex];
-  saveLessonState(lesson.id, currentState);
+  saveLessonState(LESSONS[currentLessonIndex].id, currentState);
   renderCurrentLesson();
   document.getElementById("resultBox").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function showScoreBox() {
+  const lesson = LESSONS[currentLessonIndex];
   const total = currentState.items.length;
-  const correctCount = currentState.items.filter(it => 
-    it.selectedOptIdx !== null && it.options[it.selectedOptIdx].isCorrect
-  ).length;
-  const score = ((correctCount / total) * 10).toFixed(1).replace(/\.0$/, "");
+  const correctCount = currentState.items.filter(it => isQuestionCorrect(lesson, it)).length;
+  const score = ((correctCount / total) * 10).toFixed(2).replace(/\.?0+$/, "");
 
   const resultBox = document.getElementById("resultBox");
   resultBox.style.display = "block";
   resultBox.innerHTML = `
     <div class="score-big">Kết quả: ${score} / 10 điểm</div>
-    <div>Em làm đúng <strong>${correctCount}/${total}</strong> câu hỏi. Hãy kéo lên trên để xem lại các câu màu xanh (đúng) và màu đỏ (sai) nhé!</div>
+    <div>Em làm đúng <strong>${correctCount}/${total}</strong> câu hỏi. Hãy xem lại các câu màu xanh (đúng) và màu đỏ (sai) ở phía trên nhé!</div>
   `;
 }
 
-// Làm lại bài và đảo toàn bộ câu hỏi + đáp án
 function resetCurrentLesson() {
   const lesson = LESSONS[currentLessonIndex];
   if (confirm("Em muốn làm lại bài này? Thứ tự câu hỏi và đáp án sẽ được đảo mới hoàn toàn.")) {
@@ -649,7 +1304,6 @@ function resetCurrentLesson() {
   }
 }
 
-// Khởi chạy trang
 renderTabs();
 renderCurrentLesson();
 </script>
