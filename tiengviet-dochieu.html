@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Tiếng Việt - Đọc hiểu (Lớp 4)</title>
+<style>
+  :root {
+    --primary: #1b7a43;
+    --primary-dark: #135930;
+    --primary-light: #e8f5ee;
+    --accent: #2ea35d;
+    --bg-page: #f2f8f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2d24;
+    --text-muted: #556b5d;
+    --border: #cde3d5;
+    --correct-bg: #dcfce7;
+    --correct-border: #16a34a;
+    --wrong-bg: #fee2e2;
+    --wrong-border: #dc2626;
+  }
+
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+  }
+
+  /* Header xanh mát */
+  header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 18px 16px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(19, 89, 48, 0.2);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    letter-spacing: 0.3px;
+  }
+  header p {
+    margin: 4px 0 0;
+    font-size: 0.92rem;
+    opacity: 0.92;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 18px auto 40px;
+    padding: 0 14px;
+  }
+
+  /* Thanh chọn từng bài riêng biệt */
+  .lesson-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    flex: 1 1 auto;
+    min-width: 140px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .tab-btn:hover {
+    background: var(--primary-light);
+    border-color: var(--accent);
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 3px 8px rgba(27, 122, 67, 0.25);
+  }
+
+  /* Thanh điều khiển trên cùng (Nút Làm lại + Trạng thái lưu) */
+  .top-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .save-status {
+    font-size: 0.88rem;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+  .btn-reset {
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1.5px solid #fdba74;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn-reset:hover {
+    background: #ffedd5;
+    border-color: #f97316;
+  }
+
+  /* Khung bài đọc hiểu */
+  .reading-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .reading-title {
+    margin: 0 0 12px;
+    color: var(--primary-dark);
+    font-size: 1.25rem;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .reading-content {
+    font-size: 1.05rem;
+    color: #1e293b;
+    text-align: justify;
+  }
+  .reading-content p {
+    margin: 0 0 10px;
+    text-indent: 24px;
+  }
+  .reading-author {
+    text-align: right;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* Thẻ câu hỏi */
+  .question-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    transition: 0.2s;
+  }
+  .question-card.card-correct {
+    background: #f4fdf7;
+    border-color: var(--correct-border);
+  }
+  .question-card.card-wrong {
+    background: #fff8f8;
+    border-color: var(--wrong-border);
+  }
+  .q-text {
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin-bottom: 12px;
+    color: var(--text-main);
+  }
+  .q-num {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 2px 9px;
+    border-radius: 6px;
+    margin-right: 6px;
+    font-weight: 700;
+  }
+
+  /* Các lựa chọn đáp án */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid #dcebe2;
+    border-radius: 9px;
+    background: #fafdfb;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .opt-item:hover {
+    background: var(--primary-light);
+    border-color: var(--accent);
+  }
+  .opt-item input[type="radio"] {
+    margin-top: 4px;
+    accent-color: var(--primary);
+    transform: scale(1.15);
+    cursor: pointer;
+  }
+  .opt-item.selected {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    font-weight: 500;
+  }
+
+  /* Trạng thái đúng / sai sau khi chấm */
+  .opt-item.opt-correct {
+    background: var(--correct-bg) !important;
+    border-color: var(--correct-border) !important;
+    color: #064e3b;
+    font-weight: 600;
+  }
+  .opt-item.opt-wrong {
+    background: var(--wrong-bg) !important;
+    border-color: var(--wrong-border) !important;
+    color: #7f1d1d;
+  }
+  .feedback-tag {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 7px;
+    display: inline-block;
+  }
+  .fb-ok { background: var(--correct-bg); color: #15803d; }
+  .fb-err { background: var(--wrong-bg); color: #b91c1c; }
+
+  /* Khu vực nộp bài ở dưới cùng */
+  .bottom-submit-area {
+    margin-top: 24px;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(27, 122, 67, 0.08);
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    color: #fff;
+    border: none;
+    padding: 13px 34px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(27, 122, 67, 0.3);
+    transition: 0.2s;
+  }
+  .btn-submit:hover {
+    transform: translateY(-1px);
+    background: var(--primary-dark);
+  }
+  .result-box {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--primary-light);
+    border: 1.5px solid var(--accent);
+    display: none;
+  }
+  .score-big {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ÔN TẬP TIẾNG VIỆT - ĐỌC HIỂU</h1>
+  <p>Đọc kĩ văn bản và chọn đáp án đúng nhất cho từng câu hỏi</p>
+</header>
+
+<div class="container">
+  <!-- Danh sách chọn từng bài riêng -->
+  <div class="lesson-tabs" id="lessonTabs"></div>
+
+  <!-- Thanh công cụ phía trên: Trạng thái lưu & Nút Làm lại -->
+  <div class="top-toolbar">
+    <div class="save-status" id="saveStatus">💾 Tự động lưu bài làm trên máy</div>
+    <button class="btn-reset" onclick="resetCurrentLesson()">🔄 Làm lại bài này (Đảo đề)</button>
+  </div>
+
+  <!-- Nội dung bài đọc -->
+  <div class="reading-box">
+    <h2 class="reading-title" id="readingTitle"></h2>
+    <div class="reading-content" id="readingContent"></div>
+    <div class="reading-author" id="readingAuthor"></div>
+  </div>
+
+  <!-- Danh sách câu hỏi -->
+  <div id="questionsContainer"></div>
+
+  <!-- Phần nộp bài và chấm điểm ở dưới cùng -->
+  <div class="bottom-submit-area">
+    <button class="btn-submit" id="btnSubmit" onclick="submitQuiz()">✅ NỘP BÀI & CHẤM ĐIỂM</button>
+    <div class="result-box" id="resultBox"></div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// DỮ LIỆU CÁC BÀI ĐỌC HIỂU (Bạn có thể sửa hoặc thêm bài mới tại đây)
+// Lưu ý: Đáp án đúng luôn đặt ở vị trí đầu tiên (index 0) trong mảng options,
+// hệ thống sẽ tự động xáo trộn khi hiển thị cho học sinh!
+// =========================================================================
+const LESSONS = [
+  {
+    id: "bai1",
+    tabName: "Bài 1: Mùa thu ở vùng cao",
+    title: "MÙA THU Ở VÙNG CAO",
+    paragraphs: [
+      "Mùa thu về, bầu trời vùng cao trong xanh như một tấm gương khổng lồ. Những đám mây trắng xốp nhẹ nhàng trôi lững lờ qua các đỉnh núi mờ sương. Gió heo may bắt đầu thổi se lạnh, mang theo hương thơm ngào ngạt của lúa chín trên các thửa ruộng bậc thang.",
+      "Nhìn từ xa, những thửa ruộng bậc thang trông như những dải lụa vàng óng ả uốn lượn quanh sườn đồi. Tiếng suối chảy róc rách hòa cùng tiếng cười nói rộn ràng của bà con đi gặt lúa tạo nên một bức tranh quê hương thật thanh bình và ấm áp."
+    ],
+    author: "Theo Sưu tầm",
+    questions: [
+      {
+        q: "Bầu trời vùng cao vào mùa thu được so sánh với hình ảnh nào?",
+        options: [
+          "Một tấm gương khổng lồ",
+          "Những dải lụa vàng óng ả",
+          "Những đám mây trắng xốp",
+          "Một bức tranh quê hương"
+        ]
+      },
+      {
+        q: "Gió heo may thổi mang theo hương thơm gì?",
+        options: [
+          "Hương thơm ngào ngạt của lúa chín",
+          "Hương thơm của hoa rừng",
+          "Hương thơm của cỏ non",
+          "Hương thơm của sương sớm"
+        ]
+      },
+      {
+        q: "Những thửa ruộng bậc thang trông giống hình ảnh gì khi nhìn từ xa?",
+        options: [
+          "Những dải lụa vàng óng ả uốn lượn quanh sườn đồi",
+          "Những bậc thang bắc lên tận mây xanh",
+          "Những tấm thảm xanh mướt trải dài",
+          "Tất cả các ý trên đều đúng"
+        ]
+      },
+      {
+        q: "Âm thanh nào làm cho bức tranh vùng cao thêm rộn ràng, ấm áp?",
+        options: [
+          "Tiếng suối chảy róc rách và tiếng cười nói của bà con đi gặt lúa",
+          "Tiếng chim hót líu lo trên cành cây cao",
+          "Tiếng gió thổi vi vu qua rừng thông",
+          "Tiếng sáo diều vi vu buổi chiều tà"
+        ]
+      },
+      {
+        q: "Từ nào dưới đây là tính từ miêu tả màu sắc trong bài đọc?",
+        options: [
+          "Trong xanh, vàng óng ả",
+          "Nhẹ nhàng, lững lờ",
+          "Róc rách, rộn ràng",
+          "Uốn lượn, thanh bình"
+        ]
+      }
+    ]
+  },
+  {
+    id: "bai2",
+    tabName: "Bài 2: Bài học từ đàn kiến",
+    title: "BÀI HỌC TỪ ĐÀN KIẾN",
+    paragraphs: [
+      "Một buổi chiều mùa hạ, Nam ngồi quan sát một đàn kiến nhỏ đang tìm cách đưa một mẩu bánh mì lớn về tổ. Mẩu bánh nặng gấp nhiều lần cơ thể bé xíu của từng chú kiến, nên một con không thể nào nhấc nổi.",
+      "Thế nhưng, chẳng con nào bỏ cuộc. Chúng nhanh chóng gọi thêm đồng đội tới. Hàng chục chú kiến xúm lại, con đẩy phía sau, con kéo phía trước, cùng nhịp nhàng di chuyển từng chút một. Cuối cùng, mẩu bánh cũng được đưa về tổ an toàn trước khi cơn mưa rào ập xuống."
+    ],
+    author: "Truyện đọc lớp 4",
+    questions: [
+      {
+        q: "Đàn kiến trong câu chuyện đang làm công việc gì?",
+        options: [
+          "Tìm cách đưa một mẩu bánh mì lớn về tổ",
+          "Xây dựng lại chiếc tổ mới trước cơn mưa",
+          "Đi tìm kiếm nguồn nước uống trong vườn",
+          "Chạy trốn khỏi cơn mưa rào mùa hạ"
+        ]
+      },
+      {
+        q: "Vì sao lúc đầu một chú kiến không thể đưa mẩu bánh về tổ?",
+        options: [
+          "Vì mẩu bánh nặng gấp nhiều lần cơ thể bé xíu của nó",
+          "Vì đường về tổ quá xa và nhiều sỏi đá",
+          "Vì trời đang bắt đầu đổ cơn mưa lớn",
+          "Vì chú kiến bị đau chân không đi được"
+        ]
+      },
+      {
+        q: "Đàn kiến đã làm gì để đưa được mẩu bánh về tổ?",
+        options: [
+          "Gọi thêm đồng đội tới, cùng nhau kẻ đẩy người kéo nhịp nhàng",
+          "Chia nhỏ mẩu bánh thành từng vụn nhỏ",
+          "Đợi cơn mưa tạnh rồi mới tiếp tục tha về",
+          "Cả a và b đều đúng"
+        ]
+      },
+      {
+        q: "Câu chuyện khuyên chúng ta điều gì?",
+        options: [
+          "Biết đoàn kết, hợp sức và kiên trì thì việc khó mấy cũng thành công",
+          "Cần chăm chỉ tích trữ thức ăn cho mùa mưa",
+          "Không nên đi chơi xa khi trời sắp có mưa rào",
+          "Nên biết quan sát thế giới thiên nhiên xung quanh"
+        ]
+      }
+    ]
+  }
+];
+
+// =========================================================================
+// HỆ THỐNG XỬ LÝ LOGIC: ĐẢO ĐỀ, GIỮ ĐÁP ÁN TỔNG HỢP, LƯU TRẠNG THÁI
+// =========================================================================
+const STORAGE_PREFIX = "tv_dochieu_v1_";
+let currentLessonIndex = 0;
+let currentState = null;
+
+// Kiểm tra đáp án dạng tổng hợp để không đảo lên trên
+function isFixedOption(text) {
+  const t = text.trim().toLowerCase();
+  return /^(tất cả|cả a|cả b|cả hai|cả ba|cả 2|cả 3|các ý trên|tất cả các ý)/.test(t);
+}
+
+// Hàm xáo trộn mảng (Fisher-Yates)
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Tạo đề đã xáo trộn cho 1 bài học
+function createShuffledState(lesson) {
+  const qIndices = shuffleArray(lesson.questions.map((_, idx) => idx));
+  const items = qIndices.map(qIdx => {
+    const qObj = lesson.questions[qIdx];
+    // Gắn nhãn gốc: index 0 luôn là đáp án đúng
+    const taggedOpts = qObj.options.map((text, idx) => ({
+      text,
+      isCorrect: idx === 0,
+      fixed: isFixedOption(text)
+    }));
+
+    const movable = shuffleArray(taggedOpts.filter(o => !o.fixed));
+    const fixed = taggedOpts.filter(o => o.fixed);
+    const finalOpts = [...movable, ...fixed];
+
+    return {
+      qIdx,
+      options: finalOpts,
+      selectedOptIdx: null
+    };
+  });
+
+  return {
+    items,
+    submitted: false
+  };
+}
+
+// Tải hoặc khởi tạo trạng thái bài học
+function loadLessonState(lesson) {
+  const saved = localStorage.getItem(STORAGE_PREFIX + lesson.id);
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.items) && parsed.items.length === lesson.questions.length) {
+        return parsed;
+      }
+    } catch (e) {}
+  }
+  const fresh = createShuffledState(lesson);
+  saveLessonState(lesson.id, fresh);
+  return fresh;
+}
+
+function saveLessonState(lessonId, state) {
+  localStorage.setItem(STORAGE_PREFIX + lessonId, JSON.stringify(state));
+  const statusEl = document.getElementById("saveStatus");
+  const now = new Date();
+  const timeStr = now.getHours().toString().padStart(2, '0') + ":" + now.getMinutes().toString().padStart(2, '0');
+  statusEl.innerHTML = `💾 Đã lưu tiến độ lúc ${timeStr}`;
+}
+
+// Hiển thị danh sách thẻ chọn bài
+function renderTabs() {
+  const tabsEl = document.getElementById("lessonTabs");
+  tabsEl.innerHTML = LESSONS.map((lesson, idx) => `
+    <button class="tab-btn ${idx === currentLessonIndex ? 'active' : ''}" onclick="selectLesson(${idx})">
+      ${lesson.tabName}
+    </button>
+  `).join("");
+}
+
+// Chuyển bài
+function selectLesson(idx) {
+  currentLessonIndex = idx;
+  renderTabs();
+  renderCurrentLesson();
+}
+
+// Hiển thị nội dung bài đọc và câu hỏi
+function renderCurrentLesson() {
+  const lesson = LESSONS[currentLessonIndex];
+  currentState = loadLessonState(lesson);
+
+  document.getElementById("readingTitle").textContent = lesson.title;
+  document.getElementById("readingContent").innerHTML = lesson.paragraphs.map(p => `<p>${p}</p>`).join("");
+  document.getElementById("readingAuthor").textContent = lesson.author || "";
+
+  const qContainer = document.getElementById("questionsContainer");
+  const letters = ["A", "B", "C", "D", "E"];
+
+  qContainer.innerHTML = currentState.items.map((item, displayIdx) => {
+    const qData = lesson.questions[item.qIdx];
+    let cardClass = "question-card";
+    let feedbackHtml = "";
+
+    if (currentState.submitted) {
+      const chosen = item.selectedOptIdx !== null ? item.options[item.selectedOptIdx] : null;
+      if (chosen && chosen.isCorrect) {
+        cardClass += " card-correct";
+        feedbackHtml = `<div class="feedback-tag fb-ok">✔ Chính xác!</div>`;
+      } else {
+        cardClass += " card-wrong";
+        const correctLetter = letters[item.options.findIndex(o => o.isCorrect)];
+        feedbackHtml = `<div class="feedback-tag fb-err">✘ Chưa đúng — Đáp án đúng là ${correctLetter}</div>`;
+      }
+    }
+
+    const optionsHtml = item.options.map((opt, optIdx) => {
+      const isChecked = item.selectedOptIdx === optIdx;
+      let optClass = "opt-item";
+      if (isChecked) optClass += " selected";
+
+      if (currentState.submitted) {
+        if (opt.isCorrect) {
+          optClass += " opt-correct";
+        } else if (isChecked && !opt.isCorrect) {
+          optClass += " opt-wrong";
+        }
+      }
+
+      return `
+        <label class="${optClass}">
+          <input type="radio" name="q_${displayIdx}" ${isChecked ? "checked" : ""} 
+                 ${currentState.submitted ? "disabled" : ""} 
+                 onchange="chooseOption(${displayIdx}, ${optIdx})">
+          <span><strong>${letters[optIdx]}.</strong> ${opt.text}</span>
+        </label>
+      `;
+    }).join("");
+
+    return `
+      <div class="${cardClass}">
+        <div class="q-text"><span class="q-num">Câu ${displayIdx + 1}</span> ${qData.q}</div>
+        <div class="options-list">${optionsHtml}</div>
+        ${feedbackHtml}
+      </div>
+    `;
+  }).join("");
+
+  // Cập nhật khu vực điểm ở dưới cùng
+  const resultBox = document.getElementById("resultBox");
+  const btnSubmit = document.getElementById("btnSubmit");
+  if (currentState.submitted) {
+    btnSubmit.style.display = "none";
+    showScoreBox();
+  } else {
+    btnSubmit.style.display = "inline-block";
+    resultBox.style.display = "none";
+  }
+}
+
+// Học sinh chọn đáp án
+function chooseOption(displayIdx, optIdx) {
+  if (currentState.submitted) return;
+  currentState.items[displayIdx].selectedOptIdx = optIdx;
+  const lesson = LESSONS[currentLessonIndex];
+  saveLessonState(lesson.id, currentState);
+  renderCurrentLesson();
+}
+
+// Nộp bài và chấm điểm
+function submitQuiz() {
+  const unanswered = currentState.items.filter(it => it.selectedOptIdx === null).length;
+  if (unanswered > 0) {
+    const confirmSubmit = confirm(`Em còn ${unanswered} câu chưa chọn đáp án. Em vẫn muốn nộp bài chứ?`);
+    if (!confirmSubmit) return;
+  }
+  currentState.submitted = true;
+  const lesson = LESSONS[currentLessonIndex];
+  saveLessonState(lesson.id, currentState);
+  renderCurrentLesson();
+  document.getElementById("resultBox").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function showScoreBox() {
+  const total = currentState.items.length;
+  const correctCount = currentState.items.filter(it => 
+    it.selectedOptIdx !== null && it.options[it.selectedOptIdx].isCorrect
+  ).length;
+  const score = ((correctCount / total) * 10).toFixed(1).replace(/\.0$/, "");
+
+  const resultBox = document.getElementById("resultBox");
+  resultBox.style.display = "block";
+  resultBox.innerHTML = `
+    <div class="score-big">Kết quả: ${score} / 10 điểm</div>
+    <div>Em làm đúng <strong>${correctCount}/${total}</strong> câu hỏi. Hãy kéo lên trên để xem lại các câu màu xanh (đúng) và màu đỏ (sai) nhé!</div>
+  `;
+}
+
+// Làm lại bài và đảo toàn bộ câu hỏi + đáp án
+function resetCurrentLesson() {
+  const lesson = LESSONS[currentLessonIndex];
+  if (confirm("Em muốn làm lại bài này? Thứ tự câu hỏi và đáp án sẽ được đảo mới hoàn toàn.")) {
+    currentState = createShuffledState(lesson);
+    saveLessonState(lesson.id, currentState);
+    renderCurrentLesson();
+  }
+}
+
+// Khởi chạy trang
+renderTabs();
+renderCurrentLesson();
+</script>
+</body>
+</html>
