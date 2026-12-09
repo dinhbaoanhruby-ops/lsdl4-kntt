@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Cuối Học Kì 1 - Tin Học Lớp 4</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --bg: #f0f4f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #dce3ec;
+      --correct-bg: #e6f4ea;
+      --correct-border: #1e8e3e;
+      --wrong-bg: #fce8e6;
+      --wrong-border: #d93025;
+      --warn-bg: #fef7e0;
+      --warn-border: #f9ab00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 40px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1a73e8, #0d47a1);
+      color: #fff;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .header h1 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 20px auto;
+      padding: 0 14px;
+    }
+
+    /* Thanh thông tin & nút Làm lại ở trên */
+    .top-bar {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .student-inputs {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .student-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .progress-badge {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: #e8f0fe;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .save-status {
+      font-size: 0.82rem;
+      color: #1e8e3e;
+      font-weight: 500;
+    }
+
+    .btn-reset {
+      background: #fff;
+      color: #d93025;
+      border: 1.5px solid #d93025;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-reset:hover {
+      background: #fce8e6;
+    }
+
+    /* Thẻ câu hỏi */
+    .question-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.2s;
+    }
+
+    .question-card.unanswered-highlight {
+      border: 2px solid var(--warn-border);
+      background-color: var(--warn-bg);
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fafbfc;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary);
+      background: #f1f6fe;
+    }
+
+    .option-item input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    .option-label-key {
+      font-weight: 700;
+      color: var(--primary-dark);
+      min-width: 22px;
+    }
+
+    /* Trạng thái sau khi nộp bài */
+    .option-item.correct-answer {
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: #0d5323;
+      font-weight: 600;
+    }
+
+    .option-item.wrong-answer {
+      background-color: var(--wrong-bg) !important;
+      border-color: var(--wrong-border) !important;
+      color: #a50e0e;
+    }
+
+    .feedback-note {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .feedback-note.ok {
+      display: block;
+      background: var(--correct-bg);
+      color: #137333;
+    }
+
+    .feedback-note.err {
+      display: block;
+      background: var(--wrong-bg);
+      color: #c5221f;
+    }
+
+    /* Khu vực Nộp bài ở dưới cùng */
+    .bottom-submit-box {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px 18px;
+      margin-top: 24px;
+      border: 1px solid var(--border);
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98);
+    }
+
+    .btn-submit:disabled {
+      background: #9ca3af;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .result-panel {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 10px;
+      background: #e8f0fe;
+      border: 2px solid var(--primary);
+      text-align: center;
+    }
+
+    .result-score {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 6px 0;
+    }
+
+    .result-detail {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .result-msg {
+      font-weight: 600;
+      color: #1e8e3e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>ÔN TẬP CUỐI HỌC KÌ 1 - TIN HỌC LỚP 4</h1>
+    <p>Hệ thống tự động lưu bài làm • Đảo câu hỏi và đáp án mỗi lần làm lại</p>
+  </div>
+
+  <div class="container">
+    <!-- PHẦN LÀM LẠI & THÔNG TIN Ở TRÊN -->
+    <div class="top-bar">
+      <div class="student-inputs">
+        <div class="input-group">
+          <label for="studentName">Họ và tên học sinh:</label>
+          <input type="text" id="studentName" placeholder="Nhập họ và tên của em..." />
+        </div>
+        <div class="input-group">
+          <label for="studentClass">Lớp:</label>
+          <input type="text" id="studentClass" value="4/" placeholder="Ví dụ: 4/12" />
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div>
+          <span class="progress-badge" id="progressText">Đã làm: 0 / 30 câu</span>
+          <span class="save-status" id="saveStatus"> • Đã lưu tự động</span>
+        </div>
+        <button type="button" class="btn-reset" onclick="confirmResetQuiz()">🔄 Làm lại bài mới</button>
+      </div>
+    </div>
+
+    <!-- DANH SÁCH CÂU HỎI -->
+    <div id="quizContainer"></div>
+
+    <!-- PHẦN NỘP BÀI CHẤM ĐIỂM Ở DƯỚI CÙNG -->
+    <div class="bottom-submit-box">
+      <button type="button" class="btn-submit" id="submitBtn" onclick="submitQuiz()">
+        ✅ NỘP BÀI & CHẤM ĐIỂM
+      </button>
+
+      <div class="result-panel" id="resultPanel">
+        <div id="resultStudentInfo" style="font-weight:700; color:#374151;"></div>
+        <div class="result-score" id="scoreDisplay">0 / 10 điểm</div>
+        <div class="result-detail" id="detailDisplay">Số câu đúng: 0/30</div>
+        <div class="result-msg" id="encourageMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ngân hàng 30 câu hỏi gốc (chỉ số correct: 0=A, 1=B, 2=C, 3=D)
+    const RAW_QUESTIONS = [
+      {
+        id: 1,
+        q: "Việc nào sau đây là sử dụng máy tính đúng cách?",
+        opts: [
+          "Đặt máy tính ở nơi thoáng mát, khô ráo, sạch sẽ.",
+          "Để cặp sách hoặc các đồ vật khác lên trên bàn phím.",
+          "Sử dụng bút bi để viết lên bề mặt màn hình điện thoại thông minh.",
+          "Sử dụng khăn ướt để lau màn hình, bàn phím máy tính."
+        ],
+        correct: 0
+      },
+      {
+        id: 2,
+        q: "Khi điện thoại quá nóng em nên làm gì?",
+        opts: [
+          "Dùng quạt làm mát.",
+          "Kiểm tra pin và đi sạc pin.",
+          "Vẫn tiếp tục chơi.",
+          "Dùng đá làm mát."
+        ],
+        correct: 0
+      },
+      {
+        id: 3,
+        q: "Hai phím có gờ là phím nào?",
+        opts: ["G và H.", "A và L.", "D và H.", "F và J."],
+        correct: 3
+      },
+      {
+        id: 4,
+        q: "Ngón tay nào phụ trách phím Q trên bàn phím?",
+        opts: ["Ngón trỏ.", "Ngón cái.", "Ngón út.", "Ngón giữa."],
+        correct: 2
+      },
+      {
+        id: 5,
+        q: "Luyện tập thường xuyên và gõ bàn phím đúng cách sẽ giúp em:",
+        opts: [
+          "Gõ nhanh, chính xác và không cần nhìn bàn phím.",
+          "Giữ bàn phím sạch sẽ và không cần nhìn bàn phím.",
+          "Gõ nhanh, chính xác và giữ bàn phím sạch sẽ.",
+          "Cả ba đáp án trên đều sai."
+        ],
+        correct: 0,
+        lockLast: true
+      },
+      {
+        id: 6,
+        q: "Hai phím H và G thuộc hàng phím nào?",
+        opts: ["Hàng phím trên.", "Hàng phím dưới.", "Hàng phím cơ sở.", "Hàng phím số."],
+        correct: 2
+      },
+      {
+        id: 7,
+        q: "Hãy chọn các cụm từ điền vào chỗ chấm: “Khu vực chính của bàn phím: hàng phím số, ……………… và hàng phím chứa dấu cách.”",
+        opts: [
+          "hàng phím trên, hàng phím cơ sở, hàng phím dưới.",
+          "hàng phím trên, hàng phím dưới.",
+          "hàng phím cơ sở, hàng phím dưới.",
+          "hàng phím trên, hàng phím cơ sở, hàng phím dưới, hàng phím bên phải."
+        ],
+        correct: 0
+      },
+      {
+        id: 8,
+        q: "Khi gõ xong đưa ngón tay về vị trí nào trên hàng phím cơ sở?",
+        opts: [
+          "Vị trí xuất phát.",
+          "Vị trí nút cách.",
+          "Vị trí tại chữ H và J.",
+          "Vị trí tại chữ B và N."
+        ],
+        correct: 0
+      },
+      {
+        id: 9,
+        q: "Theo em để gõ nhanh và chính xác ta cần làm gì?",
+        opts: [
+          "Luyện tập thường xuyên.",
+          "Tăng tốc độ gõ.",
+          "Nhìn vào bàn phím.",
+          "Mỗi ngón tay chỉ gõ một số phím nhất định."
+        ],
+        correct: 0
+      },
+      {
+        id: 10,
+        q: "Đâu là lợi ích của việc gõ bàn phím đúng cách?",
+        opts: [
+          "Tiết kiệm thời gian và công sức.",
+          "Bảo vệ sức khỏe.",
+          "Cả hai ý trên đều đúng.",
+          "Cả hai ý trên đều sai."
+        ],
+        correct: 2,
+        lockLastTwo: true
+      },
+      {
+        id: 11,
+        q: "Trong những trang thông tin sau, trang nào có nội dung không phù hợp với các em?",
+        opts: [
+          "Trang có nội dung bạo lực.",
+          "Trang thông tin về học tiếng Anh.",
+          "Trang thông tin về học Toán.",
+          "Trang thông tin về danh lam thắng cảnh."
+        ],
+        correct: 0
+      },
+      {
+        id: 12,
+        q: "Khi sử dụng lại các thông tin trên mạng cần lưu ý đến vấn đề là:",
+        opts: [
+          "Các từ khóa liên quan đến thông tin cần tìm.",
+          "Các từ khóa liên quan đến trang web.",
+          "Địa chỉ của trang web.",
+          "Bản quyền."
+        ],
+        correct: 3
+      },
+      {
+        id: 13,
+        q: "Việc không nên làm khi truy cập Internet là:",
+        opts: [
+          "Xin phép thầy cô hoặc cha mẹ trước khi truy cập Internet.",
+          "Bắt nạt bạn bè trên mạng vì bạn ấy không biết mình là ai.",
+          "Tin tưởng vào mọi thông tin tìm thấy trên Internet.",
+          "Cả hai việc bắt nạt bạn bè và tin tưởng mọi thông tin đều không nên làm."
+        ],
+        correct: 3,
+        lockLast: true
+      },
+      {
+        id: 14,
+        q: "Những việc nào sau đây không phù hợp khi em sử dụng Internet?",
+        opts: [
+          "Chơi hoặc xem trò chơi bạo lực.",
+          "Đọc thêm thông tin bài học.",
+          "Xem phim hoạt hình.",
+          "Xem hình ảnh các danh lam, thắng cảnh."
+        ],
+        correct: 0
+      },
+      {
+        id: 15,
+        q: "Đâu là những tác hại có thể gặp phải khi truy cập vào những trang web không phù hợp?",
+        opts: [
+          "Có những suy nghĩ tiêu cực và lệch lạc.",
+          "Bị lừa đảo, dụ dỗ và bắt nạt bởi những kẻ xấu.",
+          "Lãng phí thời gian.",
+          "Cả ba đáp án trên đều đúng."
+        ],
+        correct: 3,
+        lockLast: true
+      },
+      {
+        id: 16,
+        q: "Trên trang web có các loại thông tin nào?",
+        opts: [
+          "Chỉ có thông tin là văn bản và hình ảnh.",
+          "Chỉ có thông tin là hình ảnh và âm thanh.",
+          "Chỉ có thông tin là video.",
+          "Có các thông tin là văn bản, hình ảnh, âm thanh, video và siêu liên kết."
+        ],
+        correct: 3
+      },
+      {
+        id: 17,
+        q: "Khi em sao chép, di chuyển tệp và thư mục của người khác có thể dẫn đến hậu quả gì?",
+        opts: [
+          "Không dẫn đến hậu quả gì cả.",
+          "Làm mất thông tin.",
+          "Làm đảo lộn trật tự và gây khó khăn cho người sử dụng.",
+          "Cả hai ý không dẫn đến hậu quả và làm mất thông tin đều đúng."
+        ],
+        correct: 2,
+        lockLast: true
+      },
+      {
+        id: 18,
+        q: "Chọn đáp án đúng nhất khi nói về các thao tác mà người dùng có thể thực hiện được với tệp và thư mục?",
+        opts: [
+          "Xoá tệp.",
+          "Sao chép tệp hoặc di chuyển tệp sang thư mục khác.",
+          "Tạo mới tệp.",
+          "Tất cả các phương án trên."
+        ],
+        correct: 3,
+        lockLast: true
+      },
+      {
+        id: 19,
+        q: "Điền vào chỗ trống: Em cần cân nhắc kỹ trước khi quyết định _______ thư mục để tránh mất thông tin?",
+        opts: ["Sao chép.", "Xóa.", "Tạo.", "Đổi tên."],
+        correct: 1
+      },
+      {
+        id: 20,
+        q: "Khi sao chép một thư mục đến vị trí khác thì tất cả tệp và thư mục con trong thư mục đó sẽ như thế nào?",
+        opts: [
+          "Tồn tại ở cả vị trí mới và vị trí cũ.",
+          "Chỉ tồn tại ở vị trí cũ.",
+          "Chỉ tồn tại ở vị trí mới.",
+          "Tất cả các đáp án trên đều sai."
+        ],
+        correct: 0,
+        lockLast: true
+      },
+      {
+        id: 21,
+        q: "Để tạo thư mục em chọn lệnh nào trong dải lệnh Home?",
+        opts: ["Copy.", "Paste.", "Delete.", "New folder."],
+        correct: 3
+      },
+      {
+        id: 22,
+        q: "Để đổi tên thư mục em chọn lệnh nào trong dải lệnh Home?",
+        opts: ["Copy.", "Rename.", "Delete.", "New folder."],
+        correct: 1
+      },
+      {
+        id: 23,
+        q: "Quyền của tổ chức, cá nhân đối với tác phẩm do mình sáng tạo ra hoặc sở hữu được gọi là:",
+        opts: ["Bản quyền.", "Quyền sở hữu.", "Quyền tác giả.", "Quyền tài sản."],
+        correct: 2
+      },
+      {
+        id: 24,
+        q: "Ai có quyền cho phép hoặc không cho phép người khác sử dụng phần mềm?",
+        opts: [
+          "Không ai cả.",
+          "Cá nhân hoặc tổ chức là tác giả của phần mềm đó.",
+          "Bất kì ai.",
+          "Tất cả các đáp án trên đều sai."
+        ],
+        correct: 1,
+        lockLast: true
+      },
+      {
+        id: 25,
+        q: "Đâu là lí do mà chúng ta nên sử dụng phần mềm có bản quyền?",
+        opts: [
+          "Được hỗ trợ nếu phần mềm bị trục trặc.",
+          "Bảo vệ người sản xuất phần mềm.",
+          "Giữ an toàn thông tin trong máy tính.",
+          "Tất cả các đáp án trên đều đúng."
+        ],
+        correct: 3,
+        lockLast: true
+      },
+      {
+        id: 26,
+        q: "Để gõ được tiếng Việt trên máy tính em cần phần mềm hỗ trợ nào?",
+        opts: [
+          "Unikey.",
+          "Vietkey.",
+          "Evkey.",
+          "Tất cả các đáp án trên đều đúng."
+        ],
+        correct: 3,
+        lockLast: true
+      },
+      {
+        id: 27,
+        q: "Đâu là kiểu gõ tiếng Việt phổ biến?",
+        opts: [
+          "Telex.",
+          "VNI.",
+          "Cả hai kiểu gõ trên đều đúng.",
+          "Cả hai kiểu gõ trên đều sai."
+        ],
+        correct: 2,
+        lockLastTwo: true
+      },
+      {
+        id: 28,
+        q: "Mỗi trang chiếu thường có:",
+        opts: [
+          "Tiêu đề trang và nội dung trang chiếu.",
+          "Đầu trang và thân trang.",
+          "Đầu trang và chân trang.",
+          "Cả đầu trang, thân trang và chân trang."
+        ],
+        correct: 0,
+        lockLast: true
+      },
+      {
+        id: 29,
+        q: "Nội dung trên trang chiếu có thể là:",
+        opts: [
+          "Văn bản, hình ảnh, âm thanh.",
+          "Biểu đồ, trang vẽ, ca khúc.",
+          "Văn bản, hình ảnh, biểu đồ, âm thanh, đoạn phim …",
+          "Cả hai ý trên đều đúng."
+        ],
+        correct: 2,
+        lockLast: true
+      },
+      {
+        id: 30,
+        q: "Định dạng văn bản trong phần mềm trình chiếu gồm:",
+        opts: [
+          "Phông chữ.",
+          "Màu chữ, cỡ chữ.",
+          "Kiểu chữ, căn lề.",
+          "Cả ba nội dung trên đều đúng."
+        ],
+        correct: 3,
+        lockLast: true
+      }
+    ];
+
+    const STORAGE_KEY = "tinhoc4_hk1_quiz_state_v1";
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let state = {
+      studentName: "",
+      studentClass: "4/",
+      questions: [], // Mảng câu hỏi đã xáo trộn
+      answers: {},   // { qId: chosenOptionIndex }
+      submitted: false
+    };
+
+    // Hàm xáo trộn Fisher-Yates
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Tạo bộ đề mới có xáo trộn câu hỏi và xáo trộn đáp án thông minh
+    function buildShuffledQuiz() {
+      const shuffledQs = shuffleArray(RAW_QUESTIONS);
+      return shuffledQs.map((item) => {
+        let indexedOpts = item.opts.map((text, idx) => ({
+          text,
+          isCorrect: idx === item.correct
+        }));
+
+        if (item.lockLastTwo) {
+          const head = shuffleArray(indexedOpts.slice(0, 2));
+          const tail = indexedOpts.slice(2);
+          indexedOpts = [...head, ...tail];
+        } else if (item.lockLast) {
+          const head = shuffleArray(indexedOpts.slice(0, 3));
+          const tail = indexedOpts.slice(3);
+          indexedOpts = [...head, ...tail];
+        } else {
+          indexedOpts = shuffleArray(indexedOpts);
+        }
+
+        return {
+          id: item.id,
+          q: item.q,
+          options: indexedOpts
+        };
+      });
+    }
+
+    // Lưu trạng thái vào localStorage
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const statusEl = document.getElementById("saveStatus");
+      statusEl.textContent = " • Đã lưu tiến độ";
+      setTimeout(() => {
+        statusEl.textContent = " • Tự động lưu";
+      }, 1200);
+    }
+
+    // Tải trạng thái hoặc khởi tạo mới
+    function initQuiz() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.questions) && parsed.questions.length === RAW_QUESTIONS.length) {
+            state = parsed;
+          } else {
+            state.questions = buildShuffledQuiz();
+          }
+        } catch (e) {
+          state.questions = buildShuffledQuiz();
+        }
+      } else {
+        state.questions = buildShuffledQuiz();
+      }
+
+      document.getElementById("studentName").value = state.studentName || "";
+      document.getElementById("studentClass").value = state.studentClass || "4/";
+
+      renderQuiz();
+      updateProgress();
+
+      if (state.submitted) {
+        showSubmittedResults(false);
+      }
+    }
+
+    // Hiển thị danh sách câu hỏi ra giao diện
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+
+      state.questions.forEach((qObj, qIdx) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `card-${qObj.id}`;
+
+        const chosenIdx = state.answers[qObj.id];
+
+        let optionsHtml = "";
+        qObj.options.forEach((opt, optIdx) => {
+          const isChecked = chosenIdx === optIdx ? "checked" : "";
+          const isDisabled = state.submitted ? "disabled" : "";
+          optionsHtml += `
+            <label class="option-item" id="opt-${qObj.id}-${optIdx}">
+              <input type="radio" name="q_${qObj.id}" value="${optIdx}" ${isChecked} ${isDisabled}
+                onchange="selectOption(${qObj.id}, ${optIdx})" />
+              <span class="option-label-key">${LETTERS[optIdx]}.</span>
+              <span>${opt.text}</span>
+            </label>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-title">
+            <span class="q-num">Câu ${qIdx + 1}:</span> ${qObj.q}
+          </div>
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+          <div class="feedback-note" id="fb-${qObj.id}"></div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // Khi học sinh chọn 1 đáp án
+    function selectOption(qId, optIdx) {
+      if (state.submitted) return;
+      state.answers[qId] = optIdx;
+      const card = document.getElementById(`card-${qId}`);
+      if (card) card.classList.remove("unanswered-highlight");
+      updateProgress();
+      saveState();
+    }
+
+    // Cập nhật tiến độ số câu đã làm
+    function updateProgress() {
+      const answeredCount = Object.keys(state.answers).length;
+      document.getElementById("progressText").textContent =
+        `Đã làm: ${answeredCount} / ${state.questions.length} câu`;
+    }
+
+    // Lưu tên và lớp khi nhập
+    document.getElementById("studentName").addEventListener("input", (e) => {
+      state.studentName = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("studentClass").addEventListener("input", (e) => {
+      state.studentClass = e.target.value;
+      saveState();
+    });
+
+    // Nộp bài và chấm điểm
+    function submitQuiz() {
+      const nameVal = document.getElementById("studentName").value.trim();
+      if (!nameVal) {
+        alert("Em hãy nhập Họ và tên ở phía trên trước khi nộp bài nhé!");
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      // Kiểm tra câu chưa làm
+      const unanswered = state.questions.filter((q) => state.answers[q.id] === undefined);
+      if (unanswered.length > 0) {
+        unanswered.forEach((q) => {
+          document.getElementById(`card-${q.id}`).classList.add("unanswered-highlight");
+        });
+        const firstUnanswered = document.getElementById(`card-${unanswered[0].id}`);
+        firstUnanswered.scrollIntoView({ behavior: "smooth", block: "center" });
+        alert(`Em còn ${unanswered.length} câu chưa chọn đáp án (đã tô vàng). Hãy hoàn thành hết rồi nộp bài nhé!`);
+        return;
+      }
+
+      state.submitted = true;
+      saveState();
+      showSubmittedResults(true);
+    }
+
+    function showSubmittedResults(scrollToBottom) {
+      let correctCount = 0;
+
+      state.questions.forEach((qObj) => {
+        const chosenIdx = state.answers[qObj.id];
+        const fbEl = document.getElementById(`fb-${qObj.id}`);
+        let correctLetter = "";
+
+        qObj.options.forEach((opt, idx) => {
+          const optEl = document.getElementById(`opt-${qObj.id}-${idx}`);
+          const radioEl = optEl.querySelector("input");
+          radioEl.disabled = true;
+
+          if (opt.isCorrect) {
+            optEl.classList.add("correct-answer");
+            correctLetter = LETTERS[idx];
+          }
+          if (chosenIdx === idx && !opt.isCorrect) {
+            optEl.classList.add("wrong-answer");
+          }
+        });
+
+        if (chosenIdx !== undefined && qObj.options[chosenIdx].isCorrect) {
+          correctCount++;
+          fbEl.className = "feedback-note ok";
+          fbEl.textContent = "✔ Chính xác!";
+        } else {
+          fbEl.className = "feedback-note err";
+          fbEl.textContent = `✘ Chưa đúng. Đáp án đúng là: ${correctLetter}`;
+        }
+      });
+
+      const score10 = ((correctCount / state.questions.length) * 10).toFixed(1).replace(/\.0$/, "");
+      const sName = state.studentName || "Học sinh";
+      const sClass = state.studentClass || "";
+
+      document.getElementById("resultStudentInfo").textContent = `Học sinh: ${sName} - Lớp: ${sClass}`;
+      document.getElementById("scoreDisplay").textContent = `${score10} điểm`;
+      document.getElementById("detailDisplay").textContent =
+        `Đúng ${correctCount} / ${state.questions.length} câu`;
+
+      let msg = "";
+      if (correctCount === 30) msg = "🌟 Xuất sắc! Em đã nắm vững toàn bộ kiến thức Tin học HK1!";
+      else if (correctCount >= 24) msg = "👏 Rất tốt! Em hãy xem lại các câu sai để đạt điểm tối đa nhé!";
+      else msg = "💪 Cố gắng lên! Em hãy nhấn 'Làm lại bài mới' ở trên cùng để luyện tập thêm nhé!";
+
+      document.getElementById("encourageMsg").textContent = msg;
+      const resultPanel = document.getElementById("resultPanel");
+      resultPanel.style.display = "block";
+      document.getElementById("submitBtn").disabled = true;
+
+      if (scrollToBottom) {
+        resultPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    // Làm lại bài mới (xáo trộn lại câu hỏi và đáp án)
+    function confirmResetQuiz() {
+      const ok = confirm("Em có chắc muốn làm lại bài mới không? Thứ tự câu hỏi và đáp án sẽ được xáo trộn lại từ đầu.");
+      if (!ok) return;
+
+      state.questions = buildShuffledQuiz();
+      state.answers = {};
+      state.submitted = false;
+      saveState();
+
+      document.getElementById("resultPanel").style.display = "none";
+      document.getElementById("submitBtn").disabled = false;
+      renderQuiz();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Khởi chạy trang
+    initQuiz();
+  </script>
+</body>
+</html>
