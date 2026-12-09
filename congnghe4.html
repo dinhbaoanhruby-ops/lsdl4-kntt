@@ -499,24 +499,39 @@
 
       return { shuffledOptions: merged, newAns };
     }
-
+    
+function isImageQuestion(qItem) {
+  if (!qItem) return false;
+  if (qItem.hasImages) return true;
+  if (/<img\b|images\/|data:image/i.test(qItem.q || "")) return true;
+  if (Array.isArray(qItem.options)) {
+    return qItem.options.some(opt => {
+      if (!opt) return false;
+      if (typeof opt === "string") return /<img\b|images\/|data:image/i.test(opt);
+      return Boolean(opt.img) || /<img\b|images\/|data:image/i.test(opt.text || "");
+    });
+  }
+  return false;
+}
+    
     function buildSessionQuestions() {
-      activeQuestions = shuffleArray(RAW_QUESTIONS).map((qItem, qIdx) => {
-        const hasImg = !!qItem.hasImages || qItem.options.some(opt => opt && (opt.img || /<img\b/i.test(opt.text || "")));
-const { shuffledOptions, newAns } = hasImg
-  ? { shuffledOptions: qItem.options.slice(), newAns: qItem.ans }
-  : shuffleOptionsKeepingFixed(qItem.options, qItem.ans);
-        return {
-          uid: qIdx,
-          q: qItem.q,
-          hasImages: !!qItem.hasImages,
-          options: shuffledOptions,
-          ans: newAns
-        };
-      });
-      userAnswers = {};
-      document.getElementById("resultBox").style.display = "none";
-    }
+  activeQuestions = shuffleArray(RAW_QUESTIONS).map((qItem, qIdx) => {
+    const noShuffleOpts = isImageQuestion(qItem);
+    const { shuffledOptions, newAns } = noShuffleOpts
+      ? { shuffledOptions: qItem.options.slice(), newAns: qItem.ans }
+      : shuffleOptionsKeepingFixed(qItem.options, qItem.ans);
+
+    return {
+      uid: qIdx,
+      q: qItem.q,
+      hasImages: noShuffleOpts,
+      options: shuffledOptions,
+      ans: newAns
+    };
+  });
+  userAnswers = {};
+  document.getElementById("resultBox").style.display = "none";
+}
 
     function renderQuiz() {
       buildSessionQuestions();
