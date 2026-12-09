@@ -47,7 +47,7 @@
 
     .container {
       max-width: 920px;
-      margin: 20px auto 48px;
+      margin: 20px auto 56px;
       padding: 0 16px;
     }
 
@@ -62,6 +62,19 @@
       border-radius: 12px;
       border: 1px solid var(--border);
       margin-bottom: 18px;
+    }
+
+    .bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 20px;
     }
 
     .tabs {
@@ -97,6 +110,8 @@
       background: var(--success);
       color: #fff;
       border-color: var(--success);
+      padding: 10px 20px;
+      font-size: 0.95rem;
     }
 
     .btn-submit:hover {
@@ -108,6 +123,8 @@
       background: #fff;
       color: var(--danger);
       border-color: #fecaca;
+      padding: 10px 18px;
+      font-size: 0.95rem;
     }
 
     .score-box {
@@ -150,6 +167,40 @@
       font-weight: 600;
       margin-bottom: 10px;
       white-space: pre-line;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .word-bank-label {
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .word-chip {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .word-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .options {
@@ -201,14 +252,15 @@
         <button data-topic="cd2">Chủ đề 2: Trung du & miền núi phía Bắc</button>
         <button data-topic="cd3">Chủ đề 3: Đồng bằng Bắc Bộ</button>
       </div>
-      <div style="display:flex;gap:8px;">
-        <button class="btn-submit" id="btnSubmit">Nộp bài & Chấm điểm</button>
-        <button class="btn-reset" id="btnReset">Làm lại</button>
-      </div>
     </div>
 
     <div class="score-box" id="scoreBox"></div>
     <div id="quizContainer"></div>
+
+    <div class="bottom-actions">
+      <button class="btn-submit" id="btnSubmit">Nộp bài & Chấm điểm</button>
+      <button class="btn-reset" id="btnReset">Làm lại</button>
+    </div>
   </div>
 
   <script>
@@ -249,14 +301,35 @@
       { id: "cd2_13", topic: "cd2", type: "mcq", q: "Hát Then và Xòe Thái được UNESCO ghi danh là:", options: ["Di sản văn hóa vật thể", "Di sản văn hóa phi vật thể đại diện của nhân loại năm 2022", "Di sản văn hóa phi vật thể", "Di sản văn hóa phi vật thể đại diện của nhân loại 2019, 2021"], ans: 3 },
       { id: "cd2_14", topic: "cd2", type: "mcq", q: "Phan-xi-păng được mệnh danh là nóc nhà của:", options: ["Đông Dương", "Đông Nam Á", "Châu Á", "Cả a, b đều sai"], ans: 0, doNotShuffleOptions: true },
       { id: "cd2_15", topic: "cd2", type: "mcq", q: "Cột cờ Lũng Cú được xây dựng trên đỉnh núi nào?", options: ["Rồng", "Phượng", "Mây", "Gió"], ans: 0 },
-      { id: "cd2_16", topic: "cd2", type: "text", q: "Điền vào chỗ chấm: Trung du và miền núi phía Bắc có ______ lạnh nhất cả nước, thường kéo dài ______. Ở vùng núi cao rất lạnh, đôi khi có tuyết rơi.", ansText: "Trung du và miền núi phía Bắc có mùa đông lạnh nhất cả nước, thường kéo dài 3 đến 4 tháng." },
-      { id: "cd2_17", topic: "cd2", type: "text", q: "Điền vào chỗ chấm: Lễ Giỗ Tổ ______ là ngày lễ lớn nhất của dân tộc ta, được tổ chức ngày 10/3 âm lịch tại ______ - Phú Thọ.", ansText: "Lễ Giỗ Tổ Hùng Vương là ngày lễ lớn nhất của dân tộc ta, được tổ chức ngày 10/3 âm lịch tại Đền Hùng - Phú Thọ." },
+      {
+        id: "cd2_16",
+        topic: "cd2",
+        type: "text",
+        q: "Chọn cụm từ thích hợp vào chỗ chấm: Trung du và miền núi phía Bắc có …………..........lạnh nhất cả nước, thường kéo dài............................ Ở vùng núi cao rất lạnh, đôi khi có tuyết rơi.",
+        wordChoices: ["3 đến 4 tháng", "mùa đông", "vùng núi"],
+        ansText: "Trung du và miền núi phía Bắc có mùa đông lạnh nhất cả nước, thường kéo dài 3 đến 4 tháng. Ở vùng núi cao rất lạnh, đôi khi có tuyết rơi."
+      },
+      {
+        id: "cd2_17",
+        topic: "cd2",
+        type: "text",
+        q: "Chọn cụm từ thích hợp vào chỗ chấm: Lễ Giỗ Tổ ...........................là ngày lễ lớn nhất của dân tộc ta, được tổ chức ngày 10/3 âm lịch tại .........................- Phú Thọ.",
+        wordChoices: ["Đền Hùng", "Hùng Vương", "vùng núi"],
+        ansText: "Lễ Giỗ Tổ Hùng Vương là ngày lễ lớn nhất của dân tộc ta, được tổ chức ngày 10/3 âm lịch tại Đền Hùng - Phú Thọ."
+      },
       { id: "cd2_18", topic: "cd2", type: "mcq", q: "Mục đích, ý nghĩa của lễ hội Gầu Tào là:", options: ["Cầu mưa thuận gió hoà và mùa màng bội thu", "Cầu may mắn trong công việc", "Cầu bình an và sức khỏe", "Cầu trí tuệ và thành công"], ans: 0 },
       { id: "cd2_19", topic: "cd2", type: "mcq", q: "Truyền thuyết \"Con Rồng cháu Tiên\" kể về việc nào sau đây?", options: ["Sự sinh ra của Âu Cơ", "Sự chia nhau trị vì của các con", "Sự thành lập Văn Lang", "Sự kết duyên của Lạc Long Quân và Âu Cơ"], ans: 3 },
       { id: "cd2_20", topic: "cd2", type: "mcq", q: "Vùng Trung du và miền núi phía Bắc có địa hình bao gồm:", options: ["Dãy núi, cao nguyên, thung lũng", "Dãy núi, đồng bằng, thung lũng", "Dãy núi, cao nguyên, đồng bằng", "Đồng bằng, cao nguyên, thung lũng"], ans: 0 },
       { id: "cd2_21", topic: "cd2", type: "mcq", q: "Ở vùng Trung du và miền núi phía Bắc vào mùa hè thường xảy ra lũ gây thiệt hại lớn vì:", options: ["Mưa nhiều vào mùa hạ", "Bão và gió mạnh", "Sự xả nước từ các hồ lớn", "Sự sụt lún đất đai"], ans: 0 },
       { id: "cd2_22", topic: "cd2", type: "mcq", q: "Một số dân tộc của vùng Trung du và miền núi phía Bắc là:", options: ["Kinh, Mông", "Dao, Tày", "Thái, Mường, Nùng,…", "Các ý trên đúng"], ans: 3, doNotShuffleOptions: true },
-      { id: "cd2_23", topic: "cd2", type: "text", q: "Điền vào chỗ chấm: Thông thường chợ mỗi tuần họp ______ và bán các nông sản, sản phẩm thủ công do chính ______ làm ra.", ansText: "Thông thường chợ mỗi tuần họp một lần và bán các nông sản, sản phẩm thủ công do chính người dân làm ra." },
+      {
+        id: "cd2_23",
+        topic: "cd2",
+        type: "text",
+        q: "Chọn cụm từ thích hợp vào chỗ chấm: Thông thường chợ mỗi tuần họp.................. và bán các nông sản, sản phẩm thủ công do chính....................... làm ra.",
+        wordChoices: ["người dân", "Hùng Vương", "một lần"],
+        ansText: "Thông thường chợ mỗi tuần họp một lần và bán các nông sản, sản phẩm thủ công do chính người dân làm ra."
+      },
 
       // CHỦ ĐỀ 3
       { id: "cd3_1", topic: "cd3", type: "mcq", q: "Đồng bằng Bắc Bộ được bồi đắp bởi phù sa của hệ thống sông nào?", options: ["Sông Hồng và sông Cửu Long", "Sông Hồng và sông Thái Bình", "Sông Sài Gòn và sông Đồng Nai", "Sông Đà và sông Lô"], ans: 1 },
@@ -268,19 +341,40 @@
       { id: "cd3_7", topic: "cd3", type: "mcq", q: "Thủ đô Hà Nội là trung tâm chính trị quan trọng của quốc gia nào?", options: ["Lào", "Việt Nam", "Campuchia", "Thái Lan"], ans: 1 },
       { id: "cd3_8", topic: "cd3", type: "mcq", q: "Sông Hồng bắt nguồn từ tỉnh nào của Trung Quốc?", options: ["Vân Nam", "Hồ Bắc", "Giang Tây", "Quảng Tây"], ans: 0 },
       { id: "cd3_9", topic: "cd3", type: "mcq", q: "Sông Hồng còn được gọi là gì?", options: ["Hồng Hà", "Sông Cái", "Sông Nhị Hà", "Tất cả đều đúng"], ans: 3, doNotShuffleOptions: true },
-      { id: "cd3_11", topic: "cd3", type: "text", q: "Điền từ thích hợp: Phần lớn vùng Đồng bằng ______ có địa hình tương đối bằng phẳng, thấp dần về phía biển. Các bộ phận rìa lãnh thổ có ______ lớn hơn.", ansText: "Phần lớn vùng Đồng bằng Bắc Bộ có địa hình tương đối bằng phẳng, thấp dần về phía biển. Các bộ phận rìa lãnh thổ có độ cao lớn hơn." },
-      { id: "cd3_12", topic: "cd3", type: "text", q: "Điền từ thích hợp: Vùng Đồng bằng Bắc Bộ có ______ nhiệt đới ẩm gió mùa, có ______ lạnh. Mùa hè nóng, mưa nhiều, có bão gây lũ lụt.", ansText: "Vùng Đồng bằng Bắc Bộ có khí hậu nhiệt đới ẩm gió mùa, có mùa đông lạnh." },
-      { id: "cd3_13", topic: "cd3", type: "text", q: "Nêu một số câu chuyện, sự kiện về lịch sử Thăng Long - Hà Nội:", ansText: "Gợi ý: Năm 1010 Lý Thái Tổ dời đô về Thăng Long; truyền thuyết Sự tích Hồ Gươm; trận Điện Biên Phủ trên không (1972)..." },
+      {
+        id: "cd3_11",
+        topic: "cd3",
+        type: "text",
+        q: "Chọn từ thích hợp điền vào chỗ chấm: Phần lớn vùng Đồng bằng …………..có địa hình tương đối bằng phẳng, thấp dần về phía biển. Các bộ phận rìa lãnh thổ có ……….....lớn hơn.",
+        wordChoices: ["độ cao", "Bắc Bộ"],
+        ansText: "Phần lớn vùng Đồng bằng Bắc Bộ có địa hình tương đối bằng phẳng, thấp dần về phía biển. Các bộ phận rìa lãnh thổ có độ cao lớn hơn."
+      },
+      {
+        id: "cd3_12",
+        topic: "cd3",
+        type: "text",
+        q: "Chọn từ thích hợp điền vào chỗ chấm: Vùng Đồng bằng Bắc Bộ có ……….......nhiệt đới ẩm gió mùa, có ……........... lạnh. Mùa hè nóng, mưa nhiều, có bão gây lũ lụt.",
+        wordChoices: ["khí hậu", "mùa đông"],
+        ansText: "Vùng Đồng bằng Bắc Bộ có khí hậu nhiệt đới ẩm gió mùa, có mùa đông lạnh."
+      },
+      { id: "cd3_13", topic: "cd3", type: "text", q: "Em hãy nêu một số câu chuyện, sự kiện về lịch sử Thăng Long - Hà Nội?", ansText: "Gợi ý: Năm 1010 Lý Thái Tổ dời đô về Thăng Long; truyền thuyết Sự tích Hồ Gươm; trận Điện Biên Phủ trên không (1972)..." },
       { id: "cd3_14", topic: "cd3", type: "mcq", q: "Hệ thống sông nào lớn nhất ở vùng Đồng bằng Bắc Bộ?", options: ["Sông Mê Kông", "Sông Cửu Long", "Sông Sài Gòn", "Sông Hồng và sông Thái Bình"], ans: 3 },
       { id: "cd3_15", topic: "cd3", type: "mcq", q: "Ai đứng đầu Nhà nước Âu Lạc?", options: ["Hùng Vương", "An Dương Vương", "Trần Thủ Độ", "Lý Thường Kiệt"], ans: 1 },
       { id: "cd3_16", topic: "cd3", type: "mcq", q: "Trong sự tích Hồ Gươm, gươm thần được cho ai mượn?", options: ["Lý Thái Tổ", "Lê Lợi", "Hoàng Diệu", "Minh Mạng"], ans: 1 },
       { id: "cd3_17", topic: "cd3", type: "mcq", q: "Ai là người đặt niên hiệu Thuận Thiên và lập nhà Lý?", options: ["Lê Lợi", "Lý Thái Tổ", "Hoàng Diệu", "Minh Mạng"], ans: 1 },
       { id: "cd3_18", topic: "cd3", type: "mcq", q: "Lý Thái Tổ dời kinh đô từ Hoa Lư về Đại La vào năm nào?", options: ["1010", "1831", "1945", "1972"], ans: 0 },
-      { id: "cd3_19", topic: "cd3", type: "text", q: "Điền từ thích hợp: Phần lớn vùng Đồng bằng Bắc Bộ có ______ tương đối bằng phẳng, thấp dần về ______.", ansText: "Phần lớn vùng Đồng bằng Bắc Bộ có địa hình tương đối bằng phẳng, thấp dần về phía biển." },
+      {
+        id: "cd3_19",
+        topic: "cd3",
+        type: "text",
+        q: "Chọn từ thích hợp điền vào chỗ chấm: Phần lớn vùng Đồng bằng Bắc Bộ có…… tương đối bằng phẳng, thấp dần về……......",
+        wordChoices: ["đồng bằng", "địa hình", "phía biển"],
+        ansText: "Phần lớn vùng Đồng bằng Bắc Bộ có địa hình tương đối bằng phẳng, thấp dần về phía biển."
+      },
       { id: "cd3_20", topic: "cd3", type: "mcq", q: "Trận \"Điện Biên Phủ trên không\" diễn ra trong năm nào?", options: ["1009", "1831", "1945", "1972"], ans: 3 },
       { id: "cd3_21", topic: "cd3", type: "mcq", q: "Hoạt động nào mang đậm nét văn hoá của người dân vùng Đồng bằng Bắc Bộ?", options: ["Lễ hội Chùa Hương", "Hội Lim", "Lễ hội Chùa Keo", "Cả a, b, c đúng"], ans: 3, doNotShuffleOptions: true },
       { id: "cd3_22", topic: "cd3", type: "mcq", q: "Đồng bằng Bắc Bộ là vựa lúa lớn thứ mấy của cả nước?", options: ["Thứ nhất", "Thứ hai", "Thứ ba", "Thứ tư"], ans: 1 },
-      { id: "cd3_23", topic: "cd3", type: "text", q: "Nối cột A với cột B (ghi kết quả dạng 1-b, 2-a, ...):\n1. Hội Lim bắt đầu từ ngày nào? | a. Ngày 10 tháng 3 âm lịch\n2. Giỗ Tổ Hùng Vương ngày nào? | b. Từ ngày 12 tháng Giêng âm lịch\n3. Ngày hội chính của Hội Lim? | c. Từ ngày 6 tháng Giêng âm lịch\n4. Hội Chùa Hương bắt đầu từ ngày nào? | d. Ngày 13 tháng Giêng âm lịch", ansText: "1 - b; 2 - a; 3 - d; 4 - c" }
+      { id: "cd3_23", topic: "cd3", type: "text", q: "Nối nội dung ở cột A với mốc thời gian ở cột B sao cho phù hợp:\n1. Hội Lim được tổ chức bắt đầu từ ngày nào?  |  a. Ngày 10 tháng 3 âm lịch\n2. Lễ Giỗ Tổ Hùng Vương tổ chức vào ngày nào?  |  b. Từ ngày 12 tháng Giêng âm lịch\n3. Ngày nào trong Hội Lim được coi là ngày hội chính?  |  c. Từ ngày 6 tháng Giêng âm lịch\n4. Hội Chùa Hương bắt đầu từ ngày nào?  |  d. Ngày 13 tháng Giêng âm lịch", ansText: "1 - b; 2 - a; 3 - d; 4 - c" }
     ];
 
     const TOPIC_NAMES = {
@@ -314,12 +408,10 @@
           return { ...item };
         }
 
-        // Nếu câu hỏi được đánh dấu doNotShuffleOptions -> giữ nguyên thứ tự đáp án gốc
         if (item.doNotShuffleOptions) {
           return { ...item };
         }
 
-        // Ngược lại: xáo trộn các lựa chọn
         const indexedOptions = item.options.map((text, origIdx) => ({
           text,
           isCorrect: origIdx === item.ans
@@ -356,7 +448,17 @@
             </label>
           `).join("") + `</div>`;
         } else {
-          bodyHtml = `<input type="text" class="fill-input" id="input_${item.id}" placeholder="Nhập câu trả lời của em..." />`;
+          const wordBankHtml = Array.isArray(item.wordChoices) && item.wordChoices.length > 0
+            ? `<div class="word-bank">
+                <span class="word-bank-label">Từ / cụm từ gợi ý:</span>
+                ${item.wordChoices.map(w => `<button type="button" class="word-chip" data-target="input_${item.id}" data-word="${w.replace(/"/g, "&quot;")}">${w}</button>`).join("")}
+              </div>`
+            : "";
+
+          bodyHtml = `
+            ${wordBankHtml}
+            <input type="text" class="fill-input" id="input_${item.id}" placeholder="Nhập câu trả lời của em (hoặc bấm vào từ gợi ý phía trên)..." />
+          `;
         }
 
         card.innerHTML = `
@@ -366,6 +468,17 @@
           <div class="feedback" id="fb_${item.id}"></div>
         `;
         container.appendChild(card);
+      });
+
+      document.querySelectorAll(".word-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const input = document.getElementById(chip.dataset.target);
+          if (!input) return;
+          const word = chip.dataset.word;
+          const cur = input.value.trim();
+          input.value = cur ? `${cur} / ${word}` : word;
+          input.focus();
+        });
       });
 
       document.getElementById("scoreBox").style.display = "none";
@@ -412,6 +525,7 @@
       const scoreBox = document.getElementById("scoreBox");
       scoreBox.style.display = "block";
       scoreBox.textContent = `Kết quả phần trắc nghiệm: ${mcqCorrect}/${mcqTotal} câu đúng (các câu tự luận / điền khuyết / nối cột đã hiện đáp án tham khảo bên dưới).`;
+      scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
     document.getElementById("btnReset").addEventListener("click", render);
