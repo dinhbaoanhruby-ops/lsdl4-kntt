@@ -437,9 +437,51 @@ function renderQuestions() {
         <div class="feedback" id="fb_${idx}"></div>
       `;
     } else {
-      const mediaHtml = item.img
-        ? `<img src="${item.img}" class="visual-img" alt="${item.vi}">`
-        : `<div class="visual-emoji">${item.emoji}</div>`;
+     } else {
+      const baseNum = String(idx + 1).padStart(3, "0");
+      const imgCandidates = [
+        item.img,
+        `Anh_English4_Review/img-${baseNum}.jpg`,
+        `Anh_English4_Review/img-${baseNum}.png`,
+        `Anh_English4_Review/img-${baseNum}.jpeg`
+      ].filter(Boolean);
+
+      const mediaHtml = `
+        <img src="${imgCandidates[0]}"
+             data-fallbacks='${JSON.stringify(imgCandidates.slice(1))}'
+             class="visual-img"
+             alt="${item.vi}"
+             onerror="
+               const fb = JSON.parse(this.dataset.fallbacks || '[]');
+               if (fb.length > 0) {
+                 this.src = fb.shift();
+                 this.dataset.fallbacks = JSON.stringify(fb);
+               } else {
+                const baseNum = String(idx + 1).padStart(3, "0");
+      const imgCandidates = [
+        item.img,
+        `Anh_English4_Review/img-${baseNum}.jpg`,
+        `Anh_English4_Review/img-${baseNum}.png`,
+        `Anh_English4_Review/img-${baseNum}.jpeg`
+      ].filter(Boolean);
+
+      const mediaHtml = `
+        <img src="${imgCandidates[0]}"
+             data-fallbacks='${JSON.stringify(imgCandidates.slice(1))}'
+             class="visual-img"
+             alt="${item.vi}"
+             onerror="
+               const fb = JSON.parse(this.dataset.fallbacks || '[]');
+               if (fb.length > 0) {
+                 this.src = fb.shift();
+                 this.dataset.fallbacks = JSON.stringify(fb);
+               } else {
+                 this.style.display = 'none';
+                 this.nextElementSibling.style.display = 'block';
+               }
+             ">
+        <div class="visual-emoji" style="display:none;">${item.emoji}</div>
+      `;
       card.innerHTML = `
         <div class="q-header">Câu ${idx + 1}: Nhìn hình và viết từ/cụm từ tiếng Anh tương ứng</div>
         <div class="visual-box">
