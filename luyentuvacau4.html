@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Cuối Kì 1 - Luyện Từ Và Câu Lớp 4</title>
+  <style>
+    :root {
+      --primary: #1b6ca8;
+      --primary-dark: #145282;
+      --primary-light: #e8f4fd;
+      --accent: #f39c12;
+      --success-bg: #e6f7ed;
+      --success-border: #28a745;
+      --success-text: #155724;
+      --error-bg: #fdeaea;
+      --error-border: #dc3545;
+      --error-text: #721c24;
+      --bg-page: #f0f6fb;
+      --card-bg: #ffffff;
+      --text-main: #222b35;
+      --text-muted: #5a6877;
+      --border-color: #d6e2ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1b6ca8, #2980b9);
+      color: #fff;
+      padding: 22px 16px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      font-size: 0.98rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 22px auto;
+      padding: 0 15px;
+    }
+
+    /* Thanh thông tin học sinh & điều khiển */
+    .control-panel {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .student-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .student-row input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .student-row input:focus {
+      border-color: var(--primary);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .progress-info {
+      font-weight: 600;
+      color: var(--primary-dark);
+      font-size: 0.96rem;
+    }
+
+    .btn-reset {
+      background-color: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn-reset:hover {
+      opacity: 0.9;
+    }
+
+    /* Hộp thông báo kết quả */
+    .result-banner {
+      display: none;
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 6px solid var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .result-banner.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .result-banner h2 {
+      color: var(--primary-dark);
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .score-highlight {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #d35400;
+    }
+
+    /* Thẻ câu hỏi */
+    .question-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1.5px solid var(--border-color);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s;
+    }
+
+    .question-card.correct-card {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .question-card.wrong-card {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .topic-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .status-badge {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    /* Các lựa chọn trắc nghiệm */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1.5px solid #dce5ef;
+      border-radius: 9px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 1.02rem;
+    }
+
+    .option-label:hover {
+      background-color: #f4f9fe;
+      border-color: var(--primary);
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .option-label.opt-correct {
+      background-color: #d4edda !important;
+      border-color: #28a745 !important;
+      color: #155724;
+      font-weight: 600;
+    }
+
+    .option-label.opt-wrong {
+      background-color: #f8d7da !important;
+      border-color: #dc3545 !important;
+      color: #721c24;
+    }
+
+    /* Khung câu hỏi Nối (Matching) */
+    .matching-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+
+    .matching-table th,
+    .matching-table td {
+      border: 1.5px solid #7f9eb8;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.98rem;
+    }
+
+    .matching-table th {
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      text-align: center;
+    }
+
+    .matching-input-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .matching-input-box input {
+      padding: 9px 12px;
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 240px;
+      outline: none;
+    }
+
+    .feedback-note {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .feedback-note.ok {
+      background: #d4edda;
+      color: var(--success-text);
+    }
+
+    .feedback-note.err {
+      background: #f8d7da;
+      color: var(--error-text);
+    }
+
+    /* Nút nộp bài dưới cùng */
+    .submit-section {
+      text-align: center;
+      margin-top: 26px;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #27ae60, #219150);
+      color: #fff;
+      border: none;
+      padding: 14px 36px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(39, 174, 96, 0.38);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.35rem; }
+      .question-card { padding: 15px; }
+      .matching-input-box input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ÔN TẬP CUỐI HỌC KÌ 1 - LUYỆN TỪ VÀ CÂU</h1>
+  <p>Tự động lưu bài làm • Đảo câu hỏi & đáp án mỗi lần làm lại</p>
+</header>
+
+<div class="container">
+  <!-- Bảng điều khiển -->
+  <div class="control-panel">
+    <div class="student-row">
+      <input type="text" id="studentName" placeholder="Nhập họ và tên học sinh..." oninput="saveStudentInfo()" />
+      <input type="text" id="studentClass" placeholder="Lớp (VD: 4/12)..." oninput="saveStudentInfo()" />
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-part="part1" onclick="switchPart('part1')">Phần 1 (17 câu)</button>
+      <button class="tab-btn" data-part="part2" onclick="switchPart('part2')">Phần 2 (16 câu)</button>
+      <button class="tab-btn" data-part="all" onclick="switchPart('all')">Tổng hợp cả 2 phần (33 câu)</button>
+    </div>
+
+    <div class="action-bar">
+      <div class="progress-info" id="progressText">Đã làm: 0 / 0 câu</div>
+      <button class="btn-reset" onclick="resetAndShuffle()">🔄 Làm lại (Đảo đề & đáp án)</button>
+    </div>
+  </div>
+
+  <!-- Bảng thông báo điểm -->
+  <div class="result-banner" id="resultBanner">
+    <h2 id="resultTitle">Kết quả bài làm</h2>
+    <p id="resultSummary"></p>
+  </div>
+
+  <!-- Danh sách câu hỏi -->
+  <div id="quizContainer"></div>
+
+  <!-- Nút nộp bài -->
+  <div class="submit-section">
+    <button class="btn-submit" onclick="submitQuiz()">✅ NỘP BÀI & CHẤM ĐIỂM</button>
+  </div>
+</div>
+
+<script>
+  // DỮ LIỆU CÂU HỎI ĐÃ RÀ SOÁT TỪ FILE WORD
+  // Hỗ trợ 2 loại:
+  // type: 'mcq' (trắc nghiệm) | type: 'matching' (câu nối kẻ khung, ghi 1b, 2c, 3d...)
+  const QUESTION_BANK = [
+    // ================= PHẦN 1 =================
+    {
+      id: "p1_1",
+      part: "part1",
+      topic: "Phần 1 • Danh từ",
+      type: "mcq",
+      question: "Từ nào sau đây là danh từ?",
+      options: ["mênh mông", "hoa hồng", "yêu mến", "vui vẻ"],
+      answer: "hoa hồng"
+    },
+    {
+      id: "p1_2",
+      part: "part1",
+      topic: "Phần 1 • Danh từ riêng",
+      type: "mcq",
+      question: "Dòng nào sau đây gồm những danh từ riêng?",
+      options: [
+        "Ninh Bình, Hạ Long, Đồng Tháp.",
+        "Đà Lạt, gà trống, Phan Thiết.",
+        "Kim Đồng, Tố Hữu, xe đạp.",
+        "xe đạp, bác sĩ, học sinh."
+      ],
+      answer: "Ninh Bình, Hạ Long, Đồng Tháp."
+    },
+    {
+      id: "p1_3",
+      part: "part1",
+      topic: "Phần 1 • Động từ",
+      type: "mcq",
+      question: "Động từ nào sau đây nói về hoạt động thiện nguyện?",
+      options: ["chế tạo", "quyên góp", "quét nhà", "bay lượn"],
+      answer: "quyên góp"
+    },
+    {
+      id: "p1_4",
+      part: "part1",
+      topic: "Phần 1 • Tính từ",
+      type: "mcq",
+      question: "Tính từ trong câu: “Bạn Hương đọc to.” là:",
+      options: ["bạn", "Hương", "đọc", "to"],
+      answer: "to"
+    },
+    {
+      id: "p1_5",
+      part: "part1",
+      topic: "Phần 1 • Tính từ",
+      type: "mcq",
+      question: "Tính từ nào sau đây là tính từ chỉ hình dáng?",
+      options: ["tim tím", "trắng hồng", "nhỏ xíu", "thơm ngát"],
+      answer: "nhỏ xíu"
+    },
+    {
+      id: "p1_6",
+      part: "part1",
+      topic: "Phần 1 • Mở rộng vốn từ",
+      type: "mcq",
+      question: "Từ ngữ nào trái nghĩa với từ “đoàn kết”?",
+      options: ["hòa bình", "chia rẽ", "thương yêu", "đùm bọc"],
+      answer: "chia rẽ"
+    },
+    {
+      id: "p1_7",
+      part: "part1",
+      topic: "Phần 1 • Danh từ riêng",
+      type: "mcq",
+      question: "Dòng nào gồm các danh từ riêng?",
+      options: [
+        "Mùa xuân, mùa hè, mùa thu, mùa đông",
+        "Giáo viên, kế toán, bác sĩ, kĩ sư",
+        "Hà Nội, Đà Lạt, Khánh Hòa, Đà Nẵng",
+        "Sáng, trưa, chiều, tối"
+      ],
+      answer: "Hà Nội, Đà Lạt, Khánh Hòa, Đà Nẵng"
+    },
+    {
+      id: "p1_8",
+      part: "part1",
+      topic: "Phần 1 • Tính từ",
+      type: "mcq",
+      question: "Nhóm sắp xếp tính từ theo mức độ gợi tả màu sắc tăng dần là:",
+      options: [
+        "Xanh ngắt, xanh nhạt, xanh",
+        "Đỏ rực, đỏ, đo đỏ",
+        "Tim tím, tím, tím ngắt",
+        "Trắng, trăng trắng, trắng tinh"
+      ],
+      answer: "Tim tím, tím, tím ngắt"
+    },
+    {
+      id: "p1_9",
+      part: "part1",
+      topic: "Phần 1 • Nhân hóa",
+      type: "mcq",
+      question: "Câu nào dưới đây sử dụng biện pháp nhân hóa?",
+      options: [
+        "Quả táo này có vị chua.",
+        "Bụi tre rì rào trong gió.",
+        "Những vì sao đang đua nhau tỏa sáng trên bầu trời đêm.",
+        "Một cơn mưa trút xuống đã làm giảm sự nóng bức của mùa hạ."
+      ],
+      answer: "Những vì sao đang đua nhau tỏa sáng trên bầu trời đêm."
+    },
+    {
+      id: "p1_10",
+      part: "part1",
+      topic: "Phần 1 • Nhân hóa",
+      type: "mcq",
+      question: "Tìm từ ngữ cho thấy câu sau sử dụng biện pháp nhân hóa:\n“Đàn kiến đang háo hức tha mồi về tổ.”",
+      options: ["Đàn kiến.", "Háo hức.", "Tha mồi.", "Về tổ."],
+      answer: "Háo hức."
+    },
+    {
+      id: "p1_11",
+      part: "part1",
+      topic: "Phần 1 • Nhân hóa",
+      type: "mcq",
+      question: "Câu nào dưới đây sử dụng biện pháp nhân hóa?",
+      options: [
+        "Ông mặt trời vươn mình qua đám mây đen.",
+        "Mùa xuân hoa nở khắp trời.",
+        "Ngoài vườn chim hót líu lo.",
+        "Mặt trời lặn rồi."
+      ],
+      answer: "Ông mặt trời vươn mình qua đám mây đen."
+    },
+    {
+      id: "p1_12",
+      part: "part1",
+      topic: "Phần 1 • Nhân hóa",
+      type: "mcq",
+      question: "Câu nào dưới đây sử dụng biện pháp nhân hóa?",
+      options: [
+        "Mẹ em cho em ba cái bánh.",
+        "Con mèo đang nằm ngủ.",
+        "Tiếng kêu của chú gà gọi mọi người thức dậy.",
+        "Cây cối đung đưa theo gió."
+      ],
+      answer: "Tiếng kêu của chú gà gọi mọi người thức dậy."
+    },
+    {
+      id: "p1_13",
+      part: "part1",
+      topic: "Phần 1 • Nhân hóa",
+      type: "mcq",
+      question: "Câu nào dưới đây sử dụng biện pháp nhân hóa?",
+      options: [
+        "Những con ong đã bay đi lấy mật rồi.",
+        "Mặt trời tỏa ánh nắng chói chang xuống mặt đất.",
+        "Chị gió vẫn gào thét trong cơn dông.",
+        "Trâu đang gặm cỏ."
+      ],
+      answer: "Chị gió vẫn gào thét trong cơn dông."
+    },
+    {
+      id: "p1_14",
+      part: "part1",
+      topic: "Phần 1 • Động từ",
+      type: "mcq",
+      question: "Động từ trong câu: “Bạn Lan hát rất hay.” là:",
+      options: ["Lan", "hát", "bạn", "hay"],
+      answer: "hát"
+    },
+    {
+      id: "p1_15",
+      part: "part1",
+      topic: "Phần 1 • Động từ",
+      type: "mcq",
+      question: "Động từ trong câu: “Bạn Hương nói tiếng Anh lưu loát.” là:",
+      options: ["bạn", "Hương", "nói", "lưu loát"],
+      answer: "nói"
+    },
+    {
+      id: "p1_16",
+      part: "part1",
+      topic: "Phần 1 • Tính từ",
+      type: "mcq",
+      question: "Tính từ trong câu: “Bạn Lan hát rất hay.” là:",
+      options: ["Lan", "hát", "bạn", "hay"],
+      answer: "hay"
+    },
+    {
+      id: "p1_17",
+      part: "part1",
+      topic: "Phần 1 • Tính từ",
+      type: "mcq",
+      question: "Tính từ trong câu: “Bạn Hương nói tiếng Anh lưu loát.” là:",
+      options: ["bạn", "Hương", "nói", "lưu loát"],
+      answer: "lưu loát"
+    },
+
+    // ================= PHẦN 2 =================
+    {
+      id: "p2_1",
+      part: "part2",
+      topic: "Phần 2 • Động từ",
+      type: "mcq",
+      question: "Dòng nào sau đây chỉ toàn là động từ?",
+      options: [
+        "chăm, học, chạy, nhảy",
+        "học, giỏi, ngoan, hiền",
+        "học, ăn, uống, ngủ",
+        "chăm, giỏi, ngoan, hiền"
+      ],
+      answer: "học, ăn, uống, ngủ"
+    },
+    {
+      id: "p2_2",
+      part: "part2",
+      topic: "Phần 2 • Mở rộng vốn từ",
+      type: "mcq",
+      question: "Câu ca dao, tục ngữ nói về tinh thần “đoàn kết” là:",
+      options: [
+        "Đi một ngày đàng, học một sàng khôn.",
+        "Một cây làm chẳng nên non.\nBa cây chụm lại nên hòn núi cao.",
+        "Cây ngay không sợ chết đứng.",
+        "Có công mài sắt, có ngày nên kim."
+      ],
+      answer: "Một cây làm chẳng nên non.\nBa cây chụm lại nên hòn núi cao."
+    },
+    {
+      id: "p2_3",
+      part: "part2",
+      topic: "Phần 2 • Danh từ",
+      type: "mcq",
+      question: "Dòng nào sau đây chỉ toàn danh từ?",
+      options: [
+        "Bác sĩ, thước kẻ, gà trống.",
+        "Nông dân, chậm chạp, cẩn thận.",
+        "Bàn ghế, quét dọn, đỏ chói.",
+        "Mưa, to, nắng, sấm."
+      ],
+      answer: "Bác sĩ, thước kẻ, gà trống."
+    },
+    {
+      id: "p2_4",
+      part: "part2",
+      topic: "Phần 2 • Danh từ",
+      type: "mcq",
+      question: "Dòng nào dưới đây gồm những danh từ?",
+      options: [
+        "nắng, hoa hồng, gió",
+        "ăn, sấm chớp, hoa huệ",
+        "học bài, làm bài, gió",
+        "sương mù, gió, lớn"
+      ],
+      answer: "nắng, hoa hồng, gió"
+    },
+    {
+      id: "p2_5",
+      part: "part2",
+      topic: "Phần 2 • Mở rộng vốn từ",
+      type: "mcq",
+      question: "Câu ca dao, tục ngữ nói về tinh thần đoàn kết, tương thân tương ái là:",
+      options: [
+        "Cái nết đánh chết cái đẹp.",
+        "Ngựa chạy có bầy, chim bay có bạn.",
+        "Không thầy đố mày làm nên.",
+        "Con hơn cha là nhà có phúc."
+      ],
+      answer: "Ngựa chạy có bầy, chim bay có bạn."
+    },
+    {
+      id: "p2_6",
+      part: "part2",
+      topic: "Phần 2 • Danh từ",
+      type: "mcq",
+      question: "Dòng nào sau đây chỉ toàn danh từ chỉ hiện tượng?",
+      options: [
+        "Mưa, bão, nắng",
+        "Ngày, tháng, năm",
+        "Cây hồng, hoa cúc, cây sấu",
+        "Con mèo, con trâu, chim sâu"
+      ],
+      answer: "Mưa, bão, nắng"
+    },
+    {
+      id: "p2_7",
+      part: "part2",
+      topic: "Phần 2 • Danh từ",
+      type: "mcq",
+      question: "Dòng nào sau đây chỉ toàn danh từ chỉ thời gian?",
+      options: [
+        "Mưa, bão, lũ",
+        "Giờ, phút, ngày",
+        "Cây huệ, hoa cúc, cây bàng",
+        "Con gà, con chó, chim"
+      ],
+      answer: "Giờ, phút, ngày"
+    },
+    {
+      id: "p2_8",
+      part: "part2",
+      topic: "Phần 2 • Danh từ",
+      type: "mcq",
+      question: "Dòng nào sau đây chỉ toàn danh từ chỉ cây cối?",
+      options: [
+        "Mưa, bão, nắng",
+        "Ngày, tháng, năm",
+        "Cây hồng, hoa cúc, cây sấu",
+        "Con mèo, con trâu, chim sâu"
+      ],
+      answer: "Cây hồng, hoa cúc, cây sấu"
+    },
+    {
+      id: "p2_9",
+      part: "part2",
+      topic: "Phần 2 • Tính từ",
+      type: "mcq",
+      question: "Dòng nào sau đây chỉ toàn tính từ chỉ màu sắc?",
+      options: [
+        "xanh non, tím biếc, trắng trẻo",
+        "hiền lành, hung dữ, chăm chỉ",
+        "thon thả, tròn trịa, cao ráo",
+        "tím biếc, tròn trịa, cao ráo"
+      ],
+      answer: "xanh non, tím biếc, trắng trẻo"
+    },
+    {
+      id: "p2_10",
+      part: "part2",
+      topic: "Phần 2 • Tính từ",
+      type: "mcq",
+      question: "Dòng nào sau đây chỉ toàn tính từ chỉ hình dáng?",
+      options: [
+        "xanh non, tím biếc, trắng trẻo",
+        "hiền lành, hung dữ, chăm chỉ",
+        "thon thả, tròn trịa, cao ráo",
+        "tím biếc, tròn trịa, cao ráo"
+      ],
+      answer: "thon thả, tròn trịa, cao ráo"
+    },
+    {
+      id: "p2_11",
+      part: "part2",
+      topic: "Phần 2 • Từ loại",
+      type: "mcq",
+      question: "Từ nào không cùng loại với các từ còn lại?",
+      options: ["đá bóng", "chạy bộ", "đua thuyền", "bóng chuyền"],
+      answer: "bóng chuyền"
+    },
+    {
+      id: "p2_12",
+      part: "part2",
+      topic: "Phần 2 • Nhân hóa",
+      type: "mcq",
+      question: "Sự vật nào được nhân hoá trong câu thơ sau?\n“Chị tre chải tóc bên ao\nNàng mây áo trắng ghé vào soi gương.”",
+      options: ["Tre và gương.", "Áo và tóc.", "Mây và ao.", "Tre và mây."],
+      answer: "Tre và mây."
+    },
+    {
+      id: "p2_13",
+      part: "part2",
+      topic: "Phần 2 • Nhân hóa",
+      type: "mcq",
+      question: "Sự vật nào được nhân hoá trong câu sau?\n“Ông mặt trời toả ánh nắng chói chang từ trên cao xuống, còn chị mây không biết đã đi đâu mất rồi.”",
+      options: ["Nắng và mây.", "Mặt trời và mây.", "Mặt trời và nắng.", "Nắng và gió."],
+      answer: "Mặt trời và mây."
+    },
+    {
+      id: "p2_14",
+      part: "part2",
+      topic: "Phần 2 • Nhân hóa",
+      type: "mcq",
+      question: "Chọn từ thích hợp điền vào chỗ trống để hoàn thành câu văn sử dụng biện pháp nhân hoá sau:\n“Những tia nắng ban mai .... trên tán lá xanh tươi.”",
+      options: ["lấp lánh", "trải", "chiếu", "nhảy nhót"],
+      answer: "nhảy nhót"
+    },
+    {
+      id: "p2_15",
+      part: "part2",
+      topic: "Phần 2 • Nhân hóa",
+      type: "mcq",
+      question: "Câu nào sau đây không có hình ảnh nhân hóa?",
+      options: [
+        "Trâu ơi, ta bảo trâu này\nTrâu ăn no cỏ trâu cày với ta.",
+        "Sóng đã cài then, đêm sập cửa.",
+        "Giếng nước gốc đa nhớ người ra lính.",
+        "Anh mang lá thư, đặt nhẹ vào tay cô gái."
+      ],
+      answer: "Anh mang lá thư, đặt nhẹ vào tay cô gái."
+    },
+    {
+      id: "p2_16",
+      part: "part2",
+      topic: "Phần 2 • Tính từ",
+      type: "mcq",
+      question: "Câu chứa tính từ có tiếng “thơm” là:",
+      options: [
+        "Đầm sen tỏa hương thơm ngát.",
+        "Mẹ thơm em bé.",
+        "Một mùi thơm lâu tan trong không khí.",
+        "Quả dứa còn gọi là quả thơm."
+      ],
+      answer: "Đầm sen tỏa hương thơm ngát."
+    }
+  ];
+
+  const STORAGE_KEY = "ltvc4_ck1_progress_v1";
+
+  let appState = {
+    activePart: "part1",
+    studentName: "",
+    studentClass: "",
+    // Lưu thứ tự câu hỏi và đáp án đã đảo theo từng phần: { part1: [...], part2: [...], all: [...] }
+    shuffledSets: {},
+    // Lưu câu trả lời của học sinh: { [questionId]: userAnswer }
+    userAnswers: {},
+    // Trạng thái đã nộp bài theo phần: { part1: false, part2: false, all: false }
+    submittedParts: {}
+  };
+
+  // Kiểm tra các đáp án gộp không được đảo vị trí
+  function isFixedOption(text) {
+    const lower = text.toLowerCase().trim();
+    return (
+      lower.includes("cả a") ||
+      lower.includes("cả hai") ||
+      lower.includes("cả ba") ||
+      lower.includes("tất cả") ||
+      lower.includes("đều đúng") ||
+      lower.includes("đều sai")
+    );
+  }
+
+  // Hàm xáo trộn mảng (Fisher-Yates)
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  // Tạo bộ câu hỏi đã đảo cho 1 phần (giữ nguyên vị trí đáp án gộp ở cuối)
+  function buildShuffledSet(partKey) {
+    const rawList = partKey === "all"
+      ? QUESTION_BANK
+      : QUESTION_BANK.filter(q => q.part === partKey);
+
+    const shuffledQuestions = shuffleArray(rawList).map(q => {
+      if (q.type === "mcq") {
+        const movable = [];
+        const fixed = [];
+        q.options.forEach(opt => {
+          if (isFixedOption(opt)) {
+            fixed.push(opt);
+          } else {
+            movable.push(opt);
+          }
+        });
+        return {
+          ...q,
+          displayOptions: [...shuffleArray(movable), ...fixed]
+        };
+      }
+      return { ...q };
+    });
+
+    return shuffledQuestions;
+  }
+
+  // Tải trạng thái từ localStorage
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        appState = { ...appState, ...parsed };
+      }
+    } catch (e) {
+      console.warn("Không đọc được bộ nhớ tạm:", e);
+    }
+
+    document.getElementById("studentName").value = appState.studentName || "";
+    document.getElementById("studentClass").value = appState.studentClass || "";
+
+    if (!appState.shuffledSets[appState.activePart]) {
+      appState.shuffledSets[appState.activePart] = buildShuffledSet(appState.activePart);
+      saveState();
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    } catch (e) {
+      console.warn("Không lưu được bộ nhớ tạm:", e);
+    }
+  }
+
+  function saveStudentInfo() {
+    appState.studentName = document.getElementById("studentName").value;
+    appState.studentClass = document.getElementById("studentClass").value;
+    saveState();
+  }
+
+  function switchPart(partKey) {
+    appState.activePart = partKey;
+    if (!appState.shuffledSets[partKey]) {
+      appState.shuffledSets[partKey] = buildShuffledSet(partKey);
+    }
+    saveState();
+    updateTabsUI();
+    renderQuiz();
+  }
+
+  function updateTabsUI() {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.part === appState.activePart);
+    });
+  }
+
+  // Chuẩn hóa chuỗi đáp án nối dạng "1b, 2c, 3d"
+  function normalizeMatchingString(str) {
+    if (!str) return "";
+    return str
+      .toLowerCase()
+      .replace(/[^0-9a-z]/g, " ")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .sort()
+      .join(",");
+  }
+
+  function checkAnswer(q, userVal) {
+    if (!userVal || !userVal.toString().trim()) return false;
+    if (q.type === "mcq") {
+      return userVal === q.answer;
+    }
+    if (q.type === "matching") {
+      return normalizeMatchingString(userVal) === normalizeMatchingString(q.answer);
+    }
+    return false;
+  }
+
+  function selectOption(questionId, value) {
+    if (appState.submittedParts[appState.activePart]) return; // Khóa khi đã nộp
+    appState.userAnswers[questionId] = value;
+    saveState();
+    updateProgress();
+  }
+
+  function inputMatching(questionId, value) {
+    if (appState.submittedParts[appState.activePart]) return;
+    appState.userAnswers[questionId] = value;
+    saveState();
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const questions = appState.shuffledSets[appState.activePart] || [];
+    const answeredCount = questions.filter(q => {
+      const val = appState.userAnswers[q.id];
+      return val !== undefined && val.toString().trim() !== "";
+    }).length;
+    document.getElementById("progressText").textContent =
+      `Đã làm: ${answeredCount} / ${questions.length} câu`;
+  }
+
+  function renderQuiz() {
+    const container = document.getElementById("quizContainer");
+    const questions = appState.shuffledSets[appState.activePart] || [];
+    const isSubmitted = !!appState.submittedParts[appState.activePart];
+    const letters = ["A", "B", "C", "D", "E"];
+
+    container.innerHTML = "";
+
+    questions.forEach((q, idx) => {
+      const userVal = appState.userAnswers[q.id] || "";
+      const isCorrect = isSubmitted ? checkAnswer(q, userVal) : null;
+
+      const card = document.createElement("div");
+      card.className = "question-card";
+      if (isSubmitted) {
+        card.classList.add(isCorrect ? "correct-card" : "wrong-card");
+      }
+
+      // Header thẻ câu hỏi
+      const headerHtml = `
+        <div class="question-header">
+          <span class="topic-badge">${q.topic}</span>
+          ${isSubmitted
+            ? `<span class="status-badge" style="color:${isCorrect ? '#155724' : '#721c24'}">
+                ${isCorrect ? '✓ Đúng' : '✗ Sai'}
+               </span>`
+            : ""}
+        </div>
+        <div class="question-text">Câu ${idx + 1}: ${q.question}</div>
+      `;
+
+      let bodyHtml = "";
+
+      if (q.type === "mcq") {
+        bodyHtml += `<div class="options-list">`;
+        q.displayOptions.forEach((opt, optIdx) => {
+          const isChecked = userVal === opt;
+          let extraClass = "";
+          if (isSubmitted) {
+            if (opt === q.answer) {
+              extraClass = "opt-correct";
+            } else if (isChecked && opt !== q.answer) {
+              extraClass = "opt-wrong";
+            }
+          }
+
+          bodyHtml += `
+            <label class="option-label ${extraClass}">
+              <input
+                type="radio"
+                name="q_${q.id}"
+                ${isChecked ? "checked" : ""}
+                ${isSubmitted ? "disabled" : ""}
+                onchange='selectOption("${q.id}", ${JSON.stringify(opt)})'
+              />
+              <span><strong>${letters[optIdx]}.</strong> ${opt.replace(/\n/g, "<br>")}</span>
+            </label>
+          `;
+        });
+        bodyHtml += `</div>`;
+      } else if (q.type === "matching") {
+        // Bảng kẻ khung cho câu nối
+        bodyHtml += `
+          <table class="matching-table">
+            <thead>
+              <tr>
+                <th style="width:50%">Cột A</th>
+                <th style="width:50%">Cột B</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${q.pairs.map(p => `
+                <tr>
+                  <td>${p.left}</td>
+                  <td>${p.right}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+          <div class="matching-input-box">
+            <label for="match_${q.id}"><strong>Trả lời (ghi dạng 1b, 2c, 3d...):</strong></label>
+            <input
+              type="text"
+              id="match_${q.id}"
+              value="${userVal}"
+              placeholder="Ví dụ: 1b, 2c, 3a..."
+              ${isSubmitted ? "disabled" : ""}
+              oninput='inputMatching("${q.id}", this.value)'
+            />
+          </div>
+        `;
+      }
+
+      // Thông báo đáp án đúng khi nộp bài
+      let feedbackHtml = "";
+      if (isSubmitted) {
+        if (isCorrect) {
+          feedbackHtml = `<div class="feedback-note ok">🎉 Chính xác!</div>`;
+        } else {
+          feedbackHtml = `<div class="feedback-note err">💡 Đáp án đúng là: <strong>${q.answer.replace(/\n/g, " / ")}</strong></div>`;
+        }
+      }
+
+      card.innerHTML = headerHtml + bodyHtml + feedbackHtml;
+      container.appendChild(card);
+    });
+
+    updateProgress();
+    updateResultBanner();
+  }
+
+  function submitQuiz() {
+    const questions = appState.shuffledSets[appState.activePart] || [];
+    const unanswered = questions.filter(q => {
+      const val = appState.userAnswers[q.id];
+      return !val || !val.toString().trim();
+    });
+
+    if (unanswered.length > 0) {
+      const confirmSubmit = confirm(
+        `Em còn ${unanswered.length} câu chưa làm. Em có chắc chắn muốn nộp bài không?`
+      );
+      if (!confirmSubmit) return;
+    }
+
+    appState.submittedParts[appState.activePart] = true;
+    saveState();
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function updateResultBanner() {
+    const banner = document.getElementById("resultBanner");
+    const isSubmitted = !!appState.submittedParts[appState.activePart];
+
+    if (!isSubmitted) {
+      banner.classList.remove("show");
+      return;
+    }
+
+    const questions = appState.shuffledSets[appState.activePart] || [];
+    let correctCount = 0;
+    questions.forEach(q => {
+      if (checkAnswer(q, appState.userAnswers[q.id])) {
+        correctCount++;
+      }
+    });
+
+    const score10 = ((correctCount / questions.length) * 10).toFixed(1);
+    const nameStr = appState.studentName.trim() ? `Học sinh: <strong>${appState.studentName}</strong>` : "Học sinh";
+    const classStr = appState.studentClass.trim() ? ` - Lớp: <strong>${appState.studentClass}</strong>` : "";
+
+    document.getElementById("resultTitle").innerHTML = `📊 KẾT QUẢ ÔN TẬP (${nameStr}${classStr})`;
+    document.getElementById("resultSummary").innerHTML = `
+      Số câu làm đúng: <strong>${correctCount} / ${questions.length}</strong> câu &nbsp;|&nbsp;
+      Điểm quy đổi: <span class="score-highlight">${score10} / 10 điểm</span><br/>
+      <span style="font-size:0.93rem; color:#555;">Xem lại các câu màu đỏ bên dưới để ghi nhớ đáp án đúng, hoặc bấm <strong>"Làm lại (Đảo đề & đáp án)"</strong> để luyện tập thêm.</span>
+    `;
+    banner.classList.add("show");
+  }
+
+  function resetAndShuffle() {
+    const confirmReset = confirm(
+      "Em muốn xóa bài làm hiện tại ở phần này để làm lại với thứ tự câu hỏi và đáp án mới?"
+    );
+    if (!confirmReset) return;
+
+    const currentQuestions = appState.shuffledSets[appState.activePart] || [];
+    currentQuestions.forEach(q => {
+      delete appState.userAnswers[q.id];
+    });
+
+    appState.submittedParts[appState.activePart] = false;
+    appState.shuffledSets[appState.activePart] = buildShuffledSet(appState.activePart);
+    saveState();
+    renderQuiz();
+  }
+
+  // Khởi chạy trang
+  loadState();
+  updateTabsUI();
+  renderQuiz();
+</script>
+
+</body>
+</html>
