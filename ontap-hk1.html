@@ -238,4 +238,438 @@
       flex: 1;
       padding: 9px 12px;
       border: 1px solid #cbd5e1;
-      border-radius: 8
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"].fill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok { color: var(--success); display: block; }
+    .feedback.err { color: var(--danger); display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ôn tập cuối học kì 1 — Lịch sử & Địa lí 4</h1>
+    <p>Bộ sách Kết nối tri thức với cuộc sống • 3 Chủ đề ôn tập</p>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <div class="tabs" id="topicTabs">
+        <button class="active" data-topic="all">Tất cả (3 chủ đề)</button>
+        <button data-topic="cd1">Chủ đề 1: Địa phương em</button>
+        <button data-topic="cd2">Chủ đề 2: Trung du & miền núi phía Bắc</button>
+        <button data-topic="cd3">Chủ đề 3: Đồng bằng Bắc Bộ</button>
+      </div>
+      <button class="btn-reset" id="btnReset">Làm lại</button>
+    </div>
+
+    <div class="score-box" id="scoreBox"></div>
+    <div id="quizContainer"></div>
+
+    <div class="bottom-actions">
+      <button class="btn-submit" id="btnSubmit">Nộp bài & Chấm điểm</button>
+    </div>
+  </div>
+
+  <script>
+    const RAW_QUESTIONS = [
+      // CHỦ ĐỀ 1
+      { id: "cd1_1", topic: "cd1", type: "mcq", q: "Thành phố Đồng Nai thuộc khu vực nào?", options: ["Trung du", "Bắc Bộ", "Trung Bộ", "Đông Nam Bộ"], ans: 3 },
+      { id: "cd1_2", topic: "cd1", type: "mcq", q: "Thành phố Đồng Nai gồm bao nhiêu đơn vị hành chính:", options: ["90 phường xã", "92 phường xã", "93 phường xã", "95 phường xã"], ans: 3 },
+      { id: "cd1_3", topic: "cd1", type: "mcq", q: "Văn Miếu Trấn Biên thuộc phường nào của Thành phố Đồng Nai?", options: ["Trấn Biên", "Hiệp Hòa", "Long Bình", "Tam Hiệp"], ans: 0 },
+      { id: "cd1_4", topic: "cd1", type: "mcq", q: "Đặc điểm khí hậu của Thành phố Đồng Nai là:", options: ["Khí hậu nhiệt đới gió mùa", "Quanh năm nóng", "Mùa mưa và khô", "Câu a và c đúng"], ans: 3, doNotShuffleOptions: true },
+      { id: "cd1_5", topic: "cd1", type: "mcq", q: "Sản phẩm thủ công mỹ nghệ chiếu lùng của dân tộc nào?", options: ["Dân tộc Kinh", "Dân tộc Khmer", "Dân tộc Chơ Ro", "Dân tộc Stiêng"], ans: 1 },
+      { id: "cd1_6", topic: "cd1", type: "mcq", q: "Khu du lịch nào sau đây thuộc Thành phố Đồng Nai?", options: ["Khu du lịch Suối Tiên", "Khu du lịch Bửu Long", "Khu du lịch Đại Nam", "Khu du lịch Thủy Châu"], ans: 1 },
+      { id: "cd1_7", topic: "cd1", type: "mcq", q: "Thành phố Đồng Nai có các cửa khẩu nào?", options: ["Hoa Lư, Lộc Thịnh", "Hoàng Diệu, Tân Tiến", "Cả a,b đúng", "Cả a,b sai"], ans: 2, doNotShuffleOptions: true },
+      { id: "cd1_8", topic: "cd1", type: "mcq", q: "Lễ hội Cầu Bông của dân tộc nào?", options: ["Dân tộc Kinh", "Dân tộc Tày", "Dân tộc Mông", "Dân tộc Nùng"], ans: 0 },
+      { id: "cd1_9", topic: "cd1", type: "mcq", q: "Đồng Nai có những tuyến đường giao thông nào?", options: ["Đường bộ, đường thủy", "Đường sắt", "Cả a,b sai", "Cả a,b đúng"], ans: 3, doNotShuffleOptions: true },
+      { id: "cd1_10", topic: "cd1", type: "mcq", q: "Thành phố Đồng Nai có thác nước nào?", options: ["Thác Mơ", "Thác Giang Điền", "Thác Yali", "Cả a, b đúng"], ans: 3, doNotShuffleOptions: true },
+      { id: "cd1_11", topic: "cd1", type: "mcq", q: "Loại trái cây nào nổi tiếng ở Đồng Nai?", options: ["Nhãn tiêu da bò", "Bưởi Tân Triều", "Cả a,b đúng", "Cả a,b sai"], ans: 2, doNotShuffleOptions: true },
+      { id: "cd1_12", topic: "cd1", type: "mcq", q: "Vùng nào trồng nhiều cây ăn quả nhất của Thành phố Đồng Nai?", options: ["Xuân Lộc", "Vĩnh Cửu", "Long Khánh", "Nhơn Trạch"], ans: 2 },
+      { id: "cd1_13", topic: "cd1", type: "mcq", q: "Đền thờ ông Nguyễn Hữu Cảnh hiện nay ở phường nào của Thành phố Đồng Nai?", options: ["Phường Tam Hiệp", "Phường Long Bình", "Phường Trảng Dài", "Phường Trấn Biên"], ans: 3 },
+      { id: "cd1_14", topic: "cd1", type: "mcq", q: "Thành phố Đồng Nai giáp ranh với các tỉnh và quốc gia nào?", options: ["Lâm Đồng, Tây Ninh", "Thành phố Hồ Chí Minh", "Vương quốc Cam pu chia", "Tất cả các ý trên đúng"], ans: 3, doNotShuffleOptions: true },
+      { id: "cd1_15", topic: "cd1", type: "mcq", q: "Anh hùng lao động nào thuộc Thành phố Đồng Nai?", options: ["Anh hùng Lâm Búp", "Anh hùng Võ Thị Sáu", "Anh hùng Lý Tự Trọng", "Anh hùng Núp"], ans: 0 },
+      { id: "cd1_16", topic: "cd1", type: "mcq", q: "Năm 1698, chúa Nguyễn cử Nguyễn Hữu Cảnh vào kinh lược đất Gia Định để làm gì?", options: ["Thiết lập hệ thống quản lí hành chính", "Ổn định trật tự an toàn xã hội", "Tổ chức việc khai thác đất đai", "Tất cả các ý trên đúng"], ans: 3, doNotShuffleOptions: true },
+      { id: "cd1_17", topic: "cd1", type: "mcq", q: "Nghề thủ công truyền thống nổi tiếng ở Đồng Nai là:", options: ["Thủy điện, trồng cây ăn quả", "Gốm, điêu khắc, gỗ, khai thác đá, vật liệu xây dựng…", "Trồng lúa, đánh bắt cá", "Vật liệu xây dựng, buôn bán"], ans: 1 },
+      { id: "cd1_18", topic: "cd1", type: "mcq", q: "Đồng Nai trồng những loại cây công nghiệp nào?", options: ["Cao su, điều, cà phê, sầu riêng", "Cao su, điều, mía, hồ tiêu", "Cao su, điều, cà phê, hồ tiêu", "Cao su, điều, cà phê, chè"], ans: 2 },
+
+      // CHỦ ĐỀ 2
+      { id: "cd2_1", topic: "cd2", type: "mcq", q: "Đỉnh núi cao nhất dãy Hoàng Liên Sơn tên là:", options: ["Trường Sơn", "Phan-xi-păng", "Cả a, b đều đúng", "Cả a, b đều sai"], ans: 1, doNotShuffleOptions: true },
+      { id: "cd2_2", topic: "cd2", type: "mcq", q: "Đỉnh Phan-xi-păng nằm trên dãy núi nào?", options: ["Sông Gâm", "Trường Sơn", "Hoàng Liên Sơn", "Cả a, b đều sai"], ans: 2, doNotShuffleOptions: true },
+      { id: "cd2_3", topic: "cd2", type: "mcq", q: "Khoáng sản nào là nguồn tài nguyên phong phú trong vùng Trung du và miền núi phía Bắc?", options: ["Dầu mỏ", "Vàng", "Bạc", "Than đá"], ans: 3 },
+      { id: "cd2_4", topic: "cd2", type: "mcq", q: "Lễ hội Gầu Tào là lễ hội của dân tộc nào?", options: ["Mông", "Tày", "Thái", "Nùng"], ans: 0 },
+      { id: "cd2_5", topic: "cd2", type: "mcq", q: "Lễ hội Lồng Tồng là nghi lễ nông nghiệp của dân tộc nào?", options: ["Tày - Chăm", "Thái - Hoa", "Nùng - Tày", "Mông - Nùng"], ans: 2 },
+      { id: "cd2_6", topic: "cd2", type: "mcq", q: "Khu di tích Đền Hùng được xây dựng để tưởng nhớ công lao dựng nước của ai?", options: ["Vua Hùng", "Lạc Long Quân", "Âu Cơ", "Gióng"], ans: 0 },
+      { id: "cd2_7", topic: "cd2", type: "mcq", q: "Cột cờ Lũng Cú nằm ở tỉnh nào?", options: ["Hưng Yên", "Ninh Bình", "Hải Phòng", "Tuyên Quang"], ans: 3 },
+      { id: "cd2_8", topic: "cd2", type: "mcq", q: "Vùng Trung du và miền núi phía Bắc nổi tiếng với lễ hội nào sau đây?", options: ["Gầu Tào", "Lồng Tồng", "Cả a, b đều đúng", "Cả a, b đều sai"], ans: 2, doNotShuffleOptions: true },
+      { id: "cd2_9", topic: "cd2", type: "mcq", q: "Đỉnh Phan-xi-păng cao bao nhiêu mét?", options: ["3147", "1343", "4143", "3144"], ans: 0 },
+      { id: "cd2_10", topic: "cd2", type: "mcq", q: "Lễ Giỗ Tổ Hùng Vương được tổ chức vào ngày nào?", options: ["Ngày 3/10 âm lịch", "Ngày 10/3 âm lịch", "Ngày 10/5 âm lịch", "Ngày 10/9 âm lịch"], ans: 1 },
+      { id: "cd2_11", topic: "cd2", type: "mcq", q: "Lễ Giỗ Tổ Hùng Vương thể hiện truyền thống gì của người Việt Nam?", options: ["Uống nước nhớ nguồn", "Tôn vinh Vua Hùng", "Làm lễ hội văn hóa", "Dựng nước và giữ nước"], ans: 0 },
+      { id: "cd2_12", topic: "cd2", type: "mcq", q: "Truyền thuyết \"Thánh Gióng\" diễn ra vào thời kỳ nào?", options: ["Thời kỳ Lạc Việt", "Thời kỳ Đồng Sơn", "Thời kỳ Hùng Vương", "Thời kỳ Nguyên"], ans: 2 },
+      { id: "cd2_13", topic: "cd2", type: "mcq", q: "Hát Then và Xòe Thái được UNESCO ghi danh là:", options: ["Di sản văn hóa vật thể", "Di sản văn hóa phi vật thể đại diện của nhân loại năm 2022", "Di sản văn hóa phi vật thể", "Di sản văn hóa phi vật thể đại diện của nhân loại 2019, 2021"], ans: 3 },
+      { id: "cd2_14", topic: "cd2", type: "mcq", q: "Phan-xi-păng được mệnh danh là nóc nhà của:", options: ["Đông Dương", "Đông Nam Á", "Châu Á", "Cả a, b đều sai"], ans: 0, doNotShuffleOptions: true },
+      { id: "cd2_15", topic: "cd2", type: "mcq", q: "Cột cờ Lũng Cú được xây dựng trên đỉnh núi nào?", options: ["Rồng", "Phượng", "Mây", "Gió"], ans: 0 },
+      {
+        id: "cd2_16",
+        topic: "cd2",
+        type: "fill",
+        q: "Chọn cụm từ thích hợp vào chỗ chấm:\nTrung du và miền núi phía Bắc có (1)……………………… lạnh nhất cả nước, thường kéo dài (2)……………………… Ở vùng núi cao rất lạnh, đôi khi có tuyết rơi.",
+        wordChoices: ["3 đến 4 tháng", "mùa đông", "vùng núi"],
+        inputs: [
+          { placeholder: "Điền chỗ chấm (1)", expected: ["mùa đông", "mua dong"] },
+          { placeholder: "Điền chỗ chấm (2)", expected: ["3 đến 4 tháng", "3-4 tháng", "ba đến bốn tháng"] }
+        ],
+        ansText: "(1) mùa đông; (2) 3 đến 4 tháng"
+      },
+      {
+        id: "cd2_17",
+        topic: "cd2",
+        type: "fill",
+        q: "Chọn cụm từ thích hợp vào chỗ chấm:\nLễ Giỗ Tổ (1)……………………… là ngày lễ lớn nhất của dân tộc ta, được tổ chức ngày 10/3 âm lịch tại (2)……………………… - Phú Thọ.",
+        wordChoices: ["Đền Hùng", "Hùng Vương", "vùng núi"],
+        inputs: [
+          { placeholder: "Điền chỗ chấm (1)", expected: ["Hùng Vương", "hung vuong"] },
+          { placeholder: "Điền chỗ chấm (2)", expected: ["Đền Hùng", "den hung"] }
+        ],
+        ansText: "(1) Hùng Vương; (2) Đền Hùng"
+      },
+      { id: "cd2_18", topic: "cd2", type: "mcq", q: "Mục đích, ý nghĩa của lễ hội Gầu Tào là:", options: ["Cầu mưa thuận gió hoà và mùa màng bội thu", "Cầu may mắn trong công việc", "Cầu bình an và sức khỏe", "Cầu trí tuệ và thành công"], ans: 0 },
+      { id: "cd2_19", topic: "cd2", type: "mcq", q: "Truyền thuyết \"Con Rồng cháu Tiên\" kể về việc nào sau đây?", options: ["Sự sinh ra của Âu Cơ", "Sự chia nhau trị vì của các con", "Sự thành lập Văn Lang", "Sự kết duyên của Lạc Long Quân và Âu Cơ"], ans: 3 },
+      { id: "cd2_20", topic: "cd2", type: "mcq", q: "Vùng Trung du và miền núi phía Bắc có địa hình bao gồm:", options: ["Dãy núi, cao nguyên, thung lũng", "Dãy núi, đồng bằng, thung lũng", "Dãy núi, cao nguyên, đồng bằng", "Đồng bằng, cao nguyên, thung lũng"], ans: 0 },
+      { id: "cd2_21", topic: "cd2", type: "mcq", q: "Ở vùng Trung du và miền núi phía Bắc vào mùa hè thường xảy ra lũ gây thiệt hại lớn vì:", options: ["Mưa nhiều vào mùa hạ", "Bão và gió mạnh", "Sự xả nước từ các hồ lớn", "Sự sụt lún đất đai"], ans: 0 },
+      { id: "cd2_22", topic: "cd2", type: "mcq", q: "Một số dân tộc của vùng Trung du và miền núi phía Bắc là:", options: ["Kinh, Mông", "Dao, Tày", "Thái, Mường, Nùng,…", "Các ý trên đúng"], ans: 3, doNotShuffleOptions: true },
+      {
+        id: "cd2_23",
+        topic: "cd2",
+        type: "fill",
+        q: "Chọn cụm từ thích hợp vào chỗ chấm:\nThông thường chợ mỗi tuần họp (1)……………………… và bán các nông sản, sản phẩm thủ công do chính (2)……………………… làm ra.",
+        wordChoices: ["người dân", "Hùng Vương", "một lần"],
+        inputs: [
+          { placeholder: "Điền chỗ chấm (1)", expected: ["một lần", "1 lần", "mot lan"] },
+          { placeholder: "Điền chỗ chấm (2)", expected: ["người dân", "nguoi dan"] }
+        ],
+        ansText: "(1) một lần; (2) người dân"
+      },
+
+      // CHỦ ĐỀ 3
+      { id: "cd3_1", topic: "cd3", type: "mcq", q: "Đồng bằng Bắc Bộ được bồi đắp bởi phù sa của hệ thống sông nào?", options: ["Sông Hồng và sông Cửu Long", "Sông Hồng và sông Thái Bình", "Sông Sài Gòn và sông Đồng Nai", "Sông Đà và sông Lô"], ans: 1 },
+      { id: "cd3_2", topic: "cd3", type: "mcq", q: "Đồng bằng Bắc Bộ có địa hình như thế nào?", options: ["Đồi núi cao và đồng bằng rất bằng phẳng", "Đồi núi trung bình và rừng nhiệt đới", "Bán đảo và đồng bằng sông ngòi", "Tương đối bằng phẳng"], ans: 3 },
+      { id: "cd3_3", topic: "cd3", type: "mcq", q: "Nghề thủ công nào nổi tiếng của vùng Đồng bằng Bắc Bộ?", options: ["Dệt lụa", "Gốm Bát Tràng", "Cả a, b đúng", "Cả a, b sai"], ans: 2, doNotShuffleOptions: true },
+      { id: "cd3_4", topic: "cd3", type: "mcq", q: "Phong cảnh quen thuộc ở làng quê thường có những điểm gì sau đây?", options: ["Cổng làng, cây đa, lũy tre", "Giếng nước, chùa, đình làng", "Cả a, b đều đúng", "Cả a, b đều sai"], ans: 2, doNotShuffleOptions: true },
+      { id: "cd3_5", topic: "cd3", type: "mcq", q: "Mỗi làng đều có một ngôi đình thờ ai?", options: ["Thành hoàng", "Chùa Hương", "Chùa Keo", "Lim"], ans: 0 },
+      { id: "cd3_6", topic: "cd3", type: "mcq", q: "Các lễ hội ở Đồng bằng Bắc Bộ thường được tổ chức vào mùa nào?", options: ["Mùa xuân", "Mùa hạ", "Mùa thu", "Mùa đông"], ans: 0 },
+      { id: "cd3_7", topic: "cd3", type: "mcq", q: "Thủ đô Hà Nội là trung tâm chính trị quan trọng của quốc gia nào?", options: ["Lào", "Việt Nam", "Campuchia", "Thái Lan"], ans: 1 },
+      { id: "cd3_8", topic: "cd3", type: "mcq", q: "Sông Hồng bắt nguồn từ tỉnh nào của Trung Quốc?", options: ["Vân Nam", "Hồ Bắc", "Giang Tây", "Quảng Tây"], ans: 0 },
+      { id: "cd3_9", topic: "cd3", type: "mcq", q: "Sông Hồng còn được gọi là gì?", options: ["Hồng Hà", "Sông Cái", "Sông Nhị Hà", "Tất cả đều đúng"], ans: 3, doNotShuffleOptions: true },
+      {
+        id: "cd3_11",
+        topic: "cd3",
+        type: "fill",
+        q: "Chọn từ thích hợp điền vào chỗ chấm:\nPhần lớn vùng Đồng bằng (1)……………………… có địa hình tương đối bằng phẳng, thấp dần về phía biển. Các bộ phận rìa lãnh thổ có (2)……………………… lớn hơn.",
+        wordChoices: ["độ cao", "Bắc Bộ"],
+        inputs: [
+          { placeholder: "Điền chỗ chấm (1)", expected: ["Bắc Bộ", "bac bo"] },
+          { placeholder: "Điền chỗ chấm (2)", expected: ["độ cao", "do cao"] }
+        ],
+        ansText: "(1) Bắc Bộ; (2) độ cao"
+      },
+      {
+        id: "cd3_12",
+        topic: "cd3",
+        type: "fill",
+        q: "Chọn từ thích hợp điền vào chỗ chấm:\nVùng Đồng bằng Bắc Bộ có (1)……………………… nhiệt đới ẩm gió mùa, có (2)……………………… lạnh. Mùa hè nóng, mưa nhiều, có bão gây lũ lụt.",
+        wordChoices: ["khí hậu", "mùa đông"],
+        inputs: [
+          { placeholder: "Điền chỗ chấm (1)", expected: ["khí hậu", "khi hau"] },
+          { placeholder: "Điền chỗ chấm (2)", expected: ["mùa đông", "mua dong"] }
+        ],
+        ansText: "(1) khí hậu; (2) mùa đông"
+      },
+      {
+        id: "cd3_13",
+        topic: "cd3",
+        type: "essay",
+        q: "Em hãy nêu một số câu chuyện, sự kiện về lịch sử Thăng Long - Hà Nội?",
+        expectedKeywords: ["dời đô", "1010", "lý thái tổ", "hồ gươm", "lê lợi", "gươm thần", "thăng long", "điện biên phủ trên không", "1972", "hà nội"],
+        ansText: "Gợi ý: Lý Thái Tổ dời đô về Thăng Long năm 1010; truyền thuyết Sự tích Hồ Gươm (Lê Lợi trả gươm thần); trận Điện Biên Phủ trên không (1972)..."
+      },
+      { id: "cd3_14", topic: "cd3", type: "mcq", q: "Hệ thống sông nào lớn nhất ở vùng Đồng bằng Bắc Bộ?", options: ["Sông Mê Kông", "Sông Cửu Long", "Sông Sài Gòn", "Sông Hồng và sông Thái Bình"], ans: 3 },
+      { id: "cd3_15", topic: "cd3", type: "mcq", q: "Ai đứng đầu Nhà nước Âu Lạc?", options: ["Hùng Vương", "An Dương Vương", "Trần Thủ Độ", "Lý Thường Kiệt"], ans: 1 },
+      { id: "cd3_16", topic: "cd3", type: "mcq", q: "Trong sự tích Hồ Gươm, gươm thần được cho ai mượn?", options: ["Lý Thái Tổ", "Lê Lợi", "Hoàng Diệu", "Minh Mạng"], ans: 1 },
+      { id: "cd3_17", topic: "cd3", type: "mcq", q: "Ai là người đặt niên hiệu Thuận Thiên và lập nhà Lý?", options: ["Lê Lợi", "Lý Thái Tổ", "Hoàng Diệu", "Minh Mạng"], ans: 1 },
+      { id: "cd3_18", topic: "cd3", type: "mcq", q: "Lý Thái Tổ dời kinh đô từ Hoa Lư về Đại La vào năm nào?", options: ["1010", "1831", "1945", "1972"], ans: 0 },
+      {
+        id: "cd3_19",
+        topic: "cd3",
+        type: "fill",
+        q: "Chọn từ thích hợp điền vào chỗ chấm:\nPhần lớn vùng Đồng bằng Bắc Bộ có (1)……………………… tương đối bằng phẳng, thấp dần về (2)………………………",
+        wordChoices: ["đồng bằng", "địa hình", "phía biển"],
+        inputs: [
+          { placeholder: "Điền chỗ chấm (1)", expected: ["địa hình", "dia hinh"] },
+          { placeholder: "Điền chỗ chấm (2)", expected: ["phía biển", "phia bien"] }
+        ],
+        ansText: "(1) địa hình; (2) phía biển"
+      },
+      { id: "cd3_20", topic: "cd3", type: "mcq", q: "Trận \"Điện Biên Phủ trên không\" diễn ra trong năm nào?", options: ["1009", "1831", "1945", "1972"], ans: 3 },
+      { id: "cd3_21", topic: "cd3", type: "mcq", q: "Hoạt động nào mang đậm nét văn hoá của người dân vùng Đồng bằng Bắc Bộ?", options: ["Lễ hội Chùa Hương", "Hội Lim", "Lễ hội Chùa Keo", "Cả a, b, c đúng"], ans: 3, doNotShuffleOptions: true },
+      { id: "cd3_22", topic: "cd3", type: "mcq", q: "Đồng bằng Bắc Bộ là vựa lúa lớn thứ mấy của cả nước?", options: ["Thứ nhất", "Thứ hai", "Thứ ba", "Thứ tư"], ans: 1 },
+      {
+        id: "cd3_23",
+        topic: "cd3",
+        type: "match",
+        q: "Nối nội dung ở cột A với mốc thời gian ở cột B sao cho phù hợp:\nCột A:\n1. Hội Lim được tổ chức bắt đầu từ ngày nào?\n2. Lễ Giỗ Tổ Hùng Vương tổ chức vào ngày nào?\n3. Ngày nào trong Hội Lim được coi là ngày hội chính?\n4. Hội Chùa Hương bắt đầu từ ngày nào?\n\nCột B:\na. Ngày 10 tháng 3 âm lịch\nb. Từ ngày 12 tháng Giêng âm lịch\nc. Từ ngày 6 tháng Giêng âm lịch\nd. Ngày 13 tháng Giêng âm lịch",
+        inputs: [
+          { id: "1", label: "1 nối với chữ cái nào? (a, b, c, d):", expected: ["b"] },
+          { id: "2", label: "2 nối với chữ cái nào? (a, b, c, d):", expected: ["a"] },
+          { id: "3", label: "3 nối với chữ cái nào? (a, b, c, d):", expected: ["d"] },
+          { id: "4", label: "4 nối với chữ cái nào? (a, b, c, d):", expected: ["c"] }
+        ],
+        ansText: "1-b, 2-a, 3-d, 4-c"
+      }
+    ];
+
+    const TOPIC_NAMES = {
+      cd1: "Chủ đề 1: Địa phương em",
+      cd2: "Chủ đề 2: Trung du và miền núi phía Bắc",
+      cd3: "Chủ đề 3: Đồng bằng Bắc Bộ"
+    };
+
+    const LABELS = ["a", "b", "c", "d"];
+    let currentTopic = "all";
+    let activeQuestions = [];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildShuffledQuestions(topic) {
+      const baseList = topic === "all"
+        ? RAW_QUESTIONS
+        : RAW_QUESTIONS.filter(x => x.topic === topic);
+
+      const shuffledBase = shuffleArray(baseList);
+
+      return shuffledBase.map(item => {
+        if (item.type !== "mcq") {
+          return { ...item };
+        }
+
+        if (item.doNotShuffleOptions) {
+          return { ...item };
+        }
+
+        const indexedOptions = item.options.map((text, origIdx) => ({
+          text,
+          isCorrect: origIdx === item.ans
+        }));
+
+        const shuffledAll = shuffleArray(indexedOptions);
+        const finalOptions = shuffledAll.map(opt => opt.text);
+        const newAnsIndex = shuffledAll.findIndex(opt => opt.isCorrect);
+
+        return {
+          ...item,
+          options: finalOptions,
+          ans: newAnsIndex
+        };
+      });
+    }
+
+    function render() {
+      const container = document.getElementById("quizContainer");
+      activeQuestions = buildShuffledQuestions(currentTopic);
+      container.innerHTML = "";
+
+      activeQuestions.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `card_${item.id}`;
+
+        let bodyHtml = "";
+        if (item.type === "mcq") {
+          bodyHtml = `<div class="options">` + item.options.map((opt, oIdx) => `
+            <label class="option-label">
+              <input type="radio" name="${item.id}" value="${oIdx}" />
+              <span><strong>${LABELS[oIdx]}.</strong> ${opt}</span>
+            </label>
+          `).join("") + `</div>`;
+        } else if (item.type === "fill") {
+          const wordBankHtml = Array.isArray(item.wordChoices) && item.wordChoices.length > 0
+            ? `<div class="word-bank">
+                <span class="word-bank-label">Gợi ý:</span>
+                ${item.wordChoices.map(w => `<span class="word-chip">${w}</span>`).join("")}
+              </div>`
+            : "";
+
+          const inputsHtml = item.inputs.map((inp, iIdx) => `
+            <div class="fill-item">
+              <span class="fill-label">Chỗ trống (${iIdx + 1}):</span>
+              <input type="text" class="fill-input" data-qid="${item.id}" data-idx="${iIdx}" placeholder="${inp.placeholder}" />
+            </div>
+          `).join("");
+
+          bodyHtml = `
+            ${wordBankHtml}
+            <div class="fill-group">${inputsHtml}</div>
+          `;
+        } else if (item.type === "match") {
+          const inputsHtml = item.inputs.map((inp) => `
+            <div class="fill-item">
+              <span class="fill-label">Câu ${inp.id}:</span>
+              <input type="text" class="fill-input" style="max-width: 120px;" data-qid="${item.id}" data-match-id="${inp.id}" placeholder="Chọn a, b, c, d..." />
+            </div>
+          `).join("");
+
+          bodyHtml = `<div class="fill-group">${inputsHtml}</div>`;
+        } else if (item.type === "essay") {
+          bodyHtml = `
+            <input type="text" class="fill-input" id="input_${item.id}" placeholder="Nhập một số câu chuyện hoặc sự kiện lịch sử (Ví dụ: Sự tích Hồ Gươm, dời đô năm 1010...)" />
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-meta">${TOPIC_NAMES[item.topic]}</div>
+          <div class="q-text">${idx + 1}. ${item.q}</div>
+          ${bodyHtml}
+          <div class="feedback" id="fb_${item.id}"></div>
+        `;
+        container.appendChild(card);
+      });
+
+      document.getElementById("scoreBox").style.display = "none";
+    }
+
+    document.getElementById("topicTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-topic]");
+      if (!btn) return;
+      document.querySelectorAll("#topicTabs button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTopic = btn.dataset.topic;
+      render();
+    });
+
+    function cleanString(str) {
+      if (!str) return "";
+      return str.toLowerCase().replace(/\s+/g, " ").trim();
+    }
+
+    document.getElementById("btnSubmit").addEventListener("click", () => {
+      let totalQuestions = activeQuestions.length;
+      let correctCount = 0;
+
+      activeQuestions.forEach(item => {
+        const card = document.getElementById(`card_${item.id}`);
+        const fb = document.getElementById(`fb_${item.id}`);
+        card.classList.remove("correct", "wrong");
+
+        if (item.type === "mcq") {
+          const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+          const userVal = checked ? Number(checked.value) : -1;
+          if (userVal === item.ans) {
+            correctCount++;
+            card.classList.add("correct");
+            fb.className = "feedback ok";
+            fb.textContent = `Đúng! Đáp án: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
+          } else {
+            card.classList.add("wrong");
+            fb.className = "feedback err";
+            fb.textContent = `Chưa đúng. Đáp án đúng: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
+          }
+        } else if (item.type === "fill") {
+          let allCorrect = true;
+          const inputs = card.querySelectorAll(`input[data-qid="${item.id}"]`);
+          
+          inputs.forEach(inp => {
+            const idx = parseInt(inp.dataset.idx);
+            const val = cleanString(inp.value);
+            const expectedList = item.inputs[idx].expected.map(e => cleanString(e));
+            if (!expectedList.includes(val)) {
+              allCorrect = false;
+            }
+          });
+
+          if (allCorrect) {
+            correctCount++;
+            card.classList.add("correct");
+            fb.className = "feedback ok";
+            fb.textContent = `Đúng! Đáp án: ${item.ansText}`;
+          } else {
+            card.classList.add("wrong");
+            fb.className = "feedback err";
+            fb.textContent = `Chưa đúng. Đáp án đúng: ${item.ansText}`;
+          }
+        } else if (item.type === "match") {
+          let allCorrect = true;
+          const inputs = card.querySelectorAll(`input[data-qid="${item.id}"]`);
+
+          inputs.forEach(inp => {
+            const matchId = inp.dataset.matchId;
+            const val = cleanString(inp.value);
+            const targetInp = item.inputs.find(i => i.id === matchId);
+            if (!targetInp || !targetInp.expected.map(e => cleanString(e)).includes(val)) {
+              allCorrect = false;
+            }
+          });
+
+          if (allCorrect) {
+            correctCount++;
+            card.classList.add("correct");
+            fb.className = "feedback ok";
+            fb.textContent = `Đúng! Đáp án nối: ${item.ansText}`;
+          } else {
+            card.classList.add("wrong");
+            fb.className = "feedback err";
+            fb.textContent = `Chưa đúng. Đáp án đúng: ${item.ansText}`;
+          }
+        } else if (item.type === "essay") {
+          const userVal = cleanString(document.getElementById(`input_${item.id}`).value);
+          let matchKeyword = false;
+          item.expectedKeywords.forEach(k => {
+            if (userVal.includes(cleanString(k))) {
+              matchKeyword = true;
+            }
+          });
+
+          if (userVal.length > 5 && matchKeyword) {
+            correctCount++;
+            card.classList.add("correct");
+            fb.className = "feedback ok";
+            fb.textContent = `Đúng! ${item.ansText}`;
+          } else {
+            card.classList.add("wrong");
+            fb.className = "feedback err";
+            fb.textContent = `Chưa đúng / Chưa đầy đủ. ${item.ansText}`;
+          }
+        }
+      });
+
+      const scoreBox = document.getElementById("scoreBox");
+      scoreBox.style.display = "block";
+      scoreBox.textContent = `Kết quả: Đúng ${correctCount}/${totalQuestions} câu (${Math.round((correctCount/totalQuestions)*100)}% số câu trả lời chính xác).`;
+      scoreBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("btnReset").addEventListener("click", render);
+
+    render();
+  </script>
+</body>
+</html>
