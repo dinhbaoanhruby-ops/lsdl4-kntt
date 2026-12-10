@@ -115,7 +115,6 @@
 </header>
 
 <div class="container">
-  <!-- Thông tin học sinh -->
   <div class="box">
     <div class="student-info">
       <input type="text" id="studentName" placeholder="Nhập họ và tên học sinh..." oninput="saveMeta()">
@@ -124,13 +123,11 @@
     <div id="saveNote" class="save-status">Tiến độ làm bài được tự động lưu trên máy.</div>
   </div>
 
-  <!-- Chọn Unit -->
   <div class="box">
     <strong>Chọn bài ôn tập (từng Unit):</strong>
     <div class="unit-grid" id="unitGrid"></div>
   </div>
 
-  <!-- Thanh điều khiển chế độ & Làm lại -->
   <div class="controls-bar">
     <div class="mode-tabs">
       <button class="mode-btn active" id="btnModeListen" onclick="setMode('listen')">🔊 Nghe âm viết từ</button>
@@ -141,10 +138,8 @@
 
   <h2 id="currentTitle" style="color:#1b6ca8; margin: 10px 0 14px; font-size:1.2rem;"></h2>
 
-  <!-- Danh sách câu hỏi -->
   <div id="quizContainer"></div>
 
-  <!-- Nộp bài -->
   <div class="submit-area">
     <button class="submit-btn" onclick="gradeQuiz()">✅ NỘP BÀI &amp; CHẤM ĐIỂM</button>
     <div id="resultBanner" class="result-banner"></div>
@@ -152,10 +147,8 @@
 </div>
 
 <script>
-// Dán URL Google Apps Script Web App của bạn vào đây để tự động lưu điểm về Google Sheets:
 const GOOGLE_SCRIPT_URL = "";
 
-// Dữ liệu bám sát đề cương Global Success 4 (Units 1 - 10)
 const UNITS_DATA = {
   1: {
     title: "Unit 1: My friends (Đất nước)",
@@ -294,14 +287,14 @@ const UNITS_DATA = {
       { word: "on the beach", vi: "trên bãi biển", emoji: "🏖️🌊" },
       { word: "Tokyo", vi: "thủ đô Tô-ky-ô (Nhật Bản)", emoji: "🗼🇯🇵" },
       { word: "London", vi: "thủ đô Luân Đôn (Anh)", emoji: "🕰️🇬🇧" },
-      { word: "Sydney", vi: "thành phố Xít-ni (Úc)", emoji: " Opera 🇦🇺" },
+      { word: "Sydney", vi: "thành phố Xít-ni (Úc)", emoji: "🇦🇺" },
       { word: "Bangkok", vi: "thủ đô Băng Cốc (Thái Lan)", emoji: "🛕🇹🇭" }
     ]
   }
 };
 
 let currentUnit = 1;
-let currentMode = "listen"; // 'listen' | 'look'
+let currentMode = "listen";
 let currentQuestions = [];
 let userAnswers = {};
 let isGraded = false;
@@ -410,6 +403,19 @@ function normalizeAnswer(str) {
     .replace(/’/g, "'");
 }
 
+function handleImgError(imgEl) {
+  const list = imgEl.dataset.fb ? imgEl.dataset.fb.split("|").filter(Boolean) : [];
+  if (list.length > 0) {
+    imgEl.src = list.shift();
+    imgEl.dataset.fb = list.join("|");
+  } else {
+    imgEl.style.display = "none";
+    if (imgEl.nextElementSibling) {
+      imgEl.nextElementSibling.style.display = "block";
+    }
+  }
+}
+
 function renderQuestions() {
   const container = document.getElementById("quizContainer");
   container.innerHTML = "";
@@ -437,51 +443,26 @@ function renderQuestions() {
         <div class="feedback" id="fb_${idx}"></div>
       `;
     } else {
-     } else {
       const baseNum = String(idx + 1).padStart(3, "0");
-      const imgCandidates = [
+      const candidates = [
         item.img,
         `Anh_English4_Review/img-${baseNum}.jpg`,
         `Anh_English4_Review/img-${baseNum}.png`,
         `Anh_English4_Review/img-${baseNum}.jpeg`
       ].filter(Boolean);
 
-      const mediaHtml = `
-        <img src="${imgCandidates[0]}"
-             data-fallbacks='${JSON.stringify(imgCandidates.slice(1))}'
-             class="visual-img"
-             alt="${item.vi}"
-             onerror="
-               const fb = JSON.parse(this.dataset.fallbacks || '[]');
-               if (fb.length > 0) {
-                 this.src = fb.shift();
-                 this.dataset.fallbacks = JSON.stringify(fb);
-               } else {
-                const baseNum = String(idx + 1).padStart(3, "0");
-      const imgCandidates = [
-        item.img,
-        `Anh_English4_Review/img-${baseNum}.jpg`,
-        `Anh_English4_Review/img-${baseNum}.png`,
-        `Anh_English4_Review/img-${baseNum}.jpeg`
-      ].filter(Boolean);
+      const firstSrc = candidates[0];
+      const restFb = candidates.slice(1).join("|");
 
       const mediaHtml = `
-        <img src="${imgCandidates[0]}"
-             data-fallbacks='${JSON.stringify(imgCandidates.slice(1))}'
+        <img src="${firstSrc}"
+             data-fb="${restFb}"
              class="visual-img"
              alt="${item.vi}"
-             onerror="
-               const fb = JSON.parse(this.dataset.fallbacks || '[]');
-               if (fb.length > 0) {
-                 this.src = fb.shift();
-                 this.dataset.fallbacks = JSON.stringify(fb);
-               } else {
-                 this.style.display = 'none';
-                 this.nextElementSibling.style.display = 'block';
-               }
-             ">
+             onerror="handleImgError(this)">
         <div class="visual-emoji" style="display:none;">${item.emoji}</div>
       `;
+
       card.innerHTML = `
         <div class="q-header">Câu ${idx + 1}: Nhìn hình và viết từ/cụm từ tiếng Anh tương ứng</div>
         <div class="visual-box">
@@ -549,7 +530,6 @@ function gradeQuiz() {
   banner.innerHTML = `🎉 Học sinh: <strong>${name}</strong> ${cls ? `(${cls})` : ""} | Unit ${currentUnit} (${modeLabel})<br>
     Kết quả: <strong>${correctCount}/${total}</strong> câu đúng — Điểm: <span style="color:#d9534f; font-size:1.3rem;">${score10} / 10</span>`;
 
-  // Gửi điểm về Google Sheets nếu đã gắn link Apps Script
   if (GOOGLE_SCRIPT_URL) {
     fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
