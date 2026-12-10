@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Cuối Kì 1 - Khoa Học Lớp 4</title>
+  <style>
+    :root {
+      --primary: #1b7a43;
+      --primary-dark: #135930;
+      --primary-light: #e8f5ee;
+      --accent: #f59e0b;
+      --bg: #f3f8f5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1e3d8;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #269c58);
+      color: #fff;
+      padding: 22px 16px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      letter-spacing: 0.3px;
+    }
+    header p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto 50px;
+      padding: 0 14px;
+    }
+
+    /* Thanh điều hướng các phần & nút làm lại */
+    .top-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .tab-btn:hover:not(.active) {
+      background: var(--primary-light);
+    }
+
+    .reset-btn {
+      padding: 9px 16px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1.5px solid #fdba74;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+    .reset-btn:hover {
+      background: #ffedd5;
+    }
+
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary-light);
+      border: 1px solid #b7dec7;
+      color: var(--primary-dark);
+      padding: 10px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    /* Thẻ câu hỏi */
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+      transition: border-color 0.2s;
+    }
+    .q-card.graded-correct {
+      border: 2px solid var(--correct-border);
+      background: #f6fef9;
+    }
+    .q-card.graded-wrong {
+      border: 2px solid var(--wrong-border);
+      background: #fffafa;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1.03rem;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    /* Trắc nghiệm 1 đáp án */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+    }
+    .opt-item:hover {
+      border-color: var(--primary);
+      background: #f9fdfb;
+    }
+    .opt-item input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+    .opt-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 500;
+    }
+    .opt-item.opt-correct {
+      border-color: var(--correct-border) !important;
+      background: var(--correct-bg) !important;
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+    .opt-item.opt-wrong {
+      border-color: var(--wrong-border) !important;
+      background: var(--wrong-bg) !important;
+      color: var(--wrong-text);
+    }
+
+    /* Dạng Đúng / Sai */
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+    .tf-table th, .tf-table td {
+      border: 1px solid #d1d5db;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .tf-table th {
+      background: #f3f4f6;
+      font-weight: 600;
+      text-align: center;
+    }
+    .tf-table th:first-child { text-align: left; }
+    .tf-choices {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    .tf-btn {
+      width: 38px;
+      height: 34px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tf-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tf-row-correct { background: var(--correct-bg); }
+    .tf-row-wrong { background: var(--wrong-bg); }
+
+    /* Dạng Điền từ */
+    .word-bank {
+      background: #fefce8;
+      border: 1px dashed #eab308;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.93rem;
+      color: #854d0e;
+    }
+    .fill-sentence {
+      font-size: 1.02rem;
+      line-height: 2.1;
+    }
+    .fill-input {
+      border: none;
+      border-bottom: 2px solid var(--primary);
+      background: #f8fafc;
+      padding: 3px 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      min-width: 135px;
+      text-align: center;
+      border-radius: 4px 4px 0 0;
+      outline: none;
+    }
+    .fill-input:focus {
+      background: var(--primary-light);
+    }
+    .fill-input.input-correct {
+      background: var(--correct-bg);
+      border-bottom-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+    .fill-input.input-wrong {
+      background: var(--wrong-bg);
+      border-bottom-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    /* Dạng Nối cột (Kẻ khung bảng) */
+    .match-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      background: #fff;
+    }
+    .match-table th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 10px 12px;
+      border: 1.5px solid #9ca3af;
+      text-align: center;
+    }
+    .match-table td {
+      border: 1.5px solid #9ca3af;
+      padding: 10px 12px;
+      width: 50%;
+      vertical-align: middle;
+    }
+    .match-inputs-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+    .match-inputs-label {
+      font-weight: 600;
+      color: #374151;
+      font-size: 0.94rem;
+      width: 100%;
+      margin-bottom: 2px;
+    }
+    .match-pair-input {
+      width: 72px;
+      padding: 7px 8px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 7px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      text-transform: lowercase;
+    }
+    .match-pair-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .match-pair-input.input-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+    .match-pair-input.input-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    /* Phản hồi từng câu */
+    .feedback-msg {
+      margin-top: 12px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      display: none;
+    }
+    .feedback-msg.show { display: block; }
+    .feedback-msg.ok {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      border: 1px solid #86efac;
+    }
+    .feedback-msg.err {
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Khu vực nộp bài ở dưới */
+    .submit-section {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      margin-top: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .submit-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px 34px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(27, 122, 67, 0.3);
+      transition: background 0.2s, transform 0.1s;
+    }
+    .submit-btn:hover {
+      background: var(--primary-dark);
+    }
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .result-banner {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 12px;
+      display: none;
+      text-align: left;
+    }
+    .result-banner.show { display: block; }
+    .result-banner.good {
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      color: #065f46;
+    }
+    .result-banner.try {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+    }
+    .result-score {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .match-table td, .match-table th { padding: 8px; font-size: 0.92rem; }
+      .top-bar { flex-direction: column; align-items: stretch; }
+      .tabs { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ÔN TẬP CUỐI KÌ 1 – MÔN KHOA HỌC LỚP 4</h1>
+  <p>Hệ thống tự động lưu bài làm, chấm điểm chi tiết và đảo câu hỏi mỗi lần làm lại</p>
+</header>
+
+<div class="container">
+  <div class="top-bar">
+    <div class="tabs" id="partTabs">
+      <button class="tab-btn active" onclick="switchPart(1)">Phần 1 (30 câu)</button>
+      <button class="tab-btn" onclick="switchPart(2)">Phần 2 (19 câu)</button>
+      <button class="tab-btn" onclick="switchPart(3)">Phần 3 (8 câu)</button>
+    </div>
+    <button class="reset-btn" onclick="resetCurrentPart()">🔄 Làm lại bài (Đảo đề)</button>
+  </div>
+
+  <div class="status-strip">
+    <span id="partTitleLabel">Đang làm: Phần 1</span>
+    <span id="progressLabel">Đã làm: 0 / 0 câu</span>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div class="submit-section">
+    <button class="submit-btn" onclick="gradeCurrentPart()">✅ Nộp bài & Chấm điểm</button>
+    <div id="resultBanner" class="result-banner"></div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "khoahoc4_hk1_v1";
+
+// Dữ liệu câu hỏi đầy đủ 3 phần
+const QUIZ_DATA = {
+  1: [
+    { id: "p1_1", type: "mcq", q: "Thành phần chính của không khí gồm:", opts: ["Khí ni-tơ, hơi nước và bụi.", "Khí ô-xi và khí các-bô-níc.", "Khí ni-tơ và khí ô-xi.", "Khí ni-tơ, khí ô-xi và các chất khí khác."], ans: 2 },
+    { id: "p1_2", type: "mcq", q: "Thành phần chiếm chủ yếu nhất trong không khí là:", opts: ["Khí ni-tơ", "Khí ô-xi", "Khí các-bô-níc", "Khí quyển"], ans: 0 },
+    { id: "p1_3", type: "mcq", q: "Thành phần nào của không khí duy trì sự cháy?", opts: ["Khí ni-tơ", "Khí các-bô-níc", "Khí ô-xi", "Cả a, b, c đều đúng."], ans: 2 },
+    { id: "p1_4", type: "mcq", q: "Nguyên nhân nhân tạo gây ra ô nhiễm không khí:", opts: ["Cháy rừng", "Khí thải từ hoạt động sản xuất công nghiệp", "Núi lửa phun trào", "Thủy triều lên xuống"], ans: 1 },
+    { id: "p1_5", type: "mcq", q: "Sự chuyển thể của nước từ thể rắn sang thể lỏng được gọi là:", opts: ["Hiện tượng ngưng tụ", "Hiện tượng bay hơi", "Hiện tượng nóng chảy", "Hiện tượng đông đặc"], ans: 2 },
+    { id: "p1_6", type: "mcq", q: "Trong thành phần của không khí, khí nào chiếm khoảng 78% thể tích?", opts: ["Khí ni-tơ", "Khí ô-xi", "Khí các-bô-níc", "Các khí khác"], ans: 0 },
+    { id: "p1_7", type: "mcq", q: "Nước có thể hòa tan các chất nào dưới đây?", opts: ["Sỏi và cát", "Đường và muối", "Cát và đường", "Muối và sỏi"], ans: 1 },
+    { id: "p1_8", type: "mcq", q: "Trong không khí, ánh sáng truyền theo đường:", opts: ["đường thẳng", "đường tròn", "đường chéo", "đường xiên"], ans: 0 },
+    { id: "p1_9", type: "mcq", q: "Nhiệt kế là dụng cụ để đo:", opts: ["Độ cao", "Nhiệt độ", "Độ dài", "Độ rộng"], ans: 1 },
+    { id: "p1_10", type: "mcq", q: "Nhiệt độ trung bình của cơ thể người khỏe mạnh là:", opts: ["0°C", "khoảng 37°C", "100°C", "39°C"], ans: 1 },
+    { id: "p1_11", type: "mcq", q: "Âm thanh phát ra từ:", opts: ["Các vật rung động.", "Các vật gần nhau.", "Các vật đặt cạnh nhau.", "Các vật đặt xa nhau."], ans: 0 },
+    { id: "p1_12", type: "mcq", q: "Trong các vật: trái đất, mặt trăng, mặt trời. Vật tự phát sáng là:", opts: ["Trái đất", "Mặt trăng", "Mặt trời", "Gương soi"], ans: 2 },
+    { id: "p1_13", type: "mcq", q: "Vật nào sau đây là vật cách nhiệt?", opts: ["Thìa nhựa", "Thìa nhôm", "Thìa sắt", "Thìa inox"], ans: 0 },
+    { id: "p1_14", type: "mcq", q: "Nhiệt độ của nước đang sôi là?", opts: ["0°C", "37°C", "100°C", "50°C"], ans: 2 },
+    { id: "p1_15", type: "mcq", q: "Vật dẫn nhiệt tốt là:", opts: ["đồng, kẽm, nhôm, cao su", "đồng, chì, kẽm, nhựa", "đồng, chì, kẽm, gỗ", "đồng, chì, kẽm, vàng"], ans: 3 },
+    { id: "p1_16", type: "mcq", q: "Chất nào sau đây dẫn nhiệt kém?", opts: ["Sắt", "Đồng", "Nhôm", "Nhựa"], ans: 3 },
+    { id: "p1_17", type: "mcq", q: "Đâu là lợi ích của ánh sáng?", opts: ["Giúp con người ngủ ngon hơn.", "Giúp các loài động vật ngụy trang tốt hơn.", "Giúp cây cối sinh trưởng và phát triển.", "Giúp cây cối mọc rễ."], ans: 2 },
+    { id: "p1_18", type: "mcq", q: "Nhiệt độ của nước đá đang tan là:", opts: ["0°C", "37°C", "100°C", "39°C"], ans: 0 },
+    { id: "p1_19", type: "mcq", q: "Để sống và phát triển bình thường, thực vật cần:", opts: ["Ánh sáng, không khí, chất khoáng, nước, nhiệt độ.", "Chất khoáng, không khí, nước, ánh sáng, thức ăn.", "Ánh sáng, chất khoáng, thức ăn, không khí.", "Ánh sáng, nước, thức ăn, không khí."], ans: 0 },
+    { id: "p1_20", type: "mcq", q: "Trong quá trình hô hấp, thực vật hấp thụ khí:", opts: ["Khí ô-xi", "Khí các-bô-níc", "Khí ni-tơ", "Khí quyển"], ans: 0 },
+    { id: "p1_21", type: "mcq", q: "Trong quá trình quang hợp, thực vật hấp thụ khí:", opts: ["Khí các-bô-níc", "Khí ô-xi", "Khí ni-tơ", "Không khí"], ans: 0 },
+    { id: "p1_22", type: "mcq", q: "Sinh vật nào tạo được chất hữu cơ nhờ ánh sáng mặt trời?", opts: ["Con người", "Thực vật", "Động vật", "Tất cả các sinh vật"], ans: 1 },
+    { id: "p1_23", type: "mcq", q: "Bộ phận giúp cây xanh lấy được nước và chất khoáng là:", opts: ["Rễ cây", "Lá cây", "Thân cây", "Cành cây"], ans: 0 },
+    { id: "p1_24", type: "mcq", q: "Bộ phận của cây có chức năng đưa nước và chất khoáng từ rễ lên lá là:", opts: ["Thân cây", "Lá cây", "Rễ cây", "Cành cây"], ans: 0 },
+    { id: "p1_25", type: "mcq", q: "Bộ phận của cây có chức năng chính là quang hợp, hô hấp và thoát hơi nước là:", opts: ["Thân cây", "Lá cây", "Rễ cây", "Hoa"], ans: 1 },
+    { id: "p1_26", type: "mcq", q: "Mỗi loại thực vật có nhu cầu nước:", opts: ["Nhiều", "Ít", "Khác nhau", "Giống nhau"], ans: 2 },
+    { id: "p1_27", type: "mcq", q: "Thực vật trao đổi không khí với môi trường thông qua quá trình:", opts: ["Quang hợp", "Hô hấp", "Quang hợp và hô hấp", "Tiêu hóa"], ans: 2 },
+    { id: "p1_28", type: "mcq", q: "Khi cho nước vào ngăn đá tủ lạnh, nước trở thành đá. Đó là hiện tượng gì?", opts: ["đông đặc", "nóng chảy", "ngưng tụ", "bay hơi"], ans: 0 },
+    { id: "p1_29", type: "mcq", q: "Hơi nước trở thành những hạt nước nhỏ trong các đám mây. Đó là hiện tượng nào?", opts: ["nóng chảy", "bay hơi", "ngưng tụ", "đông đặc"], ans: 2 },
+    { id: "p1_30", type: "mcq", q: "Hiện tượng nào sau đây mô tả sự đông đặc của nước?", opts: ["Nước đóng băng", "Kem tan chảy", "Nước sôi bốc hơi", "Hơi nước gặp lạnh tạo thành sương"], ans: 0 }
+  ],
+  2: [
+    { id: "p2_1", type: "mcq", q: "Khuấy cốc nước có đường, một lúc sau không còn thấy hạt đường. Điều này cho thấy nước có tính chất:", opts: ["Không có hình dạng nhất định", "Thấm qua một số vật", "Trong suốt", "Có thể hòa tan một số chất"], ans: 3 },
+    { id: "p2_2", type: "mcq", q: "Hiện tượng các đồ vật trong nhà để lâu không sử dụng có bụi bám chứng tỏ điều gì?", opts: ["Trong không khí có bụi.", "Trong không khí có hơi nước.", "Trong không khí có ô-xi.", "Trong không khí có ni-tơ."], ans: 0 },
+    { id: "p2_3", type: "mcq", q: "Không khí không có tính chất nào?", opts: ["Không màu, không mùi.", "Không có hình dạng nhất định.", "Không vị.", "Có thể hòa tan một số chất."], ans: 3 },
+    { id: "p2_4", type: "mcq", q: "Hơi nước đọng trên kính khi trời lạnh chứng tỏ điều gì?", opts: ["Không khí có khí ni-tơ và ô-xi", "Không khí có bụi nhỏ", "Không khí có hơi nước", "Không khí có khí các-bô-níc"], ans: 2 },
+    { id: "p2_5", type: "mcq", q: "Đốt nến rồi úp cốc kín, nến tắt. Hiện tượng đó chứng tỏ điều gì?", opts: ["Khí ô-xi cần cho sự cháy.", "Khí ni-tơ cần cho sự cháy.", "Cây nến cần cho sự cháy.", "Cốc thủy tinh cần cho sự cháy."], ans: 0 },
+    { id: "p2_6", type: "mcq", q: "Hành động nào sau đây không bảo vệ nguồn nước?", opts: ["Cải tạo đường ống nước", "Đổ nước thải sinh hoạt ra sông suối", "Tham gia làm sạch nguồn nước", "Xử lí nước thải trước khi xả ra môi trường"], ans: 1 },
+    { id: "p2_7", type: "mcq", q: "Sự chuyển thể của nước từ thể rắn sang thể lỏng được gọi là:", opts: ["Hiện tượng ngưng tụ", "Hiện tượng nóng chảy", "Hiện tượng đông đặc", "Hiện tượng bay hơi"], ans: 1 },
+    { id: "p2_8", type: "mcq", q: "Đặc điểm chung của các vật phát ra âm thanh là:", opts: ["Đều có khối lượng lớn.", "Hầu hết ở thể lỏng.", "Đều rung động.", "Đều chiếm nhiều thể tích."], ans: 2 },
+    { id: "p2_9", type: "mcq", q: "Muốn biết một vật nóng hay lạnh, ta dựa vào:", opts: ["Khối lượng của vật", "Chất liệu tạo nên vật", "Nhiệt độ của vật", "Nguồn gốc của vật"], ans: 2 },
+    { id: "p2_10", type: "mcq", q: "Thả 3 thanh gồm: thanh kim loại, thanh nhựa, thanh gỗ vào cốc nước nóng. Sau khoảng 5 phút, thanh nào có nhiệt độ cao nhất?", opts: ["Thanh kim loại", "Thanh nhựa", "Thanh gỗ", "Nhiệt độ 3 thanh là như nhau"], ans: 0 },
+    { id: "p2_11", type: "mcq", q: "Đâu là vai trò của ánh sáng?", opts: ["Giúp thực vật quang hợp.", "Giúp động vật sưởi ấm.", "Giúp con người làm việc, học tập, vui chơi.", "Cả a, b, c đều đúng"], ans: 3 },
+    {
+      id: "p2_12", type: "tf", q: "Chọn chữ Đ (Đúng) hoặc S (Sai) cho mỗi ý sau:",
+      items: [
+        { text: "Nên mở ti vi lớn lúc đêm khuya.", ans: "S" },
+        { text: "Các vật phát ra âm thanh đều rung động.", ans: "Đ" },
+        { text: "Tiếng ồn không ảnh hưởng đến sức khỏe con người.", ans: "S" },
+        { text: "Không gây tiếng ồn ở nơi công cộng.", ans: "Đ" }
+      ]
+    },
+    {
+      id: "p2_13", type: "tf", q: "Chọn chữ Đ (Đúng) hoặc S (Sai) trước các nhận định về âm thanh:",
+      items: [
+        { text: "Vật phát ra âm được gọi là nguồn âm.", ans: "Đ" },
+        { text: "Âm không truyền qua chất rắn.", ans: "S" },
+        { text: "Âm truyền càng xa càng to.", ans: "S" },
+        { text: "Tiếp xúc lâu với tiếng ồn gây hại sức khỏe.", ans: "Đ" }
+      ]
+    },
+    {
+      id: "p2_14", type: "tf", q: "Đúng chọn Đ, sai chọn S cho các ý sau:",
+      items: [
+        { text: "Con người làm ra ánh sáng nhân tạo nên không cần ánh sáng mặt trời.", ans: "S" },
+        { text: "Nhiệt độ chỉ ảnh hưởng đến sự sinh sản của động vật.", ans: "S" },
+        { text: "Các loài cây khác nhau có nhu cầu về nước khác nhau.", ans: "Đ" },
+        { text: "Chỉ có động vật kiếm ăn vào ban ngày mới cần ánh sáng.", ans: "S" }
+      ]
+    },
+    {
+      id: "p2_15", type: "fill",
+      q: "Điền các từ thích hợp vào chỗ trống:",
+      bank: "động vật, thực vật, con người, mặt trời",
+      parts: ["Ánh sáng ", " đem lại sự sống cho ", ". Thực vật lại cung cấp thức ăn, không khí sạch cho ", " và ", "."],
+      ans: ["mặt trời", "thực vật", "động vật", "con người"]
+    },
+    {
+      id: "p2_16", type: "fill",
+      q: "Chọn từ thích hợp điền vào chỗ trống:",
+      bank: "ngưng tụ, đám mây, nóng chảy",
+      parts: ["Hơi nước bay lên cao gặp lạnh ", " thành những hạt nước rất nhỏ, tạo nên các ", "."],
+      ans: ["ngưng tụ", "đám mây"]
+    },
+    {
+      id: "p2_17", type: "fill",
+      q: "Chọn từ thích hợp trong ngoặc điền vào chỗ chấm:",
+      bank: "ô nhiễm, tiêu hóa, hô hấp",
+      parts: ["Sống trong môi trường không khí bị ", " khiến cho tỉ lệ người mắc bệnh về ", " ngày càng tăng."],
+      ans: ["ô nhiễm", "hô hấp"]
+    },
+    {
+      id: "p2_18", type: "match",
+      q: "Nối mỗi hiện tượng ở cột A với một sự chuyển thể của nước ở cột B sao cho phù hợp:",
+      colAHeader: "Cột A (Hiện tượng)",
+      colBHeader: "Cột B (Sự chuyển thể)",
+      colA: ["1. Nước đóng thành băng", "2. Băng bị tan", "3. Mùa hè, trời nắng làm hồ nước khô cạn", "4. Sự tạo thành các giọt sương"],
+      colB: ["a. Thể lỏng chuyển sang thể khí", "b. Thể khí chuyển sang thể lỏng", "c. Thể lỏng chuyển sang thể rắn", "d. Thể rắn chuyển sang thể lỏng"],
+      ans: ["1c", "2d", "3a", "4b"]
+    },
+    {
+      id: "p2_19", type: "match",
+      q: "Nối mỗi việc làm ở cột A với ý nghĩa ở cột B sao cho phù hợp:",
+      colAHeader: "Cột A (Việc làm)",
+      colBHeader: "Cột B (Ý nghĩa)",
+      colA: ["1. Trồng cây xanh", "2. Đổ rác đúng nơi quy định", "3. Sử dụng phương tiện công cộng", "4. Tuyên truyền, vận động"],
+      colB: ["a. Giảm lượng khí thải.", "b. Nâng cao ý thức bảo vệ môi trường.", "c. Giúp bầu không khí trong lành.", "d. Giảm ô nhiễm không khí."],
+      ans: ["1c", "2d", "3a", "4b"]
+    }
+  ],
+  3: [
+    { id: "p3_1", type: "mcq", q: "Những việc nên làm để bảo vệ và sử dụng tiết kiệm nước là:", opts: ["Dùng nước rửa rau, nước vo gạo để tưới cây.", "Khi sử dụng xong khóa ngay vòi nước.", "Kiểm tra, bảo dưỡng đường ống nước định kì.", "Cả a, b, c đều đúng."], ans: 3 },
+    { id: "p3_2", type: "mcq", q: "Cho cây kem ra cốc, một lúc sau nó chuyển từ thể rắn sang thể lỏng. Đó là hiện tượng gì?", opts: ["đông đặc", "nóng chảy", "ngưng tụ", "bay hơi"], ans: 1 },
+    { id: "p3_3", type: "mcq", q: "Con người đã ứng dụng tính không thấm nước của một số vật liệu để sản xuất ra:", opts: ["Ô, áo mưa", "Đồ dùng bằng nhựa, thủy tinh,...", "Cả A và B đều đúng", "Cả A và B đều sai."], ans: 2 },
+    { id: "p3_4", type: "mcq", q: "Khi ngồi học, ta nên:", opts: ["Dùng ánh sáng yếu cho đỡ chói mắt", "Dùng ánh sáng mạnh để nhìn rõ hơn", "Dùng ánh sáng vừa đủ", "Ngồi xa sách vở để tránh bị cận thị."], ans: 2 },
+    { id: "p3_5", type: "mcq", q: "Cần đảm bảo đủ ánh sáng trong lớp học để:", opts: ["Hạn chế các bệnh về mắt", "Đảm bảo chất lượng dạy và học", "Nâng cao hiệu quả sử dụng năng lượng trong nhà trường", "Cả ba đáp án trên đều đúng"], ans: 3 },
+    {
+      id: "p3_6", type: "fill",
+      q: "Điền các từ thích hợp vào chỗ chấm:",
+      bank: "thể lỏng, thể rắn, thể khí, thể hơi",
+      parts: ["Nước ở ", " và ", " không có hình dạng nhất định. Nước ở ", " có hình dạng nhất định."],
+      ans: ["thể lỏng", "thể khí", "thể rắn"]
+    },
+    {
+      id: "p3_7", type: "tf", q: "Đúng chọn Đ, sai chọn S. Ô nhiễm không khí gây ra bệnh:",
+      items: [
+        { text: "Hô hấp, ung thư phổi", ans: "Đ" },
+        { text: "Tiêu chảy, kiết lỵ", ans: "S" },
+        { text: "Sốt xuất huyết", ans: "S" },
+        { text: "Tim mạch, đột quỵ", ans: "Đ" }
+      ]
+    },
+    {
+      id: "p3_8", type: "match",
+      q: "Nối tên mỗi bộ phận của cây ở cột A với vai trò tương ứng ở cột B:",
+      colAHeader: "Cột A (Bộ phận của cây)",
+      colBHeader: "Cột B (Vai trò)",
+      colA: ["1. Lá", "2. Thân", "3. Rễ"],
+      colB: ["a. Vận chuyển nước và chất khoáng lên phía trên", "b. Hút nước và chất khoáng", "c. Thực hiện quá trình quang hợp, hô hấp, thoát hơi nước"],
+      ans: ["1c", "2a", "3b"]
+    }
+  ]
+};
+
+let currentPart = 1;
+let appState = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { parts: {} };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {}
+}
+
+// Kiểm tra đáp án có phải dạng tổng hợp không được đảo vị trí
+function isLockedOption(text) {
+  const t = text.toLowerCase().trim();
+  return (
+    t.includes("cả a") ||
+    t.includes("cả ba đáp án") ||
+    t.includes("cả hai") ||
+    t.includes("tất cả đều") ||
+    t.includes("đều đúng") ||
+    t.includes("đều sai")
+  );
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Tạo thứ tự câu hỏi và thứ tự đáp án cho một phần (có khóa các đáp án tổng hợp)
+function createPartOrder(partNum, shouldShuffle = false) {
+  const list = QUIZ_DATA[partNum];
+  const indices = list.map((_, idx) => idx);
+  const qOrder = shouldShuffle ? shuffleArray(indices) : indices;
+
+  const optOrders = {};
+  list.forEach((item) => {
+    if (item.type === "mcq") {
+      const movable = [];
+      const locked = [];
+      item.opts.forEach((optText, idx) => {
+        if (isLockedOption(optText)) {
+          locked.push(idx);
+        } else {
+          movable.push(idx);
+        }
+      });
+      const finalMovable = shouldShuffle ? shuffleArray(movable) : movable;
+      optOrders[item.id] = [...finalMovable, ...locked];
+    }
+  });
+
+  return {
+    qOrder,
+    optOrders,
+    answers: {},
+    graded: false
+  };
+}
+
+function ensurePartState(partNum) {
+  if (!appState.parts[partNum]) {
+    appState.parts[partNum] = createPartOrder(partNum, false);
+    saveState();
+  }
+  return appState.parts[partNum];
+}
+
+function switchPart(partNum) {
+  currentPart = partNum;
+  document.querySelectorAll(".tab-btn").forEach((btn, idx) => {
+    btn.classList.toggle("active", idx + 1 === partNum);
+  });
+  renderCurrentPart();
+}
+
+function resetCurrentPart() {
+  if (!confirm("Em có chắc muốn làm lại từ đầu không? Thứ tự câu hỏi và đáp án sẽ được đảo mới!")) return;
+  appState.parts[currentPart] = createPartOrder(currentPart, true);
+  saveState();
+  renderCurrentPart();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateProgress() {
+  const pState = ensurePartState(currentPart);
+  const list = QUIZ_DATA[currentPart];
+  let answeredCount = 0;
+
+  list.forEach((q) => {
+    const ans = pState.answers[q.id];
+    if (q.type === "mcq" && ans !== undefined && ans !== null) {
+      answeredCount++;
+    } else if (q.type === "tf" && Array.isArray(ans) && ans.filter(Boolean).length === q.items.length) {
+      answeredCount++;
+    } else if (q.type === "fill" && Array.isArray(ans) && ans.some(v => v && v.trim() !== "")) {
+      answeredCount++;
+    } else if (q.type === "match" && Array.isArray(ans) && ans.some(v => v && v.trim() !== "")) {
+      answeredCount++;
+    }
+  });
+
+  document.getElementById("partTitleLabel").textContent = `Đang làm: Phần ${currentPart}`;
+  document.getElementById("progressLabel").textContent = `Đã làm: ${answeredCount} / ${list.length} câu`;
+}
+
+function renderCurrentPart() {
+  const pState = ensurePartState(currentPart);
+  const list = QUIZ_DATA[currentPart];
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+
+  const letters = ["a", "b", "c", "d"];
+
+  pState.qOrder.forEach((origIdx, displayIdx) => {
+    const q = list[origIdx];
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.id = `card_${q.id}`;
+
+    let html = `<div class="q-title"><span class="q-num">Câu ${displayIdx + 1}:</span> ${q.q}</div>`;
+
+    if (q.type === "mcq") {
+      const order = pState.optOrders[q.id] || [0, 1, 2, 3];
+      const chosenOrigIdx = pState.answers[q.id];
+      html += `<div class="options-list">`;
+      order.forEach((optOrigIdx, posIdx) => {
+        const isSelected = chosenOrigIdx === optOrigIdx;
+        html += `
+          <label class="opt-item ${isSelected ? "selected" : ""}" id="opt_${q.id}_${optOrigIdx}">
+            <input type="radio" name="${q.id}" ${isSelected ? "checked" : ""} onchange="selectMcq('${q.id}', ${optOrigIdx})" />
+            <span><strong>${letters[posIdx]}.</strong> ${q.opts[optOrigIdx]}</span>
+          </label>
+        `;
+      });
+      html += `</div>`;
+    } else if (q.type === "tf") {
+      const savedArr = pState.answers[q.id] || [];
+      html += `
+        <table class="tf-table">
+          <thead>
+            <tr>
+              <th>Nội dung</th>
+              <th style="width: 115px;">Chọn Đ / S</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+      q.items.forEach((it, idx) => {
+        const val = savedArr[idx] || "";
+        html += `
+          <tr id="tfrow_${q.id}_${idx}">
+            <td>${it.text}</td>
+            <td>
+              <div class="tf-choices">
+                <button type="button" class="tf-btn ${val === "Đ" ? "active" : ""}" onclick="selectTf('${q.id}', ${idx}, 'Đ')">Đ</button>
+                <button type="button" class="tf-btn ${val === "S" ? "active" : ""}" onclick="selectTf('${q.id}', ${idx}, 'S')">S</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+      html += `</tbody></table>`;
+    } else if (q.type === "fill") {
+      const savedArr = pState.answers[q.id] || [];
+      html += `<div class="word-bank"><strong>Từ gợi ý:</strong> (${q.bank})</div>`;
+      html += `<div class="fill-sentence">`;
+      q.parts.forEach((partText, idx) => {
+        html += partText;
+        if (idx < q.ans.length) {
+          const val = savedArr[idx] || "";
+          html += `<input type="text" class="fill-input" id="fill_${q.id}_${idx}" value="${escapeHtml(val)}" placeholder="..." oninput="inputFill('${q.id}', ${idx}, this.value)" />`;
+        }
+      });
+      html += `</div>`;
+    } else if (q.type === "match") {
+      const savedArr = pState.answers[q.id] || [];
+      html += `
+        <table class="match-table">
+          <thead>
+            <tr>
+              <th>${q.colAHeader}</th>
+              <th>${q.colBHeader}</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+      const rows = Math.max(q.colA.length, q.colB.length);
+      for (let r = 0; r < rows; r++) {
+        html += `
+          <tr>
+            <td>${q.colA[r] || ""}</td>
+            <td>${q.colB[r] || ""}</td>
+          </tr>
+        `;
+      }
+      html += `</tbody></table>`;
+      html += `
+        <div class="match-inputs-box">
+          <div class="match-inputs-label">Nhập cặp nối (ví dụ: 1c, 2d...):</div>
+      `;
+      q.ans.forEach((_, idx) => {
+        const val = savedArr[idx] || "";
+        html += `<input type="text" class="match-pair-input" id="match_${q.id}_${idx}" maxlength="4" value="${escapeHtml(val)}" placeholder="${idx + 1}..." oninput="inputMatch('${q.id}', ${idx}, this.value)" />`;
+      });
+      html += `</div>`;
+    }
+
+    html += `<div class="feedback-msg" id="fb_${q.id}"></div>`;
+    card.innerHTML = html;
+    container.appendChild(card);
+  });
+
+  updateProgress();
+
+  const banner = document.getElementById("resultBanner");
+  if (pState.graded) {
+    applyGradingVisuals();
+  } else {
+    banner.className = "result-banner";
+    banner.innerHTML = "";
+  }
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function selectMcq(qId, optOrigIdx) {
+  const pState = ensurePartState(currentPart);
+  pState.answers[qId] = optOrigIdx;
+  pState.graded = false;
+  saveState();
+
+  document.querySelectorAll(`input[name="${qId}"]`).forEach((inp) => {
+    inp.closest(".opt-item").classList.remove("selected", "opt-correct", "opt-wrong");
+  });
+  const chosenEl = document.getElementById(`opt_${qId}_${optOrigIdx}`);
+  if (chosenEl) chosenEl.classList.add("selected");
+
+  clearCardGrade(qId);
+  updateProgress();
+}
+
+function selectTf(qId, itemIdx, val) {
+  const pState = ensurePartState(currentPart);
+  if (!Array.isArray(pState.answers[qId])) pState.answers[qId] = [];
+  pState.answers[qId][itemIdx] = val;
+  pState.graded = false;
+  saveState();
+
+  const row = document.getElementById(`tfrow_${qId}_${itemIdx}`);
+  if (row) {
+    row.classList.remove("tf-row-correct", "tf-row-wrong");
+    const btns = row.querySelectorAll(".tf-btn");
+    btns[0].classList.toggle("active", val === "Đ");
+    btns[1].classList.toggle("active", val === "S");
+  }
+
+  clearCardGrade(qId);
+  updateProgress();
+}
+
+function inputFill(qId, blankIdx, val) {
+  const pState = ensurePartState(currentPart);
+  if (!Array.isArray(pState.answers[qId])) pState.answers[qId] = [];
+  pState.answers[qId][blankIdx] = val;
+  pState.graded = false;
+  saveState();
+
+  const inp = document.getElementById(`fill_${qId}_${blankIdx}`);
+  if (inp) inp.classList.remove("input-correct", "input-wrong");
+
+  clearCardGrade(qId);
+  updateProgress();
+}
+
+function inputMatch(qId, pairIdx, val) {
+  const pState = ensurePartState(currentPart);
+  if (!Array.isArray(pState.answers[qId])) pState.answers[qId] = [];
+  pState.answers[qId][pairIdx] = val;
+  pState.graded = false;
+  saveState();
+
+  const inp = document.getElementById(`match_${qId}_${pairIdx}`);
+  if (inp) inp.classList.remove("input-correct", "input-wrong");
+
+  clearCardGrade(qId);
+  updateProgress();
+}
+
+function clearCardGrade(qId) {
+  const card = document.getElementById(`card_${qId}`);
+  if (card) card.classList.remove("graded-correct", "graded-wrong");
+  const fb = document.getElementById(`fb_${qId}`);
+  if (fb) fb.className = "feedback-msg";
+  const banner = document.getElementById("resultBanner");
+  if (banner) banner.className = "result-banner";
+}
+
+function normalizeText(s) {
+  return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function normalizeMatchPair(s) {
+  return String(s || "").trim().toLowerCase().replace(/[\s\-–.:]/g, "");
+}
+
+function gradeCurrentPart() {
+  const pState = ensurePartState(currentPart);
+  pState.graded = true;
+  saveState();
+  applyGradingVisuals();
+
+  const banner = document.getElementById("resultBanner");
+  banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function applyGradingVisuals() {
+  const pState = ensurePartState(currentPart);
+  const list = QUIZ_DATA[currentPart];
+  const letters = ["a", "b", "c", "d"];
+  let correctQuestions = 0;
+
+  pState.qOrder.forEach((origIdx) => {
+    const q = list[origIdx];
+    const card = document.getElementById(`card_${q.id}`);
+    const fb = document.getElementById(`fb_${q.id}`);
+    let isQCorrect = false;
+
+    if (q.type === "mcq") {
+      const chosen = pState.answers[q.id];
+      const order = pState.optOrders[q.id] || [0, 1, 2, 3];
+      const correctDisplayIdx = order.indexOf(q.ans);
+
+      order.forEach((optOrigIdx) => {
+        const el = document.getElementById(`opt_${q.id}_${optOrigIdx}`);
+        if (!el) return;
+        el.classList.remove("opt-correct", "opt-wrong");
+        if (optOrigIdx === q.ans) {
+          el.classList.add("opt-correct");
+        } else if (chosen === optOrigIdx) {
+          el.classList.add("opt-wrong");
+        }
+      });
+
+      if (chosen === q.ans) {
+        isQCorrect = true;
+        fb.className = "feedback-msg show ok";
+        fb.textContent = "✔ Chính xác!";
+      } else {
+        fb.className = "feedback-msg show err";
+        fb.textContent = chosen === undefined
+          ? `✘ Em chưa chọn đáp án. Đáp án đúng là: ${letters[correctDisplayIdx]}. ${q.opts[q.ans]}`
+          : `✘ Chưa đúng. Đáp án đúng là: ${letters[correctDisplayIdx]}. ${q.opts[q.ans]}`;
+      }
+    } else if (q.type === "tf") {
+      const savedArr = pState.answers[q.id] || [];
+      let allMatch = true;
+      q.items.forEach((it, idx) => {
+        const row = document.getElementById(`tfrow_${q.id}_${idx}`);
+        row.classList.remove("tf-row-correct", "tf-row-wrong");
+        if (savedArr[idx] === it.ans) {
+          row.classList.add("tf-row-correct");
+        } else {
+          row.classList.add("tf-row-wrong");
+          allMatch = false;
+        }
+      });
+
+      if (allMatch) {
+        isQCorrect = true;
+        fb.className = "feedback-msg show ok";
+        fb.textContent = "✔ Chính xác tất cả các ý!";
+      } else {
+        const keyStr = q.items.map((it, i) => `Ý ${i + 1}: ${it.ans}`).join(" | ");
+        fb.className = "feedback-msg show err";
+        fb.textContent = `✘ Chưa chính xác hoàn toàn. Đáp án đúng: ${keyStr}`;
+      }
+    } else if (q.type === "fill") {
+      const savedArr = pState.answers[q.id] || [];
+      let allMatch = true;
+      q.ans.forEach((correctWord, idx) => {
+        const inp = document.getElementById(`fill_${q.id}_${idx}`);
+        inp.classList.remove("input-correct", "input-wrong");
+        if (normalizeText(savedArr[idx]) === normalizeText(correctWord)) {
+          inp.classList.add("input-correct");
+        } else {
+          inp.classList.add("input-wrong");
+          allMatch = false;
+        }
+      });
+
+      if (allMatch) {
+        isQCorrect = true;
+        fb.className = "feedback-msg show ok";
+        fb.textContent = "✔ Em điền chính xác!";
+      } else {
+        fb.className = "feedback-msg show err";
+        fb.textContent = `✘ Chưa đúng. Thứ tự từ cần điền là: ${q.ans.join(" → ")}`;
+      }
+    } else if (q.type === "match") {
+      const savedArr = pState.answers[q.id] || [];
+      // Chấp nhận học sinh gõ đúng theo thứ tự 1..., 2..., 3... hoặc gõ đủ bộ cặp bất kể thứ tự ô
+      const expectedNormalized = q.ans.map(normalizeMatchPair);
+      const userNormalized = q.ans.map((_, idx) => normalizeMatchPair(savedArr[idx]));
+
+      // Kiểm tra từng ô theo thứ tự 1, 2, 3, 4 hoặc khớp trong tập đáp án không trùng lặp
+      const usedSet = new Set();
+      let correctCount = 0;
+
+      q.ans.forEach((_, idx) => {
+        const inp = document.getElementById(`match_${q.id}_${idx}`);
+        inp.classList.remove("input-correct", "input-wrong");
+        const val = userNormalized[idx];
+        if (val && expectedNormalized.includes(val) && !usedSet.has(val)) {
+          usedSet.add(val);
+          inp.classList.add("input-correct");
+          correctCount++;
+        } else {
+          inp.classList.add("input-wrong");
+        }
+      });
+
+      if (correctCount === q.ans.length) {
+        isQCorrect = true;
+        fb.className = "feedback-msg show ok";
+        fb.textContent = "✔ Nối chính xác tất cả các cặp!";
+      } else {
+        fb.className = "feedback-msg show err";
+        fb.textContent = `✘ Chưa chính xác. Đáp án đúng là: ${q.ans.join(", ")}`;
+      }
+    }
+
+    card.classList.remove("graded-correct", "graded-wrong");
+    card.classList.add(isQCorrect ? "graded-correct" : "graded-wrong");
+    if (isQCorrect) correctQuestions++;
+  });
+
+  const total = list.length;
+  const score10 = ((correctQuestions / total) * 10).toFixed(1);
+  const banner = document.getElementById("resultBanner");
+  const isGood = correctQuestions / total >= 0.8;
+
+  banner.className = `result-banner show ${isGood ? "good" : "try"}`;
+  banner.innerHTML = `
+    <div class="result-score">Kết quả Phần ${currentPart}: Đúng ${correctQuestions}/${total} câu (${score10} điểm)</div>
+    <div>${isGood
+      ? "🎉 Tuyệt vời! Em nắm bài rất chắc. Hãy tiếp tục luyện tập các phần còn lại nhé!"
+      : "💪 Em hãy xem lại các câu tô màu đỏ có hiện đáp án đúng ở trên, sau đó bấm <strong>\"Làm lại bài (Đảo đề)\"</strong> để đạt điểm tối đa nhé!"}</div>
+  `;
+}
+
+// Khởi chạy ban đầu
+renderCurrentPart();
+</script>
+</body>
+</html>
