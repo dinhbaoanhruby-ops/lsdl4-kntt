@@ -82,7 +82,7 @@
     padding: 12px; border-radius: 10px; border: 1px dashed #b5cfc2; margin-bottom: 12px;
   }
   .visual-emoji { font-size: 3.4rem; line-height: 1; min-width: 72px; text-align: center; }
-  .visual-img { width: 110px; height: 82px; object-fit: contain; border-radius: 8px; background: #fff; border: 1px solid #ddd; }
+  .visual-img { width: 120px; height: 88px; object-fit: contain; border-radius: 8px; background: #fff; border: 1px solid #ddd; }
   .hint-text { color: #555; font-size: 0.95rem; }
   .answer-input {
     width: 100%; max-width: 420px; padding: 11px 14px; font-size: 1.08rem;
@@ -149,18 +149,19 @@
 <script>
 const GOOGLE_SCRIPT_URL = "";
 const IMG_BASE_PATH = ".";
+
 const UNITS_DATA = {
   1: {
     title: "Unit 1: My friends (Đất nước)",
     items: [
-      { word: "Viet Nam", vi: "nước Việt Nam", emoji: "🇻🇳" },
-      { word: "America", vi: "nước Mỹ", emoji: "🇺🇸" },
-      { word: "Britain", vi: "nước Anh", emoji: "🇬🇧" },
-      { word: "Australia", vi: "nước Úc", emoji: "🇦🇺" },
-      { word: "Japan", vi: "nước Nhật Bản", emoji: "🇯🇵" },
-      { word: "Thailand", vi: "nước Thái Lan", emoji: "🇹🇭" },
-      { word: "Singapore", vi: "nước Xin-ga-po", emoji: "🇸🇬" },
-      { word: "Malaysia", vi: "nước Ma-lay-xi-a", emoji: "🇲🇾" }
+      { word: "Viet Nam", vi: "nước Việt Nam", emoji: "🇻🇳", imgCode: "img-037" },
+      { word: "America", vi: "nước Mỹ", emoji: "🇺🇸", imgCode: "img-081" },
+      { word: "Britain", vi: "nước Anh", emoji: "🇬🇧", imgCode: "img-070" },
+      { word: "Australia", vi: "nước Úc", emoji: "🇦🇺", imgCode: "img-092" },
+      { word: "Japan", vi: "nước Nhật Bản", emoji: "🇯🇵", imgCode: "img-018" },
+      { word: "Thailand", vi: "nước Thái Lan", emoji: "🇹🇭", imgCode: "img-025" },
+      { word: "Singapore", vi: "nước Xin-ga-po", emoji: "🇸🇬", imgCode: "img-005" },
+      { word: "Malaysia", vi: "nước Ma-lay-xi-a", emoji: "🇲🇾", imgCode: "img-031" }
     ]
   },
   2: {
@@ -171,76 +172,76 @@ const UNITS_DATA = {
       { word: "six thirty", vi: "6 giờ 30 phút (6:30)", emoji: "🕡" },
       { word: "six forty-five", vi: "6 giờ 45 phút (6:45)", emoji: "⏰ 6:45" },
       { word: "get up", vi: "thức dậy", emoji: "🛏️🥱" },
-      { word: "have breakfast", vi: "ăn sáng", emoji: "🍳🍞🥛" },
-      { word: "go to school", vi: "đi học", emoji: "🎒🏫" },
+      { word: "have breakfast", vi: "ăn sáng", emoji: "🍳🍞🥛", imgCode: "img-054" },
+      { word: "go to school", vi: "đi học", emoji: "🎒🏫", imgCode: "img-055" },
       { word: "go to bed", vi: "đi ngủ", emoji: "😴🌙" }
     ]
   },
   3: {
     title: "Unit 3: My week (Các thứ trong tuần & Hoạt động)",
     items: [
-      { word: "Monday", vi: "Thứ Hai", emoji: "📅 Thứ 2" },
-      { word: "Tuesday", vi: "Thứ Ba", emoji: "📅 Thứ 3" },
-      { word: "Wednesday", vi: "Thứ Tư", emoji: "📅 Thứ 4" },
-      { word: "Thursday", vi: "Thứ Năm", emoji: "📅 Thứ 5" },
-      { word: "Friday", vi: "Thứ Sáu", emoji: "📅 Thứ 6" },
-      { word: "Saturday", vi: "Thứ Bảy", emoji: "📅 Thứ 7" },
-      { word: "Sunday", vi: "Chủ Nhật", emoji: "📅 CN" },
-      { word: "do housework", vi: "làm việc nhà", emoji: "🧹🏠" },
-      { word: "listen to music", vi: "nghe nhạc", emoji: "🎧🎶" },
-      { word: "study at school", vi: "học ở trường", emoji: "📖🏫" }
+      { word: "Monday", vi: "Thứ Hai", emoji: "📅 Thứ 2", imgCode: "img-060" },
+      { word: "Tuesday", vi: "Thứ Ba", emoji: "📅 Thứ 3", imgCode: "img-059" },
+      { word: "Wednesday", vi: "Thứ Tư", emoji: "📅 Thứ 4", imgCode: "img-064" },
+      { word: "Thursday", vi: "Thứ Năm", emoji: "📅 Thứ 5", imgCode: "img-061" },
+      { word: "Friday", vi: "Thứ Sáu", emoji: "📅 Thứ 6", imgCode: "img-063" },
+      { word: "Saturday", vi: "Thứ Bảy", emoji: "📅 Thứ 7", imgCode: "img-058" },
+      { word: "Sunday", vi: "Chủ Nhật", emoji: "📅 CN", imgCode: "img-062" },
+      { word: "do housework", vi: "làm việc nhà", emoji: "🧹🏠", imgCode: "img-065" },
+      { word: "listen to music", vi: "nghe nhạc", emoji: "🎧🎶", imgCode: "img-066" },
+      { word: "study at school", vi: "học ở trường", emoji: "📖🏫", imgCode: "img-067" }
     ]
   },
   4: {
     title: "Unit 4: My birthday party (Tháng & Đồ ăn, thức uống)",
     items: [
-      { word: "January", vi: "Tháng 1", emoji: "🗓️ Tháng 1" },
-      { word: "February", vi: "Tháng 2", emoji: "🗓️ Tháng 2" },
-      { word: "March", vi: "Tháng 3", emoji: "🗓️ Tháng 3" },
-      { word: "April", vi: "Tháng 4", emoji: "🗓️ Tháng 4" },
-      { word: "May", vi: "Tháng 5", emoji: "🗓️ Tháng 5" },
-      { word: "June", vi: "Tháng 6", emoji: "🗓️ Tháng 6" },
-      { word: "July", vi: "Tháng 7", emoji: "🗓️ Tháng 7" },
-      { word: "August", vi: "Tháng 8", emoji: "🗓️ Tháng 8" },
-      { word: "September", vi: "Tháng 9", emoji: "🗓️ Tháng 9" },
-      { word: "October", vi: "Tháng 10", emoji: "🗓️ Tháng 10" },
-      { word: "November", vi: "Tháng 11", emoji: "🗓️ Tháng 11" },
-      { word: "December", vi: "Tháng 12", emoji: "🗓️ Tháng 12" },
-      { word: "chips", vi: "khoai tây chiên", emoji: "🍟" },
-      { word: "grapes", vi: "quả nho", emoji: "🍇" },
-      { word: "jam", vi: "mứt", emoji: "🫙🍓" },
+      { word: "January", vi: "Tháng 1", emoji: "🗓️ Tháng 1", imgCode: "img-071" },
+      { word: "February", vi: "Tháng 2", emoji: "🗓️ Tháng 2", imgCode: "img-077" },
+      { word: "March", vi: "Tháng 3", emoji: "🗓️ Tháng 3", imgCode: "img-078" },
+      { word: "April", vi: "Tháng 4", emoji: "🗓️ Tháng 4", imgCode: "img-072" },
+      { word: "May", vi: "Tháng 5", emoji: "🗓️ Tháng 5", imgCode: "img-073" },
+      { word: "June", vi: "Tháng 6", emoji: "🗓️ Tháng 6", imgCode: "img-074" },
+      { word: "July", vi: "Tháng 7", emoji: "🗓️ Tháng 7", imgCode: "img-075" },
+      { word: "August", vi: "Tháng 8", emoji: "🗓️ Tháng 8", imgCode: "img-079" },
+      { word: "September", vi: "Tháng 9", emoji: "🗓️ Tháng 9", imgCode: "img-080" },
+      { word: "October", vi: "Tháng 10", emoji: "🗓️ Tháng 10", imgCode: "img-076" },
+      { word: "November", vi: "Tháng 11", emoji: "🗓️ Tháng 11", imgCode: "img-082" },
+      { word: "December", vi: "Tháng 12", emoji: "🗓️ Tháng 12", imgCode: "img-083" },
+      { word: "chips", vi: "khoai tây chiên", emoji: "🍟", imgCode: "img-084" },
+      { word: "grapes", vi: "quả nho", emoji: "🍇", imgCode: "img-085" },
+      { word: "jam", vi: "mứt", emoji: "🫙🍓", imgCode: "img-086" },
       { word: "juice", vi: "nước ép", emoji: "🧃" },
-      { word: "lemonade", vi: "nước chanh", emoji: "🍋🥤" },
-      { word: "water", vi: "nước lọc", emoji: "💧🥛" },
+      { word: "lemonade", vi: "nước chanh", emoji: "🍋🥤", imgCode: "img-088" },
+      { word: "water", vi: "nước lọc", emoji: "💧🥛", imgCode: "img-089" },
       { word: "birthday party", vi: "bữa tiệc sinh nhật", emoji: "🎂🎉" }
     ]
   },
   5: {
     title: "Unit 5: Things we can do (Khả năng / Hoạt động)",
     items: [
-      { word: "ride a bike", vi: "đi xe đạp", emoji: "🚴" },
-      { word: "ride a horse", vi: "cưỡi ngựa", emoji: "🏇" },
-      { word: "play the piano", vi: "chơi đàn pi-a-nô", emoji: "🎹" },
-      { word: "play the guitar", vi: "chơi đàn ghi-ta", emoji: "🎸" },
-      { word: "cook", vi: "nấu ăn", emoji: "👩‍🍳🍳" },
-      { word: "swim", vi: "bơi lội", emoji: "🏊" },
-      { word: "roller skate", vi: "trượt pa-tanh", emoji: "🛼" },
-      { word: "skip", vi: "nhảy dây", emoji: "🤸🪢" },
-      { word: "draw", vi: "vẽ tranh", emoji: "🎨✏️" },
-      { word: "fly a kite", vi: "thả diều", emoji: "🪁" }
+      { word: "ride a bike", vi: "đi xe đạp", emoji: "🚴", imgCode: "img-002" },
+      { word: "ride a horse", vi: "cưỡi ngựa", emoji: "🏇", imgCode: "img-003" },
+      { word: "play the piano", vi: "chơi đàn pi-a-nô", emoji: "🎹", imgCode: "img-004" },
+      { word: "play the guitar", vi: "chơi đàn ghi-ta", emoji: "🎸", imgCode: "img-006" },
+      { word: "cook", vi: "nấu ăn", emoji: "👩‍🍳🍳", imgCode: "img-014" },
+      { word: "swim", vi: "bơi lội", emoji: "🏊", imgCode: "img-012" },
+      { word: "roller skate", vi: "trượt pa-tanh", emoji: "🛼", imgCode: "img-010" },
+      { word: "skip", vi: "nhảy dây", emoji: "🤸🪢", imgCode: "img-009" },
+      { word: "draw", vi: "vẽ tranh", emoji: "🎨✏️", imgCode: "img-011" },
+      { word: "fly a kite", vi: "thả diều", emoji: "🪁", imgCode: "img-007" }
     ]
   },
   6: {
     title: "Unit 6: Our school facilities (Cơ sở vật chất trường học)",
     items: [
-      { word: "village", vi: "ngôi làng", emoji: "🏡🌳" },
-      { word: "town", vi: "thị trấn", emoji: "🏘️" },
-      { word: "mountains", vi: "vùng núi", emoji: "⛰️🏞️" },
+      { word: "village", vi: "ngôi làng", emoji: "🏡🌳", imgCode: "img-016" },
+      { word: "town", vi: "thị trấn", emoji: "🏘️", imgCode: "img-017" },
+      { word: "mountains", vi: "vùng núi", emoji: "⛰️🏞️", imgCode: "img-019" },
       { word: "city", vi: "thành phố", emoji: "🏙️" },
-      { word: "garden", vi: "khu vườn", emoji: "🌻🌱" },
-      { word: "playground", vi: "sân chơi", emoji: "🛝🏫" },
-      { word: "computer room", vi: "phòng tin học / phòng vi tính", emoji: "🖥️💻" },
-      { word: "buildings", vi: "các tòa nhà", emoji: "🏢🏢" }
+      { word: "garden", vi: "khu vườn", emoji: "🌻🌱", imgCode: "img-023" },
+      { word: "playground", vi: "sân chơi", emoji: "🛝🏫", imgCode: "img-021" },
+      { word: "computer room", vi: "phòng tin học / phòng vi tính", emoji: "🖥️💻", imgCode: "img-020" },
+      { word: "buildings", vi: "các tòa nhà", emoji: "🏢🏢", imgCode: "img-022" }
     ]
   },
   7: {
@@ -254,41 +255,41 @@ const UNITS_DATA = {
       { word: "Art", vi: "môn Mĩ thuật", emoji: "🖌️🎨" },
       { word: "PE", vi: "môn Giáo dục thể chất (Thể dục)", emoji: "⚽🏃" },
       { word: "IT", vi: "môn Tin học", emoji: "💻🖱️" },
-      { word: "History and Geography", vi: "môn Lịch sử và Địa lí", emoji: "🗺️🏛️" }
+      { word: "History and Geography", vi: "môn Lịch sử và Địa lí", emoji: "🗺️🏛️", imgCode: "img-028" }
     ]
   },
   8: {
     title: "Unit 8: My favourite subjects (Nghề nghiệp yêu thích)",
     items: [
-      { word: "a singer", vi: "ca sĩ", emoji: "🎤👩‍🎤" },
-      { word: "a painter", vi: "họa sĩ", emoji: "🎨👨‍🎨" },
-      { word: "an English teacher", vi: "giáo viên Tiếng Anh", emoji: "👩‍🏫 ABC" },
-      { word: "a maths teacher", vi: "giáo viên Toán", emoji: "👨‍🏫 1+2=3" }
+      { word: "a singer", vi: "ca sĩ", emoji: "🎤👩‍🎤", imgCode: "img-030" },
+      { word: "a painter", vi: "họa sĩ", emoji: "🎨👨‍🎨", imgCode: "img-032" },
+      { word: "an English teacher", vi: "giáo viên Tiếng Anh", emoji: "👩‍🏫 ABC", imgCode: "img-033" },
+      { word: "a maths teacher", vi: "giáo viên Toán", emoji: "👨‍🏫 1+2=3", imgCode: "img-034" }
     ]
   },
   9: {
     title: "Unit 9: Our sports day (Ngày hội thể thao & Các tháng)",
     items: [
       { word: "sports day", vi: "ngày hội thể thao", emoji: "🏅🏃‍♂️" },
-      { word: "February", vi: "tháng 2", emoji: "⛄ Tháng 2" },
-      { word: "May", vi: "tháng 5", emoji: "🌸 Tháng 5" },
-      { word: "September", vi: "tháng 9", emoji: "🎒 Tháng 9" },
-      { word: "October", vi: "tháng 10", emoji: "🎃 Tháng 10" },
-      { word: "November", vi: "tháng 11", emoji: "🍂 Tháng 11" },
-      { word: "December", vi: "tháng 12", emoji: "🎄 Tháng 12" }
+      { word: "February", vi: "tháng 2", emoji: "⛄ Tháng 2", imgCode: "img-077" },
+      { word: "May", vi: "tháng 5", emoji: "🌸 Tháng 5", imgCode: "img-073" },
+      { word: "September", vi: "tháng 9", emoji: "🎒 Tháng 9", imgCode: "img-080" },
+      { word: "October", vi: "tháng 10", emoji: "🎃 Tháng 10", imgCode: "img-076" },
+      { word: "November", vi: "tháng 11", emoji: "🍂 Tháng 11", imgCode: "img-082" },
+      { word: "December", vi: "tháng 12", emoji: "🎄 Tháng 12", imgCode: "img-083" }
     ]
   },
   10: {
     title: "Unit 10: Our summer holidays (Kì nghỉ hè & Địa điểm)",
     items: [
-      { word: "in the countryside", vi: "ở vùng quê", emoji: "🌾🏡" },
-      { word: "at the campsite", vi: "ở khu cắm trại", emoji: "⛺🔥" },
+      { word: "in the countryside", vi: "ở vùng quê", emoji: "🌾🏡", imgCode: "img-040" },
+      { word: "at the campsite", vi: "ở khu cắm trại", emoji: "⛺🔥", imgCode: "img-041" },
       { word: "at the zoo", vi: "ở sở thú", emoji: "🦁🐘" },
-      { word: "on the beach", vi: "trên bãi biển", emoji: "🏖️🌊" },
-      { word: "Tokyo", vi: "thủ đô Tô-ky-ô (Nhật Bản)", emoji: "🗼🇯🇵" },
-      { word: "London", vi: "thủ đô Luân Đôn (Anh)", emoji: "🕰️🇬🇧" },
-      { word: "Sydney", vi: "thành phố Xít-ni (Úc)", emoji: "🇦🇺" },
-      { word: "Bangkok", vi: "thủ đô Băng Cốc (Thái Lan)", emoji: "🛕🇹🇭" }
+      { word: "on the beach", vi: "trên bãi biển", emoji: "🏖️🌊", imgCode: "img-038" },
+      { word: "Tokyo", vi: "thủ đô Tô-ky-ô (Nhật Bản)", emoji: "🗼🇯🇵", imgCode: "img-045" },
+      { word: "London", vi: "thủ đô Luân Đôn (Anh)", emoji: "🕰️🇬🇧", imgCode: "img-042" },
+      { word: "Sydney", vi: "thành phố Xít-ni (Úc)", emoji: "🇦🇺", imgCode: "img-043" },
+      { word: "Bangkok", vi: "thủ đô Băng Cốc (Thái Lan)", emoji: "🛕🇹🇭", imgCode: "img-044" }
     ]
   }
 };
@@ -416,6 +417,25 @@ function handleImgError(imgEl) {
   }
 }
 
+function buildMediaHtml(item) {
+  if (!item.imgCode) {
+    return `<div class="visual-emoji">${item.emoji}</div>`;
+  }
+  const exts = [".jpg", ".png", ".jpeg", ".JPG", ".PNG"];
+  const candidates = exts.map(ext => `${IMG_BASE_PATH}/${item.imgCode}${ext}`);
+  const firstSrc = candidates[0];
+  const restFb = candidates.slice(1).join("|");
+
+  return `
+    <img src="${firstSrc}"
+         data-fb="${restFb}"
+         class="visual-img"
+         alt="${item.vi}"
+         onerror="handleImgError(this)">
+    <div class="visual-emoji" style="display:none;">${item.emoji}</div>
+  `;
+}
+
 function renderQuestions() {
   const container = document.getElementById("quizContainer");
   container.innerHTML = "";
@@ -443,26 +463,7 @@ function renderQuestions() {
         <div class="feedback" id="fb_${idx}"></div>
       `;
     } else {
-      const baseNum = String(idx + 1).padStart(3, "0");
-      const candidates = [
-        item.img,
-        `img-${baseNum}.jpg`,
-        `img-${baseNum}.png`,
-        `img-${baseNum}.jpeg`
-      ].filter(Boolean);
-
-      const firstSrc = candidates[0];
-      const restFb = candidates.slice(1).join("|");
-
-      const mediaHtml = `
-        <img src="${firstSrc}"
-             data-fb="${restFb}"
-             class="visual-img"
-             alt="${item.vi}"
-             onerror="handleImgError(this)">
-        <div class="visual-emoji" style="display:none;">${item.emoji}</div>
-      `;
-
+      const mediaHtml = buildMediaHtml(item);
       card.innerHTML = `
         <div class="q-header">Câu ${idx + 1}: Nhìn hình và viết từ/cụm từ tiếng Anh tương ứng</div>
         <div class="visual-box">
