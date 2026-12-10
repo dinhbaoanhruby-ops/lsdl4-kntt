@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Tiếng Anh 4 - Global Success (Units 1 - 10)</title>
+<style>
+  :root {
+    --primary: #1b6ca8;
+    --primary-dark: #145382;
+    --bg: #f0f7f4;
+    --card: #ffffff;
+    --accent: #2e8b57;
+    --correct-bg: #d4edda;
+    --correct-border: #28a745;
+    --wrong-bg: #f8d7da;
+    --wrong-border: #dc3545;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { margin: 0; background: var(--bg); color: #222; padding-bottom: 50px; }
+  header {
+    background: linear-gradient(135deg, #1b6ca8, #2e8b57);
+    color: white; padding: 18px 15px; text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  header h1 { margin: 0; font-size: 1.45rem; }
+  header p { margin: 5px 0 0; font-size: 0.95rem; opacity: 0.95; }
+  .container { max-width: 900px; margin: 18px auto; padding: 0 12px; }
+  .box {
+    background: var(--card); border-radius: 12px; padding: 16px;
+    margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+    border: 1px solid #dce8e2;
+  }
+  .student-info { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .student-info input {
+    flex: 1; min-width: 180px; padding: 10px 12px; border: 1.5px solid #b8d0c4;
+    border-radius: 8px; font-size: 1rem;
+  }
+  .unit-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 8px; margin-top: 10px;
+  }
+  .unit-btn {
+    padding: 10px 8px; border: 1.5px solid #1b6ca8; background: #fff;
+    color: #1b6ca8; border-radius: 8px; cursor: pointer; font-weight: 600;
+    font-size: 0.9rem; transition: 0.2s; text-align: center;
+  }
+  .unit-btn:hover { background: #e6f2fa; }
+  .unit-btn.active { background: #1b6ca8; color: #fff; }
+  .controls-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+    align-items: center; background: #e8f4f8; padding: 12px 15px;
+    border-radius: 10px; margin-bottom: 16px; border: 1px solid #c5e1ed;
+  }
+  .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .mode-btn {
+    padding: 9px 14px; border-radius: 8px; border: 1.5px solid #2e8b57;
+    background: #fff; color: #2e8b57; font-weight: 700; cursor: pointer;
+  }
+  .mode-btn.active { background: #2e8b57; color: #fff; }
+  .retry-btn {
+    padding: 9px 15px; border-radius: 8px; border: none;
+    background: #ff9800; color: #fff; font-weight: 700; cursor: pointer;
+  }
+  .retry-btn:hover { background: #e68900; }
+  .q-card {
+    background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px;
+    border: 2px solid #e0ebe6; transition: 0.2s;
+  }
+  .q-card.correct { background: var(--correct-bg); border-color: var(--correct-border); }
+  .q-card.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); }
+  .q-header { font-weight: 700; color: #1b6ca8; margin-bottom: 10px; font-size: 1.05rem; }
+  .audio-area { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .speak-btn {
+    padding: 10px 16px; border-radius: 8px; border: none; background: #1b6ca8;
+    color: white; font-weight: 600; cursor: pointer; font-size: 0.98rem;
+  }
+  .speak-btn.slow { background: #4a90e2; }
+  .speak-btn:active { transform: scale(0.97); }
+  .visual-box {
+    display: flex; align-items: center; gap: 16px; background: #f8fbf9;
+    padding: 12px; border-radius: 10px; border: 1px dashed #b5cfc2; margin-bottom: 12px;
+  }
+  .visual-emoji { font-size: 3.4rem; line-height: 1; min-width: 72px; text-align: center; }
+  .visual-img { width: 110px; height: 82px; object-fit: contain; border-radius: 8px; background: #fff; border: 1px solid #ddd; }
+  .hint-text { color: #555; font-size: 0.95rem; }
+  .answer-input {
+    width: 100%; max-width: 420px; padding: 11px 14px; font-size: 1.08rem;
+    border: 2px solid #b8d0c4; border-radius: 8px; outline: none;
+  }
+  .answer-input:focus { border-color: #1b6ca8; }
+  .feedback { margin-top: 8px; font-weight: 700; font-size: 0.98rem; }
+  .feedback.ok { color: #155724; }
+  .feedback.err { color: #721c24; }
+  .submit-area { text-align: center; margin-top: 22px; }
+  .submit-btn {
+    padding: 14px 36px; font-size: 1.15rem; font-weight: 700;
+    background: #28a745; color: #fff; border: none; border-radius: 10px;
+    cursor: pointer; box-shadow: 0 3px 8px rgba(40,167,69,0.3);
+  }
+  .submit-btn:hover { background: #218838; }
+  .result-banner {
+    margin-top: 18px; padding: 16px; border-radius: 10px; background: #fff3cd;
+    border: 2px solid #ffeeba; font-size: 1.15rem; font-weight: 700; text-align: center;
+    display: none;
+  }
+  .save-status { font-size: 0.9rem; color: #2e8b57; margin-top: 6px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ÔN TẬP TIẾNG ANH LỚP 4 (GLOBAL SUCCESS)</h1>
+  <p>Luyện kĩ năng: Nghe âm viết từ &amp; Nhìn hình viết chữ (Units 1 – 10)</p>
+</header>
+
+<div class="container">
+  <!-- Thông tin học sinh -->
+  <div class="box">
+    <div class="student-info">
+      <input type="text" id="studentName" placeholder="Nhập họ và tên học sinh..." oninput="saveMeta()">
+      <input type="text" id="studentClass" placeholder="Lớp (VD: 4/12)" style="max-width: 160px;" oninput="saveMeta()">
+    </div>
+    <div id="saveNote" class="save-status">Tiến độ làm bài được tự động lưu trên máy.</div>
+  </div>
+
+  <!-- Chọn Unit -->
+  <div class="box">
+    <strong>Chọn bài ôn tập (từng Unit):</strong>
+    <div class="unit-grid" id="unitGrid"></div>
+  </div>
+
+  <!-- Thanh điều khiển chế độ & Làm lại -->
+  <div class="controls-bar">
+    <div class="mode-tabs">
+      <button class="mode-btn active" id="btnModeListen" onclick="setMode('listen')">🔊 Nghe âm viết từ</button>
+      <button class="mode-btn" id="btnModeLook" onclick="setMode('look')">🖼️ Nhìn hình viết chữ</button>
+    </div>
+    <button class="retry-btn" onclick="retryQuiz()">🔄 Làm lại &amp; Đảo câu</button>
+  </div>
+
+  <h2 id="currentTitle" style="color:#1b6ca8; margin: 10px 0 14px; font-size:1.2rem;"></h2>
+
+  <!-- Danh sách câu hỏi -->
+  <div id="quizContainer"></div>
+
+  <!-- Nộp bài -->
+  <div class="submit-area">
+    <button class="submit-btn" onclick="gradeQuiz()">✅ NỘP BÀI &amp; CHẤM ĐIỂM</button>
+    <div id="resultBanner" class="result-banner"></div>
+  </div>
+</div>
+
+<script>
+// Dán URL Google Apps Script Web App của bạn vào đây để tự động lưu điểm về Google Sheets:
+const GOOGLE_SCRIPT_URL = "";
+
+// Dữ liệu bám sát đề cương Global Success 4 (Units 1 - 10)
+const UNITS_DATA = {
+  1: {
+    title: "Unit 1: My friends (Đất nước)",
+    items: [
+      { word: "Viet Nam", vi: "nước Việt Nam", emoji: "🇻🇳" },
+      { word: "America", vi: "nước Mỹ", emoji: "🇺🇸" },
+      { word: "Britain", vi: "nước Anh", emoji: "🇬🇧" },
+      { word: "Australia", vi: "nước Úc", emoji: "🇦🇺" },
+      { word: "Japan", vi: "nước Nhật Bản", emoji: "🇯🇵" },
+      { word: "Thailand", vi: "nước Thái Lan", emoji: "🇹🇭" },
+      { word: "Singapore", vi: "nước Xin-ga-po", emoji: "🇸🇬" },
+      { word: "Malaysia", vi: "nước Ma-lay-xi-a", emoji: "🇲🇾" }
+    ]
+  },
+  2: {
+    title: "Unit 2: Time and daily routines (Giờ & Hoạt động hằng ngày)",
+    items: [
+      { word: "six o'clock", vi: "6 giờ đúng (6:00)", emoji: "🕕" },
+      { word: "six fifteen", vi: "6 giờ 15 phút (6:15)", emoji: "⏰ 6:15" },
+      { word: "six thirty", vi: "6 giờ 30 phút (6:30)", emoji: "🕡" },
+      { word: "six forty-five", vi: "6 giờ 45 phút (6:45)", emoji: "⏰ 6:45" },
+      { word: "get up", vi: "thức dậy", emoji: "🛏️🥱" },
+      { word: "have breakfast", vi: "ăn sáng", emoji: "🍳🍞🥛" },
+      { word: "go to school", vi: "đi học", emoji: "🎒🏫" },
+      { word: "go to bed", vi: "đi ngủ", emoji: "😴🌙" }
+    ]
+  },
+  3: {
+    title: "Unit 3: My week (Các thứ trong tuần & Hoạt động)",
+    items: [
+      { word: "Monday", vi: "Thứ Hai", emoji: "📅 Thứ 2" },
+      { word: "Tuesday", vi: "Thứ Ba", emoji: "📅 Thứ 3" },
+      { word: "Wednesday", vi: "Thứ Tư", emoji: "📅 Thứ 4" },
+      { word: "Thursday", vi: "Thứ Năm", emoji: "📅 Thứ 5" },
+      { word: "Friday", vi: "Thứ Sáu", emoji: "📅 Thứ 6" },
+      { word: "Saturday", vi: "Thứ Bảy", emoji: "📅 Thứ 7" },
+      { word: "Sunday", vi: "Chủ Nhật", emoji: "📅 CN" },
+      { word: "do housework", vi: "làm việc nhà", emoji: "🧹🏠" },
+      { word: "listen to music", vi: "nghe nhạc", emoji: "🎧🎶" },
+      { word: "study at school", vi: "học ở trường", emoji: "📖🏫" }
+    ]
+  },
+  4: {
+    title: "Unit 4: My birthday party (Tháng & Đồ ăn, thức uống)",
+    items: [
+      { word: "January", vi: "Tháng 1", emoji: "🗓️ Tháng 1" },
+      { word: "February", vi: "Tháng 2", emoji: "🗓️ Tháng 2" },
+      { word: "March", vi: "Tháng 3", emoji: "🗓️ Tháng 3" },
+      { word: "April", vi: "Tháng 4", emoji: "🗓️ Tháng 4" },
+      { word: "May", vi: "Tháng 5", emoji: "🗓️ Tháng 5" },
+      { word: "June", vi: "Tháng 6", emoji: "🗓️ Tháng 6" },
+      { word: "July", vi: "Tháng 7", emoji: "🗓️ Tháng 7" },
+      { word: "August", vi: "Tháng 8", emoji: "🗓️ Tháng 8" },
+      { word: "September", vi: "Tháng 9", emoji: "🗓️ Tháng 9" },
+      { word: "October", vi: "Tháng 10", emoji: "🗓️ Tháng 10" },
+      { word: "November", vi: "Tháng 11", emoji: "🗓️ Tháng 11" },
+      { word: "December", vi: "Tháng 12", emoji: "🗓️ Tháng 12" },
+      { word: "chips", vi: "khoai tây chiên", emoji: "🍟" },
+      { word: "grapes", vi: "quả nho", emoji: "🍇" },
+      { word: "jam", vi: "mứt", emoji: "🫙🍓" },
+      { word: "juice", vi: "nước ép", emoji: "🧃" },
+      { word: "lemonade", vi: "nước chanh", emoji: "🍋🥤" },
+      { word: "water", vi: "nước lọc", emoji: "💧🥛" },
+      { word: "birthday party", vi: "bữa tiệc sinh nhật", emoji: "🎂🎉" }
+    ]
+  },
+  5: {
+    title: "Unit 5: Things we can do (Khả năng / Hoạt động)",
+    items: [
+      { word: "ride a bike", vi: "đi xe đạp", emoji: "🚴" },
+      { word: "ride a horse", vi: "cưỡi ngựa", emoji: "🏇" },
+      { word: "play the piano", vi: "chơi đàn pi-a-nô", emoji: "🎹" },
+      { word: "play the guitar", vi: "chơi đàn ghi-ta", emoji: "🎸" },
+      { word: "cook", vi: "nấu ăn", emoji: "👩‍🍳🍳" },
+      { word: "swim", vi: "bơi lội", emoji: "🏊" },
+      { word: "roller skate", vi: "trượt pa-tanh", emoji: "🛼" },
+      { word: "skip", vi: "nhảy dây", emoji: "🤸🪢" },
+      { word: "draw", vi: "vẽ tranh", emoji: "🎨✏️" },
+      { word: "fly a kite", vi: "thả diều", emoji: "🪁" }
+    ]
+  },
+  6: {
+    title: "Unit 6: Our school facilities (Cơ sở vật chất trường học)",
+    items: [
+      { word: "village", vi: "ngôi làng", emoji: "🏡🌳" },
+      { word: "town", vi: "thị trấn", emoji: "🏘️" },
+      { word: "mountains", vi: "vùng núi", emoji: "⛰️🏞️" },
+      { word: "city", vi: "thành phố", emoji: "🏙️" },
+      { word: "garden", vi: "khu vườn", emoji: "🌻🌱" },
+      { word: "playground", vi: "sân chơi", emoji: "🛝🏫" },
+      { word: "computer room", vi: "phòng tin học / phòng vi tính", emoji: "🖥️💻" },
+      { word: "buildings", vi: "các tòa nhà", emoji: "🏢🏢" }
+    ]
+  },
+  7: {
+    title: "Unit 7: Our timetables (Các môn học)",
+    items: [
+      { word: "Vietnamese", vi: "môn Tiếng Việt", emoji: "📕 Tiếng Việt" },
+      { word: "English", vi: "môn Tiếng Anh", emoji: "📘 English" },
+      { word: "Maths", vi: "môn Toán", emoji: "📐➕➖" },
+      { word: "Science", vi: "môn Khoa học", emoji: "🔬🧪" },
+      { word: "Music", vi: "môn Âm nhạc", emoji: "🎵🎼" },
+      { word: "Art", vi: "môn Mĩ thuật", emoji: "🖌️🎨" },
+      { word: "PE", vi: "môn Giáo dục thể chất (Thể dục)", emoji: "⚽🏃" },
+      { word: "IT", vi: "môn Tin học", emoji: "💻🖱️" },
+      { word: "History and Geography", vi: "môn Lịch sử và Địa lí", emoji: "🗺️🏛️" }
+    ]
+  },
+  8: {
+    title: "Unit 8: My favourite subjects (Nghề nghiệp yêu thích)",
+    items: [
+      { word: "a singer", vi: "ca sĩ", emoji: "🎤👩‍🎤" },
+      { word: "a painter", vi: "họa sĩ", emoji: "🎨👨‍🎨" },
+      { word: "an English teacher", vi: "giáo viên Tiếng Anh", emoji: "👩‍🏫 ABC" },
+      { word: "a maths teacher", vi: "giáo viên Toán", emoji: "👨‍🏫 1+2=3" }
+    ]
+  },
+  9: {
+    title: "Unit 9: Our sports day (Ngày hội thể thao & Các tháng)",
+    items: [
+      { word: "sports day", vi: "ngày hội thể thao", emoji: "🏅🏃‍♂️" },
+      { word: "February", vi: "tháng 2", emoji: "⛄ Tháng 2" },
+      { word: "May", vi: "tháng 5", emoji: "🌸 Tháng 5" },
+      { word: "September", vi: "tháng 9", emoji: "🎒 Tháng 9" },
+      { word: "October", vi: "tháng 10", emoji: "🎃 Tháng 10" },
+      { word: "November", vi: "tháng 11", emoji: "🍂 Tháng 11" },
+      { word: "December", vi: "tháng 12", emoji: "🎄 Tháng 12" }
+    ]
+  },
+  10: {
+    title: "Unit 10: Our summer holidays (Kì nghỉ hè & Địa điểm)",
+    items: [
+      { word: "in the countryside", vi: "ở vùng quê", emoji: "🌾🏡" },
+      { word: "at the campsite", vi: "ở khu cắm trại", emoji: "⛺🔥" },
+      { word: "at the zoo", vi: "ở sở thú", emoji: "🦁🐘" },
+      { word: "on the beach", vi: "trên bãi biển", emoji: "🏖️🌊" },
+      { word: "Tokyo", vi: "thủ đô Tô-ky-ô (Nhật Bản)", emoji: "🗼🇯🇵" },
+      { word: "London", vi: "thủ đô Luân Đôn (Anh)", emoji: "🕰️🇬🇧" },
+      { word: "Sydney", vi: "thành phố Xít-ni (Úc)", emoji: " Opera 🇦🇺" },
+      { word: "Bangkok", vi: "thủ đô Băng Cốc (Thái Lan)", emoji: "🛕🇹🇭" }
+    ]
+  }
+};
+
+let currentUnit = 1;
+let currentMode = "listen"; // 'listen' | 'look'
+let currentQuestions = [];
+let userAnswers = {};
+let isGraded = false;
+
+const STORAGE_KEY = "eng4_gs_progress_v1";
+
+function init() {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  if (saved.name) document.getElementById("studentName").value = saved.name;
+  if (saved.className) document.getElementById("studentClass").value = saved.className;
+  if (saved.unit) currentUnit = saved.unit;
+  if (saved.mode) currentMode = saved.mode;
+  userAnswers = saved.answers || {};
+
+  renderUnitButtons();
+  updateModeButtons();
+  loadUnit(currentUnit, false);
+}
+
+function saveMeta() {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  saved.name = document.getElementById("studentName").value;
+  saved.className = document.getElementById("studentClass").value;
+  saved.unit = currentUnit;
+  saved.mode = currentMode;
+  saved.answers = userAnswers;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+}
+
+function renderUnitButtons() {
+  const grid = document.getElementById("unitGrid");
+  grid.innerHTML = "";
+  for (let u = 1; u <= 10; u++) {
+    const btn = document.createElement("button");
+    btn.className = "unit-btn" + (u === currentUnit ? " active" : "");
+    btn.textContent = `Unit ${u}`;
+    btn.onclick = () => {
+      currentUnit = u;
+      isGraded = false;
+      renderUnitButtons();
+      loadUnit(u, true);
+      saveMeta();
+    };
+    grid.appendChild(btn);
+  }
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  isGraded = false;
+  updateModeButtons();
+  renderQuestions();
+  saveMeta();
+}
+
+function updateModeButtons() {
+  document.getElementById("btnModeListen").classList.toggle("active", currentMode === "listen");
+  document.getElementById("btnModeLook").classList.toggle("active", currentMode === "look");
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function loadUnit(unitNum, resetAnswers) {
+  const unitObj = UNITS_DATA[unitNum];
+  document.getElementById("currentTitle").textContent = unitObj.title;
+  document.getElementById("resultBanner").style.display = "none";
+  currentQuestions = shuffleArray(unitObj.items);
+  if (resetAnswers) {
+    userAnswers[`u${unitNum}_${currentMode}`] = {};
+  }
+  renderQuestions();
+}
+
+function retryQuiz() {
+  isGraded = false;
+  userAnswers[`u${currentUnit}_${currentMode}`] = {};
+  saveMeta();
+  loadUnit(currentUnit, true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function speakWord(text, rate = 0.95) {
+  if (!("speechSynthesis" in window)) {
+    alert("Trình duyệt của bạn không hỗ trợ đọc âm thanh. Hãy mở bằng Chrome hoặc Edge.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "en-US";
+  utter.rate = rate;
+  window.speechSynthesis.speak(utter);
+}
+
+function normalizeAnswer(str) {
+  return (str || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .replace(/’/g, "'");
+}
+
+function renderQuestions() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  const key = `u${currentUnit}_${currentMode}`;
+  if (!userAnswers[key]) userAnswers[key] = {};
+
+  currentQuestions.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.id = `qcard_${idx}`;
+
+    const savedVal = userAnswers[key][item.word] || "";
+
+    if (currentMode === "listen") {
+      card.innerHTML = `
+        <div class="q-header">Câu ${idx + 1}: Nghe âm thanh và viết lại từ/cụm từ tiếng Anh</div>
+        <div class="audio-area">
+          <button type="button" class="speak-btn" onclick="speakWord('${item.word.replace(/'/g, "\\'")}', 0.95)">🔊 Nghe chuẩn</button>
+          <button type="button" class="speak-btn slow" onclick="speakWord('${item.word.replace(/'/g, "\\'")}', 0.65)">🐢 Nghe chậm</button>
+          <span class="hint-text">(Gợi ý nghĩa: <em>${item.vi}</em>)</span>
+        </div>
+        <input type="text" class="answer-input" id="inp_${idx}" value="${savedVal}"
+          placeholder="Gõ từ tiếng Anh em nghe được..." autocomplete="off"
+          oninput="onInputAns(${idx}, '${item.word.replace(/'/g, "\\'")}')">
+        <div class="feedback" id="fb_${idx}"></div>
+      `;
+    } else {
+      const mediaHtml = item.img
+        ? `<img src="${item.img}" class="visual-img" alt="${item.vi}">`
+        : `<div class="visual-emoji">${item.emoji}</div>`;
+      card.innerHTML = `
+        <div class="q-header">Câu ${idx + 1}: Nhìn hình và viết từ/cụm từ tiếng Anh tương ứng</div>
+        <div class="visual-box">
+          ${mediaHtml}
+          <div class="hint-text">
+            <div><strong>Nghĩa tiếng Việt:</strong> ${item.vi}</div>
+            <div style="margin-top:4px; font-size:0.88rem; color:#777;">(Số chữ cái gợi ý: ${item.word.length} kí tự)</div>
+          </div>
+        </div>
+        <input type="text" class="answer-input" id="inp_${idx}" value="${savedVal}"
+          placeholder="Gõ từ tiếng Anh tương ứng..." autocomplete="off"
+          oninput="onInputAns(${idx}, '${item.word.replace(/'/g, "\\'")}')">
+        <div class="feedback" id="fb_${idx}"></div>
+      `;
+    }
+
+    container.appendChild(card);
+  });
+}
+
+function onInputAns(idx, wordKey) {
+  const val = document.getElementById(`inp_${idx}`).value;
+  const key = `u${currentUnit}_${currentMode}`;
+  if (!userAnswers[key]) userAnswers[key] = {};
+  userAnswers[key][wordKey] = val;
+  saveMeta();
+}
+
+function gradeQuiz() {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name) {
+    alert("Em hãy nhập Họ và tên trước khi nộp bài nhé!");
+    document.getElementById("studentName").focus();
+    return;
+  }
+
+  let correctCount = 0;
+  const total = currentQuestions.length;
+
+  currentQuestions.forEach((item, idx) => {
+    const inp = document.getElementById(`inp_${idx}`);
+    const card = document.getElementById(`qcard_${idx}`);
+    const fb = document.getElementById(`fb_${idx}`);
+    const userVal = normalizeAnswer(inp.value);
+    const targetVal = normalizeAnswer(item.word);
+
+    card.classList.remove("correct", "wrong");
+    if (userVal === targetVal) {
+      correctCount++;
+      card.classList.add("correct");
+      fb.className = "feedback ok";
+      fb.innerHTML = `✔ Chính xác! Đáp án: <strong>${item.word}</strong>`;
+    } else {
+      card.classList.add("wrong");
+      fb.className = "feedback err";
+      fb.innerHTML = `✘ Chưa đúng. Đáp án đúng là: <strong>${item.word}</strong>`;
+    }
+  });
+
+  const score10 = ((correctCount / total) * 10).toFixed(1);
+  const modeLabel = currentMode === "listen" ? "Nghe âm viết từ" : "Nhìn hình viết chữ";
+  const banner = document.getElementById("resultBanner");
+  banner.style.display = "block";
+  banner.innerHTML = `🎉 Học sinh: <strong>${name}</strong> ${cls ? `(${cls})` : ""} | Unit ${currentUnit} (${modeLabel})<br>
+    Kết quả: <strong>${correctCount}/${total}</strong> câu đúng — Điểm: <span style="color:#d9534f; font-size:1.3rem;">${score10} / 10</span>`;
+
+  // Gửi điểm về Google Sheets nếu đã gắn link Apps Script
+  if (GOOGLE_SCRIPT_URL) {
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: name,
+        className: cls,
+        subject: `Tiếng Anh 4 - Unit ${currentUnit} (${modeLabel})`,
+        score: `${score10} (${correctCount}/${total})`,
+        timestamp: new Date().toLocaleString("vi-VN")
+      })
+    }).catch(() => {});
+  }
+}
+
+init();
+</script>
+</body>
+</html>
