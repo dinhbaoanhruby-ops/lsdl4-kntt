@@ -604,7 +604,32 @@ function isImageQuestion(qItem) {
     });
 
     const total = activeQuestions.length;
-    const score10 = ((correctCount / total) * 10).toFixed(1);
+   const LETTERS = ["A", "B", "C", "D"];
+
+    activeQuestions.forEach(qObj => {
+      const firstOpt = document.getElementById(`opt-${qObj.uid}-0`);
+      const card = firstOpt ? firstOpt.parentElement : null;
+      if (!card) return;
+
+      const oldFb = card.querySelector(".ans-feedback");
+      if (oldFb) oldFb.remove();
+
+      const rightOpt = qObj.options[qObj.ans];
+      const rightLetter = LETTERS[qObj.ans] || "";
+      const rightText = (typeof rightOpt === "string")
+        ? rightOpt
+        : (rightOpt && rightOpt.text ? rightOpt.text : "");
+
+      const fb = document.createElement("div");
+      fb.className = "ans-feedback";
+      fb.style.cssText = "margin-top: 8px; font-size: 14px; font-weight: 600; color: #15803d;";
+      fb.textContent = rightText
+        ? `Đáp án đúng là: ${rightLetter}. ${rightText}`
+        : `Đáp án đúng là: ${rightLetter}`;
+
+      card.appendChild(fb);
+    });
+      const score10 = ((correctCount / total) * 10).toFixed(1);
     const box = document.getElementById("resultBox");
     box.style.display = "block";
     box.innerHTML = `
