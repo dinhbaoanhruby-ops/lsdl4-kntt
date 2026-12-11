@@ -777,7 +777,7 @@
             if (userLabel) userLabel.classList.add("opt-correct");
             if (badge) { badge.textContent = "✓"; badge.className = "badge-icon badge-correct"; }
             fb.className = "feedback ok";
-            fb.textContent = `Đúng! Đáp án: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
+            fb.textContent = `Chính xác! Đáp án: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
           } else {
             card.classList.add("wrong");
             if (userVal !== -1) {
