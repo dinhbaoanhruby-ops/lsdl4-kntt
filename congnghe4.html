@@ -571,10 +571,21 @@ function isImageQuestion(qItem) {
     }
 
     function submitQuiz() {
-      let correctCount = 0;
-     activeQuestions.forEach(qObj => {
+    let correctCount = 0;
+    let wrongCount = 0;
+    let unansweredCount = 0;
+
+    activeQuestions.forEach(qObj => {
       const chosen = userAnswers[qObj.uid];
       const isUnanswered = (chosen === undefined || chosen === null);
+
+      if (isUnanswered) {
+        unansweredCount++;
+      } else if (chosen === qObj.ans) {
+        correctCount++;
+      } else {
+        wrongCount++;
+      }
 
       qObj.options.forEach((_, idx) => {
         const el = document.getElementById(`opt-${qObj.uid}-${idx}`);
@@ -590,16 +601,21 @@ function isImageQuestion(qItem) {
           el.classList.add("correct");
         }
       });
-
-      if (!isUnanswered && chosen === qObj.ans) correctCount++;
     });
 
-      const score10 = ((correctCount / activeQuestions.length) * 10).toFixed(1);
-      const box = document.getElementById("resultBox");
-      box.style.display = "block";
-      box.textContent = `Kết quả: Đúng ${correctCount}/${activeQuestions.length} câu (Điểm: ${score10}/10).`;
-      box.scrollIntoView({ behavior: "smooth" });
-    }
+    const total = activeQuestions.length;
+    const score10 = ((correctCount / total) * 10).toFixed(1);
+    const box = document.getElementById("resultBox");
+    box.style.display = "block";
+    box.innerHTML = `
+      <div><strong>Điểm: ${score10}/10</strong> (Tổng số câu: ${total})</div>
+      <div style="margin-top: 6px;">
+        ✅ Đúng: <strong>${correctCount}</strong> câu &nbsp;|&nbsp;
+        ❌ Sai: <strong>${wrongCount}</strong> câu &nbsp;|&nbsp;
+        ⬜ Chưa làm: <strong>${unansweredCount}</strong> câu
+      </div>
+    `;
+    box.scrollIntoView({ behavior: "smooth" });    }
 
     function restartQuiz() {
       renderQuiz();
