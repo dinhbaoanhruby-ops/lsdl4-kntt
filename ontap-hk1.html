@@ -9,7 +9,11 @@
       --primary: #1d4ed8;
       --primary-light: #eff6ff;
       --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
       --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
@@ -212,6 +216,21 @@
       border-radius: 8px;
       background: #fff;
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-label.opt-correct {
+      background-color: var(--success-bg) !important;
+      border-color: var(--success-border) !important;
+      color: #14532d !important;
+      font-weight: 600;
+    }
+
+    .option-label.opt-wrong {
+      background-color: var(--danger-bg) !important;
+      border-color: var(--danger-border) !important;
+      color: #7f1d1d !important;
+      font-weight: 600;
     }
 
     .fill-group {
@@ -246,6 +265,20 @@
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+    }
+
+    input[type="text"].fill-input.inp-correct {
+      background-color: var(--success-bg) !important;
+      border-color: var(--success-border) !important;
+      color: #14532d !important;
+      font-weight: 600;
+    }
+
+    input[type="text"].fill-input.inp-wrong {
+      background-color: var(--danger-bg) !important;
+      border-color: var(--danger-border) !important;
+      color: #7f1d1d !important;
+      font-weight: 600;
     }
 
     .feedback {
@@ -371,7 +404,7 @@
       { id: "cd3_4", topic: "cd3", type: "mcq", q: "Phong cảnh quen thuộc ở làng quê thường có những điểm gì sau đây?", options: ["Cổng làng, cây đa, lũy tre", "Giếng nước, chùa, đình làng", "Cả a, b đều đúng", "Cả a, b đều sai"], ans: 2, doNotShuffleOptions: true },
       { id: "cd3_5", topic: "cd3", type: "mcq", q: "Mỗi làng đều có một ngôi đình thờ ai?", options: ["Thành hoàng", "Chùa Hương", "Chùa Keo", "Lim"], ans: 0 },
       { id: "cd3_6", topic: "cd3", type: "mcq", q: "Các lễ hội ở Đồng bằng Bắc Bộ thường được tổ chức vào mùa nào?", options: ["Mùa xuân", "Mùa hạ", "Mùa thu", "Mùa đông"], ans: 0 },
-      { id: "cd3_7", topic: "cd3", type: "mcq", q: "Thủ đô Hà Nội là trung tâm chính trị quan nghiệp của quốc gia nào?", options: ["Lào", "Việt Nam", "Campuchia", "Thái Lan"], ans: 1 },
+      { id: "cd3_7", topic: "cd3", type: "mcq", q: "Thủ đô Hà Nội là trung tâm chính trị quan trọng của quốc gia nào?", options: ["Lào", "Việt Nam", "Campuchia", "Thái Lan"], ans: 1 },
       { id: "cd3_8", topic: "cd3", type: "mcq", q: "Sông Hồng bắt nguồn từ tỉnh nào của Trung Quốc?", options: ["Vân Nam", "Hồ Bắc", "Giang Tây", "Quảng Tây"], ans: 0 },
       { id: "cd3_9", topic: "cd3", type: "mcq", q: "Sông Hồng còn được gọi là gì?", options: ["Hồng Hà", "Sông Cái", "Sông Nhị Hà", "Tất cả đều đúng"], ans: 3, doNotShuffleOptions: true },
       {
@@ -506,7 +539,7 @@
         let bodyHtml = "";
         if (item.type === "mcq") {
           bodyHtml = `<div class="options">` + item.options.map((opt, oIdx) => `
-            <label class="option-label">
+            <label class="option-label" id="lbl_${item.id}_${oIdx}">
               <input type="radio" name="${item.id}" value="${oIdx}" />
               <span><strong>${LABELS[oIdx]}.</strong> ${opt}</span>
             </label>
@@ -522,7 +555,7 @@
           const inputsHtml = item.inputs.map((inp, iIdx) => `
             <div class="fill-item">
               <span class="fill-label">Chỗ trống (${iIdx + 1}):</span>
-              <input type="text" class="fill-input" data-qid="${item.id}" data-idx="${iIdx}" placeholder="${inp.placeholder}" />
+              <input type="text" class="fill-input" id="inp_${item.id}_${iIdx}" data-qid="${item.id}" data-idx="${iIdx}" placeholder="${inp.placeholder}" />
             </div>
           `).join("");
 
@@ -534,7 +567,7 @@
           const inputsHtml = item.inputs.map((inp) => `
             <div class="fill-item">
               <span class="fill-label">Câu ${inp.id}:</span>
-              <input type="text" class="fill-input" style="max-width: 120px;" data-qid="${item.id}" data-match-id="${inp.id}" placeholder="Chọn a, b, c, d..." />
+              <input type="text" class="fill-input" id="inp_${item.id}_${inp.id}" style="max-width: 120px;" data-qid="${item.id}" data-match-id="${inp.id}" placeholder="Chọn a, b, c, d..." />
             </div>
           `).join("");
 
@@ -580,28 +613,46 @@
         const fb = document.getElementById(`fb_${item.id}`);
         card.classList.remove("correct", "wrong");
 
+        // Reset màu các label và input trước khi chấm
+        const labels = card.querySelectorAll(".option-label");
+        labels.forEach(lbl => lbl.classList.remove("opt-correct", "opt-wrong"));
+        const inputs = card.querySelectorAll(".fill-input");
+        inputs.forEach(inp => inp.classList.remove("inp-correct", "inp-wrong"));
+
         if (item.type === "mcq") {
           const checked = document.querySelector(`input[name="${item.id}"]:checked`);
           const userVal = checked ? Number(checked.value) : -1;
+          
           if (userVal === item.ans) {
             correctCount++;
             card.classList.add("correct");
+            const userLabel = document.getElementById(`lbl_${item.id}_${userVal}`);
+            if (userLabel) userLabel.classList.add("opt-correct");
             fb.className = "feedback ok";
             fb.textContent = `Đúng! Đáp án: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
           } else {
             card.classList.add("wrong");
+            if (userVal !== -1) {
+              const userLabel = document.getElementById(`lbl_${item.id}_${userVal}`);
+              if (userLabel) userLabel.classList.add("opt-wrong");
+            }
+            const correctLabel = document.getElementById(`lbl_${item.id}_${item.ans}`);
+            if (correctLabel) correctLabel.classList.add("opt-correct");
             fb.className = "feedback err";
             fb.textContent = `Chưa đúng. Đáp án đúng: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
           }
         } else if (item.type === "fill") {
           let allCorrect = true;
-          const inputs = card.querySelectorAll(`input[data-qid="${item.id}"]`);
+          const fillInputs = card.querySelectorAll(`input[data-qid="${item.id}"]`);
           
-          inputs.forEach(inp => {
+          fillInputs.forEach(inp => {
             const idx = parseInt(inp.dataset.idx);
             const val = cleanString(inp.value);
             const expectedList = item.inputs[idx].expected.map(e => cleanString(e));
-            if (!expectedList.includes(val)) {
+            if (expectedList.includes(val)) {
+              inp.classList.add("inp-correct");
+            } else {
+              inp.classList.add("inp-wrong");
               allCorrect = false;
             }
           });
@@ -618,13 +669,16 @@
           }
         } else if (item.type === "match") {
           let allCorrect = true;
-          const inputs = card.querySelectorAll(`input[data-qid="${item.id}"]`);
+          const matchInputs = card.querySelectorAll(`input[data-qid="${item.id}"]`);
 
-          inputs.forEach(inp => {
+          matchInputs.forEach(inp => {
             const matchId = inp.dataset.matchId;
             const val = cleanString(inp.value);
             const targetInp = item.inputs.find(i => i.id === matchId);
-            if (!targetInp || !targetInp.expected.map(e => cleanString(e)).includes(val)) {
+            if (targetInp && targetInp.expected.map(e => cleanString(e)).includes(val)) {
+              inp.classList.add("inp-correct");
+            } else {
+              inp.classList.add("inp-wrong");
               allCorrect = false;
             }
           });
@@ -640,7 +694,8 @@
             fb.textContent = `Chưa đúng. Đáp án đúng: ${item.ansText}`;
           }
         } else if (item.type === "essay") {
-          const userVal = cleanString(document.getElementById(`input_${item.id}`).value);
+          const essayInput = document.getElementById(`input_${item.id}`);
+          const userVal = cleanString(essayInput.value);
           let matchKeyword = false;
           item.expectedKeywords.forEach(k => {
             if (userVal.includes(cleanString(k))) {
@@ -651,10 +706,12 @@
           if (userVal.length > 5 && matchKeyword) {
             correctCount++;
             card.classList.add("correct");
+            essayInput.classList.add("inp-correct");
             fb.className = "feedback ok";
             fb.textContent = `Đúng! ${item.ansText}`;
           } else {
             card.classList.add("wrong");
+            essayInput.classList.add("inp-wrong");
             fb.className = "feedback err";
             fb.textContent = `Chưa đúng / Chưa đầy đủ. ${item.ansText}`;
           }
