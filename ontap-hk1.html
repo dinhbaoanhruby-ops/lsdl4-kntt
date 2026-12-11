@@ -14,6 +14,8 @@
       --danger: #b91c1c;
       --danger-bg: #fee2e2;
       --danger-border: #fca5a5;
+      --warning-bg: #fef08a;
+      --warning-border: #facc15;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
@@ -111,16 +113,18 @@
     }
 
     .btn-submit {
-      background: var(--success);
+      background: #2563eb;
       color: #fff;
-      border-color: var(--success);
-      padding: 10px 20px;
-      font-size: 0.95rem;
+      border-color: #1d4ed8;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
     }
 
     .btn-submit:hover {
-      background: #166534;
-      color: #fff;
+      background: #1d4ed8;
     }
 
     .btn-reset {
@@ -149,6 +153,12 @@
       border-radius: 12px;
       padding: 16px 18px;
       margin-bottom: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .question-card.unanswered {
+      background-color: var(--warning-bg) !important;
+      border-color: var(--warning-border) !important;
     }
 
     .question-card.correct {
@@ -210,13 +220,20 @@
     .option-label {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      padding: 8px 12px;
+      padding: 10px 14px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #fff;
       cursor: pointer;
       transition: all 0.15s ease;
+    }
+
+    .option-label .opt-text-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .option-label.opt-correct {
@@ -232,6 +249,14 @@
       color: #7f1d1d !important;
       font-weight: 600;
     }
+
+    .badge-icon {
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .badge-correct { color: #15803d; }
+    .badge-wrong { color: #b91c1c; }
 
     .fill-group {
       display: flex;
@@ -259,6 +284,7 @@
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-size: 0.95rem;
+      background: #fff;
     }
 
     input[type="text"].fill-input:focus {
@@ -282,14 +308,72 @@
     }
 
     .feedback {
-      margin-top: 8px;
-      font-size: 0.88rem;
+      margin-top: 10px;
+      font-size: 0.9rem;
       font-weight: 600;
       display: none;
+      padding: 6px 10px;
+      border-radius: 6px;
     }
 
-    .feedback.ok { color: var(--success); display: block; }
-    .feedback.err { color: var(--danger); display: block; }
+    .feedback.ok { background-color: var(--success-bg); color: var(--success); display: block; border-left: 4px solid var(--success); }
+    .feedback.err { background-color: var(--danger-bg); color: var(--danger); display: block; border-left: 4px solid var(--danger); }
+
+    /* Custom Modal */
+    .custom-alert {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      padding: 24px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      border: 1px solid #facc15;
+    }
+
+    .custom-alert h3 {
+      margin: 0 0 10px 0;
+      color: #b45309;
+      font-size: 1.15rem;
+    }
+
+    .custom-alert p {
+      margin: 0 0 20px 0;
+      color: #475569;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .custom-alert button {
+      background: #15803d;
+      color: white;
+      border: none;
+      padding: 8px 24px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .custom-alert button:hover {
+      background: #166534;
+    }
+
+    .alert-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 999;
+    }
   </style>
 </head>
 <body>
@@ -313,8 +397,16 @@
     <div id="quizContainer"></div>
 
     <div class="bottom-actions">
-      <button class="btn-submit" id="btnSubmit">Nộp bài & Chấm điểm</button>
+      <button class="btn-submit" id="btnSubmit">☑ NỘP BÀI & CHẤM ĐIỂM</button>
     </div>
+  </div>
+
+  <!-- Modal thông báo -->
+  <div class="alert-overlay" id="alertOverlay"></div>
+  <div class="custom-alert" id="customAlert">
+    <h3>dinhbaoanhruby-ops.github.io cho biết</h3>
+    <p id="alertMessage"></p>
+    <button id="alertBtn">OK</button>
   </div>
 
   <script>
@@ -540,8 +632,11 @@
         if (item.type === "mcq") {
           bodyHtml = `<div class="options">` + item.options.map((opt, oIdx) => `
             <label class="option-label" id="lbl_${item.id}_${oIdx}">
-              <input type="radio" name="${item.id}" value="${oIdx}" />
-              <span><strong>${LABELS[oIdx]}.</strong> ${opt}</span>
+              <span class="opt-text-box">
+                <input type="radio" name="${item.id}" value="${oIdx}" />
+                <span><strong>${LABELS[oIdx]}.</strong> ${opt}</span>
+              </span>
+              <span class="badge-icon" id="badge_${item.id}_${oIdx}"></span>
             </label>
           `).join("") + `</div>`;
         } else if (item.type === "fill") {
@@ -604,18 +699,77 @@
       return str.toLowerCase().replace(/\s+/g, " ").trim();
     }
 
+    function showAlert(msg) {
+      document.getElementById("alertMessage").textContent = msg;
+      document.getElementById("alertOverlay").style.display = "block";
+      document.getElementById("customAlert").style.display = "block";
+    }
+
+    document.getElementById("alertBtn").addEventListener("click", () => {
+      document.getElementById("alertOverlay").style.display = "none";
+      document.getElementById("customAlert").style.display = "none";
+    });
+
     document.getElementById("btnSubmit").addEventListener("click", () => {
+      let unansweredCount = 0;
+
+      // 1. Kiểm tra các câu chưa trả lời và đánh dấu màu vàng
+      activeQuestions.forEach(item => {
+        const card = document.getElementById(`card_${item.id}`);
+        card.classList.remove("unanswered", "correct", "wrong");
+
+        let answered = false;
+
+        if (item.type === "mcq") {
+          const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+          if (checked) answered = true;
+        } else if (item.type === "fill") {
+          const fillInputs = card.querySelectorAll(`input[data-qid="${item.id}"]`);
+          let allFilled = true;
+          fillInputs.forEach(inp => {
+            if (!inp.value.trim()) allFilled = false;
+          });
+          if (allFilled) answered = true;
+        } else if (item.type === "match") {
+          const matchInputs = card.querySelectorAll(`input[data-qid="${item.id}"]`);
+          let allFilled = true;
+          matchInputs.forEach(inp => {
+            if (!inp.value.trim()) allFilled = false;
+          });
+          if (allFilled) answered = true;
+        } else if (item.type === "essay") {
+          const essayVal = document.getElementById(`input_${item.id}`).value.trim();
+          if (essayVal) answered = true;
+        }
+
+        if (!answered) {
+          card.classList.add("unanswered");
+          unansweredCount++;
+        }
+      });
+
+      // Nếu còn câu chưa làm, hiển thị thông báo cảnh báo và dừng lại
+      if (unansweredCount > 0) {
+        showAlert(`Em còn ${unansweredCount} câu chưa chọn đáp án (đã tô màu vàng). Hãy hoàn thành hết rồi nộp bài nhé!`);
+        const firstUnanswered = document.querySelector(".question-card.unanswered");
+        if (firstUnanswered) {
+          firstUnanswered.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+
+      // 2. Nếu đã làm hết tất cả các câu -> tiến hành chấm điểm
       let totalQuestions = activeQuestions.length;
       let correctCount = 0;
 
       activeQuestions.forEach(item => {
         const card = document.getElementById(`card_${item.id}`);
         const fb = document.getElementById(`fb_${item.id}`);
-        card.classList.remove("correct", "wrong");
 
-        // Reset màu các label và input trước khi chấm
         const labels = card.querySelectorAll(".option-label");
         labels.forEach(lbl => lbl.classList.remove("opt-correct", "opt-wrong"));
+        const badges = card.querySelectorAll(".badge-icon");
+        badges.forEach(b => { b.textContent = ""; b.className = "badge-icon"; });
         const inputs = card.querySelectorAll(".fill-input");
         inputs.forEach(inp => inp.classList.remove("inp-correct", "inp-wrong"));
 
@@ -627,19 +781,25 @@
             correctCount++;
             card.classList.add("correct");
             const userLabel = document.getElementById(`lbl_${item.id}_${userVal}`);
+            const badge = document.getElementById(`badge_${item.id}_${userVal}`);
             if (userLabel) userLabel.classList.add("opt-correct");
+            if (badge) { badge.textContent = "✓"; badge.className = "badge-icon badge-correct"; }
             fb.className = "feedback ok";
-            fb.textContent = `Chính xác! Đáp án: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
+            fb.textContent = `Đúng! Đáp án: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
           } else {
             card.classList.add("wrong");
             if (userVal !== -1) {
               const userLabel = document.getElementById(`lbl_${item.id}_${userVal}`);
+              const badge = document.getElementById(`badge_${item.id}_${userVal}`);
               if (userLabel) userLabel.classList.add("opt-wrong");
+              if (badge) { badge.textContent = "✗"; badge.className = "badge-icon badge-wrong"; }
             }
             const correctLabel = document.getElementById(`lbl_${item.id}_${item.ans}`);
+            const correctBadge = document.getElementById(`badge_${item.id}_${item.ans}`);
             if (correctLabel) correctLabel.classList.add("opt-correct");
+            if (correctBadge) { correctBadge.textContent = "✓"; correctBadge.className = "badge-icon badge-correct"; }
             fb.className = "feedback err";
-            fb.textContent = `Đáp án đúng: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
+            fb.textContent = `Chưa đúng. Đáp án đúng: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
           }
         } else if (item.type === "fill") {
           let allCorrect = true;
