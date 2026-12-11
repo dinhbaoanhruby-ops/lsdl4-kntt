@@ -1151,7 +1151,7 @@ function renderCurrentLesson() {
     if (item.type === "mcq") {
       if (currentState.submitted && !isQuestionCorrect(lesson, item)) {
         const correctLetter = letters[item.options.findIndex(o => o.isCorrect)];
-        feedbackHtml = `<div class="feedback-tag fb-err">✘ Chưa đúng — Đáp án đúng là ${correctLetter}</div>`;
+        feedbackHtml = `<div class="feedback-tag fb-err"> Đáp án đúng là ${correctLetter}</div>`;
       }
 
       bodyHtml = `<div class="options-list">` + item.options.map((opt, optIdx) => {
