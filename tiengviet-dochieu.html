@@ -1176,7 +1176,7 @@ function renderCurrentLesson() {
     // 2. Dạng điền từ vào chỗ trống
     if (item.type === "fill") {
       if (currentState.submitted && !isQuestionCorrect(lesson, item)) {
-        feedbackHtml = `<div class="feedback-tag fb-err">✘ Chưa đúng — Đáp án đúng lần lượt là: <strong>${qData.answers.join(", ")}</strong></div>`;
+        feedbackHtml = `<div class="feedback-tag fb-err">Đáp án đúng lần lượt là: <strong>${qData.answers.join(", ")}</strong></div>`;
       }
 
       let passageHtml = qData.segments[0];
