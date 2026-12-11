@@ -969,7 +969,7 @@ function applyGradingVisuals() {
         fb.className = "feedback-msg show err";
         fb.textContent = chosen === undefined
           ? `✘ Em chưa chọn đáp án. Đáp án đúng là: ${letters[correctDisplayIdx]}. ${q.opts[q.ans]}`
-          : `✘ Chưa đúng. Đáp án đúng là: ${letters[correctDisplayIdx]}. ${q.opts[q.ans]}`;
+          : `Đáp án đúng là: ${letters[correctDisplayIdx]}. ${q.opts[q.ans]}`;
       }
     } else if (q.type === "tf") {
       const savedArr = pState.answers[q.id] || [];
