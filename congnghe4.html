@@ -572,20 +572,27 @@ function isImageQuestion(qItem) {
 
     function submitQuiz() {
       let correctCount = 0;
-      activeQuestions.forEach(qObj => {
-        const chosen = userAnswers[qObj.uid];
-        qObj.options.forEach((_, idx) => {
-          const el = document.getElementById(`opt-${qObj.uid}-${idx}`);
-          el.classList.remove("correct", "wrong");
-          if (idx === qObj.ans) {
-            el.classList.add("correct");
-          }
-          if (chosen === idx && idx !== qObj.ans) {
-            el.classList.add("wrong");
-          }
-        });
-        if (chosen === qObj.ans) correctCount++;
+     activeQuestions.forEach(qObj => {
+      const chosen = userAnswers[qObj.uid];
+      const isUnanswered = (chosen === undefined || chosen === null);
+
+      qObj.options.forEach((_, idx) => {
+        const el = document.getElementById(`opt-${qObj.uid}-${idx}`);
+        el.classList.remove("correct", "wrong", "missed");
+
+        if (isUnanswered) {
+          el.classList.add("missed");
+        } else if (chosen === qObj.ans && idx === qObj.ans) {
+          el.classList.add("correct");
+        } else if (chosen !== qObj.ans && idx === chosen) {
+          el.classList.add("wrong");
+        } else if (chosen !== qObj.ans && idx === qObj.ans) {
+          el.classList.add("correct");
+        }
       });
+
+      if (!isUnanswered && chosen === qObj.ans) correctCount++;
+    });
 
       const score10 = ((correctCount / activeQuestions.length) * 10).toFixed(1);
       const box = document.getElementById("resultBox");
