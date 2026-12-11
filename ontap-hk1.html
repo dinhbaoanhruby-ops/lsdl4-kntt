@@ -639,7 +639,7 @@
             const correctLabel = document.getElementById(`lbl_${item.id}_${item.ans}`);
             if (correctLabel) correctLabel.classList.add("opt-correct");
             fb.className = "feedback err";
-            fb.textContent = `Chưa đúng. Đáp án đúng: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
+            fb.textContent = `Đáp án đúng: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
           }
         } else if (item.type === "fill") {
           let allCorrect = true;
