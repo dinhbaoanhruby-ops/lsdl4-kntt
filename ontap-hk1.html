@@ -629,7 +629,7 @@
             const userLabel = document.getElementById(`lbl_${item.id}_${userVal}`);
             if (userLabel) userLabel.classList.add("opt-correct");
             fb.className = "feedback ok";
-            fb.textContent = `Đúng! Đáp án: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
+            fb.textContent = `Chính xác! Đáp án: ${LABELS[item.ans]}. ${item.options[item.ans]}`;
           } else {
             card.classList.add("wrong");
             if (userVal !== -1) {
