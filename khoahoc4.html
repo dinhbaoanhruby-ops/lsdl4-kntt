@@ -1088,14 +1088,15 @@ function applyGradingVisuals() {
       ? "✓ Chính xác!"
       : `✗ Chưa chính xác. Đáp án đúng là: ${matchRes.correctText}`;
   }
-      if (correctCount === q.ans.length) {
-        isQCorrect = true;
-        fb.className = "feedback-msg show ok";
-        fb.textContent = "✔ Nối chính xác tất cả các cặp!";
-      } else {
-        fb.className = "feedback-msg show err";
-        fb.textContent = `✘ Chưa chính xác. Đáp án đúng là: ${q.ans.join(", ")}`;
-      }
+      if (matchRes.isCorrect) {
+  isQCorrect = true;
+  fb.className = "feedback-msg show ok";
+  fb.textContent = "✓ Nối chính xác tất cả các cặp!";
+} else {
+  isQCorrect = false;
+  fb.className = "feedback-msg show err";
+  fb.textContent = `✗ Chưa chính xác. Đáp án đúng là: ${matchRes.correctText}`;
+}
     }
 
     card.classList.remove("graded-correct", "graded-wrong");
