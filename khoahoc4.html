@@ -1083,12 +1083,11 @@ function applyGradingVisuals() {
   });
 
   if (fb) {
-    fb.className = `feedback-msg show ${isQuestionCorrect ? "ok" : "err"}`;
-    fb.textContent = isQuestionCorrect
+    fb.className = `feedback-msg show ${isQCorrect ? "ok" : "err"}`;
+    fb.textContent = isQCorrect
       ? "✓ Chính xác!"
       : `✗ Chưa chính xác. Đáp án đúng là: ${matchRes.correctText}`;
   }
-        }
       if (correctCount === q.ans.length) {
         isQCorrect = true;
         fb.className = "feedback-msg show ok";
