@@ -892,16 +892,68 @@ function inputFill(qId, blankIdx, val) {
   updateProgress();
 }
 
+function normalizeSinglePair(rawVal) {
+  if (!rawVal) return "";
+  const cleaned = String(rawVal)
+    .toLowerCase()
+    .replace(/[^a-zđ0-9]/g, "");
+  const m = cleaned.match(/^(\d+)([a-zđ]+)$/);
+  if (!m) return cleaned;
+  return `${parseInt(m[1], 10)}${m[2]}`;
+}
+
+function toPairMap(pairList) {
+  const map = {};
+  if (!Array.isArray(pairList)) return map;
+  pairList.forEach((item) => {
+    const norm = normalizeSinglePair(item);
+    const m = norm.match(/^(\d+)([a-zđ]+)$/);
+    if (m) {
+      map[parseInt(m[1], 10)] = norm;
+    }
+  });
+  return map;
+}
+
+function gradeMatchQuestion(q, userAnswers) {
+  const expectedMap = toPairMap(q.ans);
+  const expectedKeys = Object.keys(expectedMap).sort((a, b) => Number(a) - Number(b));
+  const userList = Array.isArray(userAnswers) ? userAnswers : [];
+
+  const cellStatuses = userList.map((rawVal) => {
+    const norm = normalizeSinglePair(rawVal);
+    if (!norm) return "empty";
+    const m = norm.match(/^(\d+)([a-zđ]+)$/);
+    if (!m) return "wrong";
+    const key = parseInt(m[1], 10);
+    return expectedMap[key] && expectedMap[key] === norm ? "correct" : "wrong";
+  });
+
+  const userMap = toPairMap(userList);
+  const allMatched =
+    expectedKeys.length > 0 &&
+    expectedKeys.every((k) => userMap[k] && userMap[k] === expectedMap[k]);
+
+  const formattedCorrect = expectedKeys.map((k) => expectedMap[k]).join(", ");
+
+  return {
+    isCorrect: allMatched,
+    cellStatuses,
+    correctText: formattedCorrect
+  };
+}
+
 function inputMatch(qId, pairIdx, val) {
   const pState = ensurePartState(currentPart);
-  if (!Array.isArray(pState.answers[qId])) pState.answers[qId] = [];
+  if (!Array.isArray(pState.answers[qId])) {
+    pState.answers[qId] = [];
+  }
   pState.answers[qId][pairIdx] = val;
   pState.graded = false;
   saveState();
 
   const inp = document.getElementById(`match_${qId}_${pairIdx}`);
   if (inp) inp.classList.remove("input-correct", "input-wrong");
-
   clearCardGrade(qId);
   updateProgress();
 }
