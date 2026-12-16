@@ -1070,13 +1070,13 @@ function applyGradingVisuals() {
       }
     } else if (q.type === "match") {
   const matchRes = gradeMatchQuestion(q, pState.answers[q.id]);
-  isQCorrect = matchRes.isCorrect;
+  isQCorrect = Boolean(matchRes && matchRes.isCorrect);
 
   q.ans.forEach((_, idx) => {
     const inp = document.getElementById(`match_${q.id}_${idx}`);
     if (inp) {
       inp.classList.remove("input-correct", "input-wrong");
-      const st = matchRes.cellStatuses[idx];
+      const st = matchRes && matchRes.cellStatuses ? matchRes.cellStatuses[idx] : null;
       if (st === "correct") inp.classList.add("input-correct");
       else if (st === "wrong") inp.classList.add("input-wrong");
     }
@@ -1086,23 +1086,13 @@ function applyGradingVisuals() {
     fb.className = `feedback-msg show ${isQCorrect ? "ok" : "err"}`;
     fb.textContent = isQCorrect
       ? "✓ Chính xác!"
-      : `✗ Chưa chính xác. Đáp án đúng là: ${matchRes.correctText}`;
+      : `✗ Chưa chính xác. Đáp án đúng là: ${matchRes && matchRes.correctText ? matchRes.correctText : q.ans.join(", ")}`;
   }
-      if (matchRes.isCorrect) {
-  isQCorrect = true;
-  fb.className = "feedback-msg show ok";
-  fb.textContent = "✓ Nối chính xác tất cả các cặp!";
-} else {
-  isQCorrect = false;
-  fb.className = "feedback-msg show err";
-  fb.textContent = `✗ Chưa chính xác. Đáp án đúng là: ${matchRes.correctText}`;
 }
-    }
 
-    card.classList.remove("graded-correct", "graded-wrong");
-    card.classList.add(isQCorrect ? "graded-correct" : "graded-wrong");
-    if (isQCorrect) correctQuestions++;
-  });
+card.classList.remove("graded-correct", "graded-wrong");
+card.classList.add(isQCorrect ? "graded-correct" : "graded-wrong");
+if (isQCorrect) correctQuestions++;  });
 
   const total = list.length;
   const score10 = ((correctQuestions / total) * 10).toFixed(1);
