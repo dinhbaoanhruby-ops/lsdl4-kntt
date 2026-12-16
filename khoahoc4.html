@@ -1069,25 +1069,25 @@ function applyGradingVisuals() {
         fb.textContent = `✘ Chưa đúng. Thứ tự từ cần điền là: ${q.ans.join(" → ")}`;
       }
     } else if (q.type === "match") {
-      const savedArr = pState.answers[q.id] || [];
-      // Chấp nhận học sinh gõ đúng theo thứ tự 1..., 2..., 3... hoặc gõ đủ bộ cặp bất kể thứ tự ô
-      const expectedNormalized = q.ans.map(normalizeMatchPair);
-      const userNormalized = q.ans.map((_, idx) => normalizeMatchPair(savedArr[idx]));
+  const matchRes = gradeMatchQuestion(q, pState.answers[q.id]);
+  isQuestionCorrect = matchRes.isCorrect;
 
-      // Kiểm tra từng ô theo thứ tự 1, 2, 3, 4 hoặc khớp trong tập đáp án không trùng lặp
-      const usedSet = new Set();
-      let correctCount = 0;
+  q.ans.forEach((_, idx) => {
+    const inp = document.getElementById(`match_${q.id}_${idx}`);
+    if (inp) {
+      inp.classList.remove("input-correct", "input-wrong");
+      const st = matchRes.cellStatuses[idx];
+      if (st === "correct") inp.classList.add("input-correct");
+      else if (st === "wrong") inp.classList.add("input-wrong");
+    }
+  });
 
-      q.ans.forEach((_, idx) => {
-        const inp = document.getElementById(`match_${q.id}_${idx}`);
-        inp.classList.remove("input-correct", "input-wrong");
-        const val = userNormalized[idx];
-        if (val && expectedNormalized.includes(val) && !usedSet.has(val)) {
-          usedSet.add(val);
-          inp.classList.add("input-correct");
-          correctCount++;
-        } else {
-          inp.classList.add("input-wrong");
+  if (fb) {
+    fb.className = `feedback-msg show ${isQuestionCorrect ? "ok" : "err"}`;
+    fb.textContent = isQuestionCorrect
+      ? "✓ Chính xác!"
+      : `✗ Chưa chính xác. Đáp án đúng là: ${matchRes.correctText}`;
+  }
         }
       });
 
