@@ -1070,7 +1070,7 @@ function applyGradingVisuals() {
       }
     } else if (q.type === "match") {
   const matchRes = gradeMatchQuestion(q, pState.answers[q.id]);
-  isQuestionCorrect = matchRes.isCorrect;
+  isQCorrect = matchRes.isCorrect;
 
   q.ans.forEach((_, idx) => {
     const inp = document.getElementById(`match_${q.id}_${idx}`);
@@ -1089,7 +1089,6 @@ function applyGradingVisuals() {
       : `✗ Chưa chính xác. Đáp án đúng là: ${matchRes.correctText}`;
   }
         }
-      });
 
       if (correctCount === q.ans.length) {
         isQCorrect = true;
