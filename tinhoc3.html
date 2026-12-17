@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Tin Học Lớp 3</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font Inter & Nunito for friendly primary school look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(14, 165, 233, 0.15);
+        }
+        .question-card {
+            transition: all 0.25s ease;
+            scroll-margin-top: 140px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md shadow-md border-b-2 border-sky-200">
+        <div class="max-w-4xl mx-auto px-4 py-3 sm:py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-xl shadow-sm flex-shrink-0">
+                        💻
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-2xl font-extrabold text-sky-700 leading-tight tracking-tight">
+                            ÔN TẬP TIN HỌC LỚP 3
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-500 font-semibold">
+                            90 câu trắc nghiệm • Đảo câu hỏi & đáp án tự động
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Live Progress Pill -->
+                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+                    <span id="header-progress" class="px-3 py-1.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200">
+                        Đã làm: 0/90
+                    </span>
+                    <span id="header-correct" class="hidden px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        Đúng: 0
+                    </span>
+                    <span id="header-wrong" class="hidden px-3 py-1.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">
+                        Sai: 0
+                    </span>
+                    <span id="header-unanswered" class="hidden px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                        Chưa làm: 0
+                    </span>
+                </div>
+            </div>
+
+            <!-- Thin Progress Bar -->
+            <div class="w-full h-2 bg-slate-100 rounded-full mt-3 overflow-hidden">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-blue-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 mt-5">
+
+        <!-- Top Control Bar: Reset & Filter -->
+        <section class="bg-white rounded-2xl shadow-sm border border-sky-100 p-4 mb-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            <!-- Reset Button -->
+            <button id="btn-reset-top" onclick="openResetModal()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border-2 border-amber-300 font-extrabold text-sm transition cursor-pointer shadow-sm">
+                <span>🔄</span> Làm lại (Đảo đề mới)
+            </button>
+
+            <!-- Part Filters -->
+            <div class="flex flex-wrap items-center gap-2" id="filter-container">
+                <button data-filter="all" onclick="setFilter('all')" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer bg-sky-600 text-white border-sky-600">
+                    Tất cả (90)
+                </button>
+                <button data-filter="1" onclick="setFilter('1')" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:border-sky-300">
+                    Phần I: Nhận biết
+                </button>
+                <button data-filter="2" onclick="setFilter('2')" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:border-sky-300">
+                    Phần II: Thông hiểu
+                </button>
+                <button data-filter="3" onclick="setFilter('3')" class="filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:border-sky-300">
+                    Phần III: Vận dụng
+                </button>
+            </div>
+        </section>
+
+        <!-- Auto-save Notice -->
+        <div id="save-toast" class="text-center text-xs font-bold text-slate-500 mb-4 flex items-center justify-center gap-1.5">
+            <span>💾</span> Bài làm được tự động lưu trên máy. Em có thể tắt đi và mở lại làm tiếp bất cứ lúc nào!
+        </div>
+
+        <!-- Result Summary Card (Hidden until submitted) -->
+        <section id="result-banner" class="hidden mb-6 bg-white rounded-3xl shadow-md border-2 border-sky-200 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-center sm:text-left">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-sky-800">🎉 Kết quả bài làm của em</h2>
+                    <p id="result-message" class="text-sm sm:text-base text-slate-600 font-semibold mt-1"></p>
+                </div>
+                <div class="flex flex-col items-center justify-center bg-gradient-to-br from-sky-500 to-blue-600 text-white rounded-2xl px-6 py-3 shadow-md min-w-[130px]">
+                    <span class="text-xs font-bold uppercase tracking-wider opacity-90">Điểm số</span>
+                    <span id="result-score" class="text-3xl sm:text-4xl font-extrabold leading-none mt-1">0/10</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-3 mt-5 text-center">
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+                    <div class="text-2xl font-extrabold text-emerald-600" id="stat-correct">0</div>
+                    <div class="text-xs sm:text-sm font-bold text-emerald-800">✓ Làm đúng</div>
+                </div>
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3">
+                    <div class="text-2xl font-extrabold text-rose-600" id="stat-wrong">0</div>
+                    <div class="text-xs sm:text-sm font-bold text-rose-800">✗ Làm sai</div>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                    <div class="text-2xl font-extrabold text-amber-600" id="stat-unanswered">0</div>
+                    <div class="text-xs sm:text-sm font-bold text-amber-800">Chưa làm</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Questions Container -->
+        <div id="questions-list" class="space-y-4">
+            <!-- Questions will be rendered here by JavaScript -->
+        </div>
+
+        <!-- Bottom Submit Section -->
+        <section class="mt-8 bg-white rounded-3xl shadow-md border-2 border-sky-200 p-6 text-center">
+            <div id="submit-status-text" class="text-sm sm:text-base font-bold text-slate-600 mb-4">
+                Hãy kiểm tra kỹ các câu hỏi trước khi nộp bài nhé!
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="btn-submit" onclick="handleSubmitClick()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-200 transition transform hover:-translate-y-0.5 cursor-pointer">
+                    📝 Nộp bài & Chấm điểm
+                </button>
+                <button id="btn-scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm sm:text-base transition cursor-pointer">
+                    ⬆️ Lên đầu trang
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal: Unanswered Questions Warning -->
+    <div id="unanswered-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 border-2 border-amber-300 animate-fade-in">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold flex-shrink-0">
+                    ⚠️
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-800">Em vẫn còn câu chưa làm!</h3>
+            </div>
+            <p class="text-sm text-slate-600 font-semibold mb-3">
+                Còn <span id="modal-unanswered-count" class="text-amber-600 font-extrabold text-base">0</span> câu hỏi em chưa chọn đáp án:
+            </p>
+            <div id="modal-unanswered-list" class="max-h-36 overflow-y-auto bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs sm:text-sm font-bold text-amber-900 mb-5 flex flex-wrap gap-1.5">
+                <!-- Badges of unanswered question numbers -->
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="scrollToFirstUnanswered()" class="flex-1 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm transition cursor-pointer">
+                    🔍 Đi tới câu chưa làm
+                </button>
+                <button onclick="confirmForceSubmit()" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
+                    Vẫn nộp bài
+                </button>
+            </div>
+            <button onclick="closeModal('unanswered-modal')" class="w-full mt-2.5 py-1.5 text-xs font-bold text-slate-400 hover:text-slate-600 cursor-pointer">
+                Đóng thông báo
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom Modal: Confirm Reset -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 border-2 border-sky-200">
+            <div class="text-center">
+                <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-3">
+                    🔄
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-800 mb-2">Làm lại từ đầu?</h3>
+                <p class="text-sm text-slate-600 font-semibold mb-5">
+                    Toàn bộ câu trả lời hiện tại sẽ được xóa và hệ thống sẽ đảo lại thứ tự câu hỏi cũng như đáp án mới.
+                </p>
+                <div class="flex gap-3">
+                    <button onclick="closeModal('reset-modal')" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
+                        Hủy
+                    </button>
+                    <button onclick="confirmReset()" class="flex-1 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm transition cursor-pointer">
+                        Đồng ý
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Dữ liệu đầy đủ 90 câu hỏi trắc nghiệm môn Tin học lớp 3
+         * part: 1 (Nhận biết), 2 (Thông hiểu), 3 (Vận dụng)
+         * options: mảng 4 nội dung đáp án theo thứ tự gốc [A, B, C, D]
+         * answer: chỉ số đáp án đúng gốc (0=A, 1=B, 2=C, 3=D)
+         */
+        const ORIGINAL_QUESTIONS = [
+            // ================= PHẦN I: MỨC 1 - NHẬN BIẾT (1-30) =================
+            { id: 1, part: 1, q: "Có mấy dạng thông tin thường gặp trong cuộc sống hằng ngày?", options: ["2 dạng", "3 dạng", "4 dạng", "5 dạng"], answer: 1 },
+            { id: 2, part: 1, q: "Ba dạng thông tin thường gặp là gì?", options: ["Chữ, âm thanh, hình ảnh", "Chữ, số, hình vẽ", "Âm thanh, mùi vị, hình ảnh", "Văn bản, bảng biểu, video"], answer: 0 },
+            { id: 3, part: 1, q: "Tiếng trống trường báo hiệu giờ ra chơi thuộc dạng thông tin nào?", options: ["Dạng chữ", "Dạng hình ảnh", "Dạng âm thanh", "Dạng chữ và hình ảnh"], answer: 2 },
+            { id: 4, part: 1, q: "Tấm biển khẩu hiệu \"Muốn biết thì hỏi, muốn giỏi thì học\" ở hành lang lớp học là thông tin thuộc dạng nào?", options: ["Dạng âm thanh", "Dạng hình ảnh", "Dạng chữ", "Dạng kí hiệu"], answer: 2 },
+            { id: 5, part: 1, q: "Bộ phận nào của con người làm nhiệm vụ xử lí thông tin và đưa ra quyết định?", options: ["Đôi mắt", "Đôi tai", "Chân tay", "Bộ não"], answer: 3 },
+            { id: 6, part: 1, q: "Quá trình xử lí thông tin của con người diễn ra theo thứ tự nào sau đây?", options: ["Quyết định → Xử lí thông tin → Thu nhận thông tin", "Thu nhận thông tin → Xử lí thông tin → Quyết định", "Xử lí thông tin → Thu nhận thông tin → Quyết định", "Thu nhận thông tin → Quyết định → Xử lí thông tin"], answer: 1 },
+            { id: 7, part: 1, q: "Máy tính để bàn có mấy bộ phận cơ bản?", options: ["2 bộ phận", "3 bộ phận", "4 bộ phận", "5 bộ phận"], answer: 2 },
+            { id: 8, part: 1, q: "Các bộ phận cơ bản của máy tính để bàn gồm:", options: ["Màn hình, thân máy, bàn phím, chuột", "Màn hình, máy in, bàn phím, loa", "Thân máy, loa, bàn phím, tai nghe", "Màn hình, bàn phím, chuột, máy chiếu"], answer: 0 },
+            { id: 9, part: 1, q: "Bộ phận nào được coi là quan trọng nhất, giống như \"bộ não\" điều khiển mọi hoạt động của máy tính?", options: ["Màn hình", "Bàn phím", "Thân máy", "Chuột máy tính"], answer: 2 },
+            { id: 10, part: 1, q: "Bộ phận nào của máy tính để bàn có dạng giống chiếc ti vi, dùng để hiển thị kết quả làm việc?", options: ["Thân máy", "Màn hình", "Bàn phím", "Loa"], answer: 1 },
+            { id: 11, part: 1, q: "Bộ phận nào giúp em gửi tín hiệu vào máy tính thông qua việc gõ các phím?", options: ["Chuột máy tính", "Màn hình", "Bàn phím", "Loa"], answer: 2 },
+            { id: 12, part: 1, q: "Thiết bị nào thường được gắn kèm thêm với máy tính để bàn để phát âm thanh?", options: ["Máy quét", "Loa", "Bàn phím", "Thân máy"], answer: 1 },
+            { id: 13, part: 1, q: "Trên điện thoại thông minh và máy tính bảng, bộ phận nào thực hiện đồng thời chức năng của chuột và bàn phím?", options: ["Nút nguồn", "Loa ngoài", "Màn hình cảm ứng", "Thân máy"], answer: 2 },
+            { id: 14, part: 1, q: "Việc làm nào sau đây nên làm để đảm bảo an toàn về điện khi sử dụng máy tính?", options: ["Tự ý cắm hoặc rút phích cắm điện của máy tính", "Dùng khăn ướt để lau bàn phím và màn hình", "Thông báo cho người lớn khi phát hiện dây điện, ổ cắm lỏng hoặc hở", "Vừa sạc pin vừa sử dụng điện thoại thông minh"], answer: 2 },
+            { id: 15, part: 1, q: "Công cụ nào phù hợp để vệ sinh bụi bẩn trên bàn phím máy tính?", options: ["Bình xịt nước", "Khăn ướt", "Chổi phủi bụi mềm", "Bàn chải sắt"], answer: 2 },
+            { id: 16, part: 1, q: "Khoảng cách an toàn từ mắt người dùng đến màn hình máy tính là bao nhiêu?", options: ["10 – 20 cm", "20 – 30 cm", "50 – 80 cm", "Trên 150 cm"], answer: 2 },
+            { id: 17, part: 1, q: "Khi ngồi làm việc với máy tính, tư thế lưng và vai như thế nào là đúng?", options: ["Ngồi khom lưng, cúi sát màn hình", "Ngồi thẳng lưng, vai thả lỏng", "Ngồi ngả người ra sau, chân gác lên bàn", "Nằm sấp trên giường để dùng máy tính"], answer: 1 },
+            { id: 18, part: 1, q: "Sau khoảng bao nhiêu phút sử dụng máy tính, em nên dừng lại nghỉ ngơi và thư giãn mắt?", options: ["5 phút", "30 phút", "120 phút", "180 phút"], answer: 1 },
+            { id: 19, part: 1, q: "Chuột máy tính thông thường có các bộ phận cơ bản nào?", options: ["Nút trái, nút phải, nút cuộn", "Nút nguồn, nút trái, nút phải", "Nút trên, nút dưới, nút giữa", "Nút trái, nút phải, đèn báo"], answer: 0 },
+            { id: 20, part: 1, q: "Khi cầm chuột đúng cách bằng tay phải, ngón trỏ đặt lên vị trí nào của chuột?", options: ["Nút phải chuột", "Nút cuộn", "Nút trái chuột", "Bên thân chuột"], answer: 2 },
+            { id: 21, part: 1, q: "Thao tác \"Dùng ngón trỏ nhấn nút trái chuột nhanh hai lần liên tiếp\" được gọi là gì?", options: ["Nháy chuột", "Nháy nút phải chuột", "Nháy đúp chuột", "Kéo thả chuột"], answer: 2 },
+            { id: 22, part: 1, q: "Khu vực chính của bàn phím máy tính gồm có mấy hàng phím?", options: ["3 hàng phím", "4 hàng phím", "5 hàng phím", "6 hàng phím"], answer: 2 },
+            { id: 23, part: 1, q: "Tên gọi đúng của 5 hàng phím trong khu vực chính của bàn phím (từ trên xuống dưới) là gì?", options: ["Hàng phím số, hàng phím trên, hàng phím cơ sở, hàng phím dưới, hàng phím chứa phím dấu cách", "Hàng phím chức năng, hàng phím số, hàng phím chữ, hàng phím dưới, hàng phím cách", "Hàng phím trên, hàng phím số, hàng phím giữa, hàng phím dưới, hàng phím cuối", "Hàng phím số, hàng phím cơ sở, hàng phím trên, hàng phím dưới, hàng phím chứa phím dấu cách"], answer: 0 },
+            { id: 24, part: 1, q: "Hai phím có gờ dùng làm mốc đặt hai ngón tay trỏ trên hàng phím cơ sở là phím nào?", options: ["G và H", "D và K", "F và J", "A và L"], answer: 2 },
+            { id: 25, part: 1, q: "Khi gõ xong một phím bất kì, các ngón tay phải đưa về vị trí xuất phát ở hàng phím nào?", options: ["Hàng phím số", "Hàng phím trên", "Hàng phím cơ sở", "Hàng phím dưới"], answer: 2 },
+            { id: 26, part: 1, q: "Trong phần mềm luyện gõ bàn phím Kiran's Typing Tutor, mục nào dùng để luyện tập gõ với các hàng phím?", options: ["Typing Games", "Typing Practice", "Typing Tests", "Numeric Keyboard"], answer: 1 },
+            { id: 27, part: 1, q: "Khi truy cập Internet, em có thể xem được những nội dung nào sau đây?", options: ["Tin tức thời sự, dự báo thời tiết", "Phim hoạt hình thiếu nhi, chương trình ca nhạc", "Video hướng dẫn học tập, giới thiệu danh lam thắng cảnh", "Cả A, B và C đều đúng"], answer: 3 },
+            { id: 28, part: 1, q: "Sắp xếp đồ vật, dữ liệu một cách hợp lí giúp chúng ta điều gì?", options: ["Quản lí đồ vật dễ dàng và tìm kiếm nhanh hơn", "Làm cho góc học tập chật chội hơn", "Khiến người khác không thể tìm thấy đồ vật", "Tốn nhiều thời gian phân loại hơn khi cần dùng"], answer: 0 },
+            { id: 29, part: 1, q: "Sắp xếp là việc phân loại đồ vật, dữ liệu vào các nhóm sao cho các đối tượng trong cùng một nhóm có đặc điểm gì?", options: ["Hoàn toàn khác nhau về hình dáng", "Có một số đặc điểm chung", "Có màu sắc sặc sỡ nhất", "Có kích thước bằng nhau"], answer: 1 },
+            { id: 30, part: 1, q: "Trên máy tính, người ta thường dùng biểu diễn nào để mô tả cách sắp xếp, tổ chức thông tin giúp dễ hình dung và tìm kiếm?", options: ["Sơ đồ hình tròn", "Sơ đồ hình cây", "Biểu đồ cột", "Đường thẳng"], answer: 1 },
+
+            // ================= PHẦN II: MỨC 2 - THÔNG HIỂU (31-60) =================
+            { id: 31, part: 2, q: "Trong tình huống: \"Theo thời khóa biểu, hôm nay có tiết Giáo dục thể chất nên Minh mang giày thể thao đi học\", đâu là thông tin và đâu là quyết định?", options: ["Thông tin: Minh mang giày thể thao; Quyết định: Hôm nay có tiết Giáo dục thể chất", "Thông tin: Hôm nay có tiết Giáo dục thể chất; Quyết định: Minh mang giày thể thao đi học", "Thông tin: Thời khóa biểu; Quyết định: Minh đi học", "Thông tin: Tập đội hình đội ngũ; Quyết định: Xem thời khóa biểu"], answer: 1 },
+            { id: 32, part: 2, q: "Bảng phân loại rác gồm 3 thùng: màu xanh ghi chữ \"RÁC HỮU CƠ\" kèm hình xương cá, màu vàng ghi chữ \"GIẤY LOẠI\" kèm hình tờ giấy, màu đỏ ghi chữ \"RÁC KHÁC\" kèm hình chai nhựa. Thông tin trên các thùng rác thuộc dạng nào?", options: ["Chỉ có dạng chữ", "Chỉ có dạng hình ảnh", "Dạng chữ và dạng hình ảnh", "Dạng chữ và dạng âm thanh"], answer: 2 },
+            { id: 33, part: 2, q: "Khi em bấm nút tăng tốc độ gió (số 2) trên điều khiển từ xa của chiếc quạt điện, quá trình xử lí thông tin của quạt diễn ra như thế nào?", options: ["Quạt nhận thông tin là lệnh tăng tốc độ gió → xử lí → cánh quạt quay nhanh hơn", "Cánh quạt quay nhanh hơn → quạt nhận thông tin → điều khiển phát tín hiệu", "Quạt tự động tắt nguồn để tiết kiệm điện", "Quạt nhận thông tin dạng chữ từ người dùng và phát ra âm thanh"], answer: 0 },
+            { id: 34, part: 2, q: "Khi nồi cơm điện đang đun sôi nước, đến lúc nước cạn, nhiệt độ trong nồi tăng cao làm bộ phận điều khiển tự động chuyển sang chế độ giữ ấm. Thông tin nồi cơm điện đã tiếp nhận để quyết định chuyển chế độ là gì?", options: ["Lượng gạo bên trong nồi", "Nhiệt độ cao của nồi khi nước đã cạn", "Thời gian người dùng cắm điện", "Âm thanh tiếng nước sôi"], answer: 1 },
+            { id: 35, part: 2, q: "Điểm giống nhau cơ bản giữa máy tính xách tay và máy tính để bàn là gì?", options: ["Đều có màn hình rời và chuột dây rời", "Đều có đầy đủ các bộ phận cơ bản: thân máy, màn hình, bàn phím, chuột", "Đều chỉ có một nút công tắc chung cho thân máy và màn hình", "Đều sử dụng màn hình cảm ứng thay cho bàn phím vật lí"], answer: 1 },
+            { id: 36, part: 2, q: "Hai đặc điểm nào giúp em phân biệt máy tính xách tay với máy tính để bàn?", options: ["Máy tính xách tay nhỏ gọn, bàn phím và vùng cảm ứng chuột gắn liền với thân máy", "Máy tính xách tay không có thân máy và không cần dùng điện", "Máy tính xách tay không có bàn phím, chỉ dùng giọng nói để nhập chữ", "Máy tính xách tay có màn hình tách rời khỏi bàn phím"], answer: 0 },
+            { id: 37, part: 2, q: "Vì sao chúng ta không nên tự ý cắm hoặc rút các dây kết nối nguồn điện của máy tính?", options: ["Vì sẽ làm bẩn tay và bàn học", "Vì máy tính là thiết bị điện, thao tác sai có thể gây hỏng máy và nguy hiểm đến tính mạng", "Vì dây điện rất nặng, học sinh không nhấc lên được", "Vì làm như vậy máy tính sẽ chạy nhanh hơn"], answer: 1 },
+            { id: 38, part: 2, q: "Ngồi học sai tư thế (khom lưng, mắt ghé sát màn hình) trong thời gian dài khi sử dụng máy tính sẽ dẫn đến tác hại nào?", options: ["Gây đau tai và mỏi chân", "Gây cong vẹo cột sống và các bệnh về mắt như cận thị", "Làm bàn phím và chuột máy tính nhanh hỏng", "Làm giảm tốc độ kết nối Internet của máy tính"], answer: 1 },
+            { id: 39, part: 2, q: "Tại sao nên đặt máy tính ở vị trí sao cho ánh sáng đèn hoặc ánh sáng mặt trời không chiếu trực tiếp vào màn hình hoặc mắt?", options: ["Để tiết kiệm điện năng cho phòng học", "Để tránh làm chói mắt, mỏi mắt và giúp nhìn rõ nội dung trên màn hình", "Để thân máy tính không bị nóng lên", "Để bàn phím không bị phai màu chữ"], answer: 1 },
+            { id: 40, part: 2, q: "Thao tác nào sau đây được dùng để di chuyển một biểu tượng từ vị trí này sang vị trí khác trên màn hình nền?", options: ["Nháy chuột vào biểu tượng", "Nháy đúp chuột vào biểu tượng", "Kéo thả chuột với biểu tượng đó", "Nháy nút phải chuột vào biểu tượng"], answer: 2 },
+            { id: 41, part: 2, q: "Sự khác nhau giữa thao tác nháy chuột và nháy nút phải chuột vào một biểu tượng trên màn hình nền là gì?", options: ["Nháy chuột dùng ngón trỏ nhấn nút trái để chọn biểu tượng; nháy nút phải chuột dùng ngón giữa nhấn nút phải để mở bảng chọn", "Nháy chuột dùng để mở phần mềm; nháy nút phải chuột dùng để tắt máy tính", "Nháy chuột dùng ngón giữa; nháy nút phải chuột dùng ngón út", "Hai thao tác này cho kết quả hoàn toàn giống nhau"], answer: 0 },
+            { id: 42, part: 2, q: "Trình tự các bước đúng để tắt máy tính để bàn an toàn là gì?", options: ["Rút phích cắm điện → Nhấn nút công tắc trên màn hình", "Đóng các phần mềm đang mở → Chọn Start → Power → Shut down → Tắt công tắc màn hình", "Nhấn giữ nút công tắc trên thân máy → Đóng các phần mềm đang mở", "Chọn Start → Restart → Rút dây nguồn"], answer: 1 },
+            { id: 43, part: 2, q: "Vì sao không nên tắt máy tính bằng cách rút phích cắm điện đột ngột khi máy đang hoạt động?", options: ["Vì sẽ làm mất các dữ liệu đang làm việc và dễ gây hư hỏng phần cứng, phần mềm của máy", "Vì lần sau bật máy lên màn hình sẽ bị đổi màu", "Vì chuột máy tính sẽ không di chuyển được nữa", "Vì máy tính sẽ phát ra tiếng còi báo động"], answer: 0 },
+            { id: 44, part: 2, q: "Trên bàn phím máy tính, tại sao hai phím F và J lại có gờ nổi nhỏ ở mặt phím?", options: ["Để trang trí cho bàn phím đẹp hơn", "Để người gõ dễ dàng xác định đúng vị trí đặt hai ngón trỏ trên hàng phím cơ sở mà không cần nhìn bàn phím", "Để phân biệt phím chữ cái với phím số", "Để báo hiệu đó là hai phím tắt dùng để khóa bàn phím"], answer: 1 },
+            { id: 45, part: 2, q: "Trong phần mềm Kiran's Typing Tutor, nếu muốn chọn luyện gõ riêng các phím ở hàng phím cơ sở, em chọn mục nào trong danh sách Course?", options: ["UpperKeys-Qwerty", "LowerKeys-Qwerty", "HomeKeys-Qwerty", "NumericKeys-Qwerty"], answer: 2 },
+            { id: 46, part: 2, q: "Trong bảng kết quả luyện tập của phần mềm Kiran's Typing Tutor, thông số Accuracy cho biết điều gì?", options: ["Thời gian đã luyện tập", "Số từ gõ được trong một phút", "Độ chính xác khi gõ phím (tính theo tỉ lệ phần trăm)", "Số thứ tự của bài luyện tập"], answer: 2 },
+            { id: 47, part: 2, q: "Phát biểu nào sau đây là sai khi nói về thông tin trên Internet?", options: ["Internet là kho thông tin khổng lồ và được cập nhật thường xuyên", "Thông tin trên Internet rất đa dạng và phong phú", "Mọi thông tin trên Internet đều luôn chính xác tuyệt đối và phù hợp với học sinh lớp 3", "Có những thông tin không có sẵn trong máy tính nhưng có thể tìm thấy trên Internet"], answer: 2 },
+            { id: 48, part: 2, q: "Tại sao học sinh tiểu học cần có sự cho phép và hướng dẫn của thầy cô hoặc bố mẹ khi sử dụng Internet?", options: ["Vì học sinh chưa biết cách bật máy tính", "Vì trên Internet có nhiều thông tin khó hiểu, chưa chính xác hoặc có nội dung xấu, đe dọa không phù hợp với lứa tuổi", "Vì Internet chỉ hoạt động khi có người lớn ngồi bên cạnh", "Vì máy tính sẽ tự động khóa nếu trẻ em tự truy cập"], answer: 1 },
+            { id: 49, part: 2, q: "Trong các nhóm đồ vật sau, đồ vật nào bị xếp sai nhóm? (Nhóm phương tiện giao thông: Xe buýt, Xe ô tô con, Vợt cầu lông, Xe ô tô tải.)", options: ["Xe buýt", "Xe ô tô con", "Vợt cầu lông", "Xe ô tô tải"], answer: 2 },
+            { id: 50, part: 2, q: "Cho các con vật: Cá mập, Tôm, Mèo, Ngựa, Chó, Cá hề, Voi, Sư tử. Nếu phân loại thành 2 nhóm theo môi trường sống (dưới nước và trên cạn), nhóm các con vật sống trên cạn gồm những con nào?", options: ["Cá mập, Tôm, Cá hề", "Mèo, Ngựa, Chó, Voi, Sư tử", "Mèo, Chó, Cá hề, Voi", "Tôm, Ngựa, Sư tử, Cá mập"], answer: 1 },
+            { id: 51, part: 2, q: "Cho các loại rau củ quả: Nhãn, Dưa hấu, Su hào, Cà rốt, Mồng tơi, Mít, Nho, Khoai tây, Bắp cải, Cà tím. Nếu xếp vào nhóm Củ, những loại nào sau đây là đúng?", options: ["Su hào, Cà rốt, Khoai tây", "Mồng tơi, Bắp cải, Su hào", "Dưa hấu, Mít, Cà tím", "Nhãn, Nho, Khoai tây"], answer: 0 },
+            { id: 52, part: 2, q: "Khi sắp xếp sách lên giá sách có 3 ngăn: Truyện, thơ; Sách giáo khoa; Vở viết. Cuốn \"Dế Mèn phiêu lưu kí\" và cuốn \"Toán 3\" lần lượt được xếp vào ngăn nào?", options: ["Cả hai cùng xếp vào ngăn Sách giáo khoa", "\"Dế Mèn phiêu lưu kí\" xếp vào ngăn Truyện, thơ; \"Toán 3\" xếp vào ngăn Sách giáo khoa", "\"Dế Mèn phiêu lưu kí\" xếp vào ngăn Vở viết; \"Toán 3\" xếp vào ngăn Truyện, thơ", "Cả hai cùng xếp vào ngăn Vở viết"], answer: 1 },
+            { id: 53, part: 2, q: "Phát biểu nào sau đây sai khi nói về tệp và thư mục trong máy tính?", options: ["Một ổ đĩa có thể chứa nhiều thư mục", "Một thư mục có thể chứa nhiều tệp và thư mục con khác nhau", "Trong cùng một thư mục mẹ có thể tạo hai thư mục con trùng tên nhau hoàn toàn", "Có thể có hai tệp trùng tên nhau nếu chúng nằm ở hai thư mục khác nhau"], answer: 2 },
+            { id: 54, part: 2, q: "Ví dụ về \"Cây sở thích\" gồm các cành: Học tập, Giải trí, Làm việc nhà, Thể thao; trên cành Thể thao có gắn chiếc lá ghi chữ Đá bóng. Trong sơ đồ hình cây này, \"Cây sở thích\" đóng vai trò giống như thành phần nào trong máy tính?", options: ["Một tệp tin văn bản", "Thư mục gốc (hoặc ổ đĩa) chứa các thư mục con bên trong", "Một phím chức năng trên bàn phím", "Con trỏ chuột trên màn hình"], answer: 1 },
+            { id: 55, part: 2, q: "Dựa vào dự báo thời tiết trên Internet ngày Thứ Hai: \"Nhiệt độ 22° – 26°, có mây, có mưa rào và dông\". Lớp bạn An nên đưa ra quyết định nào cho buổi lễ Kết nạp Đội viên vào ngày Thứ Hai?", options: ["Tổ chức ngoài sân trường để có không gian rộng rãi", "Tổ chức ở trong lớp học để tránh mưa rào và dông", "Hủy bỏ buổi lễ và không bao giờ tổ chức nữa", "Tổ chức ở sân vận động ngoài trời"], answer: 1 },
+            { id: 56, part: 2, q: "Quan sát 3 bạn ngồi học với máy tính: Bạn A ngồi cúi gập người, mắt cách màn hình 15 cm; Bạn B ngồi ngả ra sau ghế, hai chân co lên không chạm đất, tay với cao lên bàn phím; Bạn C ngồi thẳng lưng, vai thả lỏng, mắt ngang tầm và cách màn hình 60 cm, hai chân chạm sàn. Bạn nào có tư thế ngồi đúng?", options: ["Bạn A", "Bạn B", "Bạn C", "Cả bạn A và bạn B"], answer: 2 },
+            { id: 57, part: 2, q: "Trong các tên miền trang web sau đây, đuôi tên miền nào thường dành cho các cơ quan, tổ chức giáo dục tại Việt Nam?", options: [".com.vn", ".edu.vn", ".gov.vn", ".org"], answer: 1 },
+            { id: 58, part: 2, q: "Khi sử dụng phần mềm soạn thảo văn bản Word, nút dấu nhân màu đỏ (X) ở góc trên bên phải cửa sổ phần mềm có chức năng gì?", options: ["Thu nhỏ cửa sổ xuống thanh tác vụ", "Phóng to cửa sổ toàn màn hình", "Đóng cửa sổ phần mềm đang mở", "Lưu tệp văn bản vào máy tính"], answer: 2 },
+            { id: 59, part: 2, q: "Tại sao trước khi đi mua một món đồ mới, nhiều người thường truy cập Internet để tìm hiểu thông tin trước?", options: ["Để xem giá cả hợp lí, nơi bán uy tín và đánh giá của người đã sử dụng", "Để không phải trả tiền khi ra cửa hàng mua", "Vì cửa hàng bắt buộc khách phải tra cứu Internet mới bán hàng", "Để tải món đồ đó từ Internet về máy tính"], answer: 0 },
+            { id: 60, part: 2, q: "Trong tình huống: \"Đang làm bài tập trên máy tính, bỗng nhiên màn hình hiện lên một bảng thông báo lạ yêu cầu em nhập số điện thoại và địa chỉ nhà để nhận quà tặng\". Hành động nào dưới đây là an toàn nhất?", options: ["Nhập ngay thông tin của bố mẹ để nhận phần thưởng", "Nháy chuột vào đường link lạ trên thông báo để xem quà gì", "Không nhập bất kì thông tin cá nhân nào, đóng thông báo hoặc báo ngay cho thầy cô, bố mẹ", "Gửi thông báo đó cho tất cả các bạn trong lớp cùng làm theo"], answer: 2 },
+
+            // ================= PHẦN III: MỨC 3 - VẬN DỤNG (61-90) =================
+            { id: 61, part: 3, q: "Buổi trưa lúc 12 giờ, Minh đang mở quyển truyện cổ tích ra đọc thì mẹ nhắc: \"Con hãy ngủ trưa một lát để buổi chiều đi học tỉnh táo và khỏe khoắn hơn\". Nghe lời mẹ, Minh gấp truyện lại và đi ngủ. Vì sao quyết định thứ hai của Minh (đi ngủ) lại hợp lí hơn quyết định ban đầu (đọc truyện)?", options: ["Vì Minh đã nhận được thông tin bổ sung đáng tin cậy từ mẹ giúp bảo vệ sức khỏe cho buổi học chiều", "Vì quyển truyện cổ tích của Minh bị rách trang", "Vì thông tin ban đầu không có dạng âm thanh", "Vì đồng hồ báo thức của Minh bị hỏng"], answer: 0 },
+            { id: 62, part: 3, q: "Buổi sáng, Nam xem dự báo thời tiết thấy trời nắng ấm nên mặc áo cộc tay chuẩn bị đi học. Khi vừa bước ra cửa, Nam thấy gió thổi mạnh và trời bắt đầu đổ mưa rào. Vận dụng kiến thức về thông tin và quyết định, Nam nên làm gì?", options: ["Vẫn mặc áo cộc tay đi học như dự định ban đầu vì đã xem dự báo thời tiết", "Thay đổi quyết định: mặc thêm áo ấm và mang theo áo mưa khi đi học vì thông tin thực tế đã thay đổi", "Nghỉ học ở nhà vì thông tin dự báo không giống thực tế", "Chỉ mang theo mũ lưỡi trai để che mưa"], answer: 1 },
+            { id: 63, part: 3, q: "Máy tính để bàn nhà bạn Hùng đã lắp đủ màn hình, thân máy, bàn phím, chuột và hoạt động bình thường. Tuy nhiên, khi Hùng mở video bài hát thiếu nhi thì thấy hình ảnh chạy rất đẹp nhưng không nghe thấy tiếng. Hùng cần kiểm tra và thực hiện điều gì trước tiên?", options: ["Mua một màn hình máy tính mới lớn hơn", "Kiểm tra xem máy tính đã kết nối với loa hoặc tai nghe chưa và kiểm tra mức âm lượng trên máy", "Thay bàn phím mới có nhiều phím chức năng hơn", "Tắt máy tính bằng cách rút phích cắm điện"], answer: 1 },
+            { id: 64, part: 3, q: "Trong giờ thực hành Tin học, bạn Lan phát hiện dây chuột của máy tính mình ngồi bị tuột ra khỏi thân máy, đồng thời ổ cắm điện dưới gầm bàn hơi lỏng. Lan nên xử lí như thế nào?", options: ["Tự chui xuống gầm bàn cắm chặt lại ổ điện và dây chuột", "Giữ nguyên hiện trạng, ngồi im không làm bài thực hành", "Báo ngay cho thầy/cô giáo phụ trách phòng máy để thầy/cô kiểm tra và xử lí an toàn", "Rút dây chuột của máy bạn bên cạnh sang cắm vào máy mình"], answer: 2 },
+            { id: 65, part: 3, q: "Đang sử dụng máy tính trong phòng, Khoa ngửi thấy mùi khét bốc ra từ phía dây điện nối với ổ cắm. Cách xử lí nào sau đây thể hiện kĩ năng đảm bảo an toàn cao nhất?", options: ["Mở rộng cửa sổ cho bớt mùi khét rồi tiếp tục gõ văn bản", "Lấy khăn ướt phủ lên dây điện để dập mùi khét", "Lập tức tránh xa khu vực có mùi khét và chạy ra báo ngay cho người lớn biết", "Dùng kéo cắt đứt đoạn dây điện có mùi khét"], answer: 2 },
+            { id: 66, part: 3, q: "Khi thực hành gõ 10 ngón, bạn Mai đặt tay lên hàng phím cơ sở theo thứ tự từ trái sang phải như sau: ngón út trái ở phím A, ngón áp út ở S, ngón giữa ở D, ngón trỏ trái ở F; bên tay phải: ngón trỏ phải đặt ở phím H, ngón giữa ở J, ngón áp út ở K, ngón út phải ở L. Hỏi bạn Mai đặt sai từ ngón tay nào?", options: ["Đặt sai toàn bộ bàn tay trái", "Đặt sai từ ngón trỏ tay phải (đúng ra ngón trỏ phải phải đặt ở phím J, các ngón tiếp theo lần lượt ở K, L, ;)", "Đặt sai ngón cái ở phím cách", "Bạn Mai đã đặt đúng hoàn toàn cả hai bàn tay"], answer: 1 },
+            { id: 67, part: 3, q: "Để gõ chữ \"TIN\" bằng 10 ngón tay đúng quy tắc (giả sử đã bật chế độ viết hoa), các ngón tay nào sẽ lần lượt thực hiện thao tác gõ?", options: ["Ngón trỏ tay trái (gõ T) → Ngón giữa tay phải (gõ I) → Ngón trỏ tay phải (gõ N)", "Ngón giữa tay trái (gõ T) → Ngón trỏ tay trái (gõ I) → Ngón giữa tay phải (gõ N)", "Ngón trỏ tay phải (gõ T) → Ngón áp út tay phải (gõ I) → Ngón trỏ tay trái (gõ N)", "Ngón áp út tay trái (gõ T) → Ngón trỏ tay phải (gõ I) → Ngón cái (gõ N)"], answer: 0 },
+            { id: 68, part: 3, q: "Bạn An muốn luyện tập gõ các phím ở hàng phím trên (Q, W, E, R, T, Y, U, I, O, P) trong phần mềm Kiran's Typing Tutor. Em hãy sắp xếp các bước thực hiện đúng cho An: (1) Chọn mục Typing Practice; (2) Nháy đúp chuột vào biểu tượng phần mềm để khởi động và nhập tên vào User Name; (3) Nháy chuột vào mũi tên ở mục Course và chọn UpperKeys-Qwerty; (4) Đặt tay đúng vị trí xuất phát trên hàng phím cơ sở và bắt đầu gõ theo hướng dẫn.", options: ["1 → 2 → 3 → 4", "2 → 1 → 3 → 4", "2 → 3 → 1 → 4", "3 → 2 → 1 → 4"], answer: 1 },
+            { id: 69, part: 3, q: "Sau 2 lượt luyện gõ với phần mềm Kiran's Typing Tutor, kết quả của Bình như sau: Lượt 1: Độ chính xác (Accuracy) 85%, tốc độ (Word per Minute) 10 từ/phút; Lượt 2: Độ chính xác (Accuracy) 96%, tốc độ (Word per Minute) 14 từ/phút. Nhận xét nào sau đây đúng nhất về quá trình luyện tập của Bình?", options: ["Lượt 2 Bình gõ chậm hơn nhưng chính xác hơn lượt 1", "Lượt 2 Bình gõ vừa nhanh hơn vừa chính xác hơn lượt 1", "Lượt 1 Bình gõ tốt hơn lượt 2 về cả tốc độ lẫn độ chính xác", "Kết quả hai lượt của Bình không có sự thay đổi"], answer: 1 },
+            { id: 70, part: 3, q: "Khi đang thực hành gõ phím liên tục khoảng 30 phút, cổ tay của Hà bắt đầu hơi mỏi và mắt có cảm giác khô. Hà nên vận dụng kiến thức bảo vệ sức khỏe như thế nào?", options: ["Cố gắng gõ thêm 30 phút nữa cho xong hẳn bài rồi mới nghỉ", "Dừng gõ khoảng 10–15 giây hoặc vài phút, thực hiện động tác xoay nhẹ cổ tay, nhắm mắt thư giãn và nhìn ra xa", "Ghé sát mắt vào màn hình hơn để nhìn rõ chữ và gõ nhanh hơn", "Tắt hẳn màn hình nhưng tay vẫn tiếp tục gõ trên bàn phím"], answer: 1 },
+            { id: 71, part: 3, q: "Cô giáo yêu cầu học sinh soạn thảo một đoạn văn bản ngắn trong Word, sau đó lưu lại vào máy tính để tuần sau mở ra chỉnh sửa tiếp. Khi kết thúc tiết học, em cần thực hiện các thao tác nào theo đúng trình tự?", options: ["Nhấn nút công tắc thân máy → Rút nguồn điện", "Lưu bài làm → Nháy nút X đóng cửa sổ Word → Chọn Start → Power → Shut down", "Chọn Start → Shut down ngay lập tức mà không cần đóng Word", "Nháy nút phải chuột vào màn hình nền → Chọn Delete"], answer: 1 },
+            { id: 72, part: 3, q: "Trên màn hình nền có tệp bài tập tên là Ke hoach hoc tap.docx. Nếu muốn xem nhanh các lựa chọn lệnh như mở (Open), sao chép (Copy), xóa (Delete), đổi tên (Rename) đối với tệp này, em thực hiện thao tác chuột nào?", options: ["Di chuyển con trỏ chuột đến biểu tượng tệp rồi nháy nút phải chuột", "Nháy đúp chuột vào biểu tượng tệp", "Kéo thả biểu tượng tệp vào thùng rác Recycle Bin", "Cuộn nút cuộn của chuột lên xuống 2 lần"], answer: 0 },
+            { id: 73, part: 3, q: "Lớp của An chuẩn bị tổ chức lễ Kết nạp Đội viên vào tuần tới. An muốn biết cách thắt và tháo khăn quàng đỏ đúng nghi thức Đội nhưng trong máy tính ở nhà không có sẵn tài liệu này. Cách giải quyết nào nhanh và hiệu quả nhất?", options: ["Đợi đến tuần sau mới hỏi các anh chị lớp trên", "Xin phép bố mẹ cho truy cập Internet, mở trang tìm kiếm hoặc YouTube với từ khóa \"Cách quàng khăn đỏ đúng nghi thức Đội\" để xem hướng dẫn", "Mở phần mềm luyện gõ phím Kiran's Typing Tutor để tìm", "Tìm trong thùng rác Recycle Bin của máy tính"], answer: 1 },
+            { id: 74, part: 3, q: "Minh muốn tìm lại bài hát \"Em yêu trường em\" trên Internet để nghe vào ngày hôm sau. Cách làm nào giúp Minh truy xuất lại thông tin này nhanh nhất?", options: ["Mở trình duyệt web, nhập từ khóa \"Em yêu trường em\" vào ô tìm kiếm (hoặc lưu trang web yêu thích)", "Bật từng kênh ti vi lên để chờ xem khi nào phát bài hát đó", "Gõ toàn bộ lời bài hát vào phần mềm Word", "Tìm trong thư mục This PC của máy tính"], answer: 0 },
+            { id: 75, part: 3, q: "Khi tìm kiếm thông tin về loài thực vật sống dưới nước để làm bài tập môn Tự nhiên và Xã hội, Minh thấy một trang web có rất nhiều từ ngữ chuyên ngành khoa học khó hiểu. Minh nên làm gì?", options: ["Chép nguyên văn những từ ngữ khó hiểu đó vào vở bài tập", "Nhờ bố mẹ hoặc thầy cô hướng dẫn chọn một trang thông tin khác có nội dung phù hợp với lứa tuổi học sinh lớp 3", "Tắt máy tính và bỏ không làm bài tập nữa", "Truy cập vào các trang trò chơi điện tử để giải trí"], answer: 1 },
+            { id: 76, part: 3, q: "Để tìm nhanh thẻ hình Con Voi trong số 8 thẻ con vật (Cá mập, Tôm, Mèo, Ngựa, Chó, Cá hề, Voi, Sư tử), cách phân loại 2 tầng (Tầng 1: Sống trên cạn / Sống dưới nước → Tầng 2 trong nhóm trên cạn: Sống trong rừng / Nuôi trong gia đình) giúp tìm nhanh hơn cách chỉ phân loại 1 tầng vì sao?", options: ["Vì cách phân loại 2 tầng chia nhỏ nhóm đối tượng hơn (nhóm Sống trong rừng chỉ còn 2 thẻ là Voi và Sư tử), giúp thu hẹp phạm vi tìm kiếm", "Vì cách phân loại 2 tầng làm biến mất các thẻ con vật khác", "Vì cách phân loại 1 tầng không thể tìm thấy thẻ Con Voi", "Vì thẻ Con Voi có kích thước lớn nhất nên luôn nằm trên cùng"], answer: 0 },
+            { id: 77, part: 3, q: "Cho dãy 20 thẻ số từ 1 đến 20. Bạn An đố Minh chia 20 thẻ số này thành 2 nhóm, mỗi nhóm có đúng 10 thẻ số sao cho các số trong cùng một nhóm có một điểm chung rõ ràng. Cách chia nào dưới đây không thỏa mãn yêu cầu của An?", options: ["Nhóm 1: Các số chẵn (2, 4, 6, ..., 20); Nhóm 2: Các số lẻ (1, 3, 5, ..., 19)", "Nhóm 1: Các số từ 1 đến 10; Nhóm 2: Các số từ 11 đến 20", "Nhóm 1: Các số có 1 chữ số (1 đến 9); Nhóm 2: Các số có 2 chữ số (10 đến 20)", "Nhóm 1: Các số chia hết cho 2; Nhóm 2: Các số không chia hết cho 2"], answer: 2 },
+            { id: 78, part: 3, q: "Trên máy tính của Lan có ổ đĩa D: chứa thư mục gốc mang tên LOP 3A. Bên trong thư mục LOP 3A có 3 thư mục con là Hinh anh, Van ban và Am nhac. Lan vừa vẽ xong một bức tranh bằng phần mềm Paint. Lan nên lưu tệp tranh đó vào đâu để tổ chức dữ liệu khoa học và dễ tìm lại nhất?", options: ["Lưu trực tiếp ngoài màn hình nền", "Lưu vào thư mục Hinh anh nằm trong thư mục LOP 3A ở ổ đĩa D:", "Lưu vào thư mục Am nhac nằm trong thư mục LOP 3A", "Lưu vào thùng rác Recycle Bin"], answer: 1 },
+            { id: 79, part: 3, q: "Tiếp nối tình huống ở Câu 78, hôm sau Lan muốn mở lại bức tranh đã vẽ để khoe với bạn. Đường dẫn truy xuất đúng mà Lan cần mở theo thứ tự là gì?", options: ["This PC → Ổ đĩa D: → LOP 3A → Hinh anh → Mở tệp tranh", "This PC → Ổ đĩa C: → Van ban → Mở tệp tranh", "Recycle Bin → LOP 3A → Hinh anh → Mở tệp tranh", "Google Chrome → D: → Hinh anh → Mở tệp tranh"], answer: 0 },
+            { id: 80, part: 3, q: "Tại sao việc tổ chức các tệp tin vào các thư mục theo từng chủ đề trên máy tính lại giống với việc sắp xếp sách vở lên giá sách có phân ngăn?", options: ["Vì đều giúp phân loại đối tượng có cùng đặc điểm vào một vị trí cố định, tránh thất lạc và truy xuất nhanh khi cần", "Vì giá sách và máy tính đều làm bằng gỗ và nhựa", "Vì mỗi ngăn sách chỉ chứa được đúng 1 quyển vở giống như thư mục chỉ chứa được 1 tệp", "Vì cả hai đều không thể thay đổi vị trí sau khi đã sắp xếp"], answer: 0 },
+            { id: 81, part: 3, q: "Trong các thiết bị sau: (1) Màn hình, (2) Nồi cơm điện, (3) Chuột máy tính, (4) Máy sấy tóc, (5) Thân máy, (6) Tủ lạnh, (7) Bàn phím, (8) Quạt điện. Nếu sắp xếp thành 2 nhóm hợp lí, cách phân nhóm nào sau đây là đúng?", options: ["Nhóm 1 (Bộ phận cơ bản của máy tính): 1, 3, 5, 7; Nhóm 2 (Thiết bị điện gia dụng): 2, 4, 6, 8", "Nhóm 1 (Bộ phận cơ bản của máy tính): 1, 2, 3, 4; Nhóm 2 (Thiết bị điện gia dụng): 5, 6, 7, 8", "Nhóm 1 (Thiết bị có màn hình): 1, 5, 6; Nhóm 2 (Thiết bị không có màn hình): 2, 3, 4, 7, 8", "Nhóm 1 (Thiết bị dùng pin): 3, 4, 8; Nhóm 2 (Thiết bị cắm điện): 1, 2, 5, 6, 7"], answer: 0 },
+            { id: 82, part: 3, q: "Bạn Nam có các tệp tin sau trên máy tính: Bai hat lop em.mp3, Anh chup dai hoi.jpg, Bai tap Toan.docx, Thoi khoa bieu.pdf, Video mua hat.mp4. Nếu tạo 3 thư mục là Hinh anh - Video, Tai lieu hoc tap và Am thanh, tệp Bai tap Toan.docx và Thoi khoa bieu.pdf nên được chuyển vào thư mục nào?", options: ["Hinh anh – Video", "Tai lieu hoc tap", "Am thanh", "Để cả 3 thư mục"], answer: 1 },
+            { id: 83, part: 3, q: "Khi sử dụng điện thoại thông minh của bố mẹ để học trực tuyến, thấy biểu tượng pin báo màu đỏ (sắp hết pin), hành động nào sau đây là đúng quy tắc an toàn?", options: ["Cắm bộ sạc vào ổ điện rồi tiếp tục cầm điện thoại vừa sạc vừa học bài", "Dừng sử dụng, nhờ bố mẹ cắm sạc đầy pin rồi mới tiếp tục sử dụng", "Vừa cắm sạc vừa chơi trò chơi điện tử để chờ pin đầy", "Dùng vật kim loại chọc vào lỗ sạc để kiểm tra điện"], answer: 1 },
+            { id: 84, part: 3, q: "Trong một cửa hàng tạp hóa, chủ cửa hàng xếp bánh kẹo ở một kệ riêng, trái cây ở một kệ riêng và nước giải khát ở một kệ riêng. Khi mẹ nhờ em vào mua một hộp sữa tươi và một nải chuối, em sẽ tìm ở những khu vực nào?", options: ["Tìm cả hai thứ ở kệ bánh kẹo", "Tìm sữa tươi ở kệ nước giải khát (đồ uống) và tìm chuối ở kệ trái cây (hoa quả)", "Tìm sữa tươi ở kệ trái cây và chuối ở kệ bánh kẹo", "Tìm ngẫu nhiên ở tất cả các kệ từ đầu đến cuối cửa hàng"], answer: 1 },
+            { id: 85, part: 3, q: "Khi quan sát trên thanh địa chỉ của trình duyệt web, em thấy địa chỉ trang web của Hội thi Tin học trẻ Toàn quốc là tinhoctre.vn và Cổng tra cứu tên miền Quốc gia là tracuutenmien.gov.vn. Điểm giống nhau của hai tên miền này là gì?", options: ["Đều thuộc quyền quản lí của nước Mỹ (.us)", "Đều có đuôi .vn biểu thị tên miền quốc gia của Việt Nam", "Đều là trang web bán hàng thương mại điện tử", "Đều có tên miền giống hệt nhau từng chữ cái"], answer: 1 },
+            { id: 86, part: 3, q: "Em cần gõ phím Dấu cách (Spacebar) để tách giữa hai từ khi soạn thảo văn bản. Ngón tay nào được quy định phụ trách gõ phím này?", options: ["Ngón trỏ tay trái hoặc ngón trỏ tay phải", "Ngón út tay trái hoặc ngón út tay phải", "Ngón cái (một trong hai ngón cái đặt trên phím dấu cách)", "Ngón giữa tay phải"], answer: 2 },
+            { id: 87, part: 3, q: "Bạn Tú nhận thấy góc học tập ở nhà rất bừa bộn: sách giáo khoa, truyện tranh, bút màu, thước kẻ và vở nháp để lẫn lộn vào nhau nên mỗi lần tìm thước kẻ mất rất nhiều thời gian. Tú nên áp dụng bài học Tin học nào để khắc phục tình trạng này?", options: ["Phân loại đồ dùng theo từng nhóm (sách giáo khoa, truyện, vở viết, hộp đựng đồ dùng học tập) và xếp vào từng ngăn riêng biệt", "Bỏ tất cả đồ dùng vào một chiếc thùng giấy thật to", "Chỉ giữ lại thước kẻ trên bàn, cất hết sách vở đi", "Mỗi lần cần tìm thước kẻ thì đổ hết đồ trên bàn xuống sàn nhà"], answer: 0 },
+            { id: 88, part: 3, q: "Trên bàn phím máy tính, nếu không may phím chữ E bị liệt (không gõ được), em có thể khắc phục tạm thời bằng cách nào khi đang dùng máy tính bảng hoặc điện thoại thông minh?", options: ["Mở bàn phím ảo trên màn hình cảm ứng và chạm vào chữ E", "Gõ phím số 3 thay cho chữ E", "Nháy đúp chuột vào màn hình nền", "Khởi động lại thiết bị nhiều lần"], answer: 0 },
+            { id: 89, part: 3, q: "Trong các tình huống sau, tình huống nào thể hiện vai trò xử lí thông tin của bộ não con người?", options: ["Đôi mắt nhìn thấy đèn tín hiệu giao thông chuyển sang màu đỏ", "Đôi tai nghe thấy tiếng còi xe cứu thương phía sau", "Sau khi thấy đèn đỏ, người lái xe suy nghĩ và điều khiển tay phanh cho xe dừng lại trước vạch kẻ đường", "Chiếc ti vi hiển thị hình ảnh trận đấu bóng đá"], answer: 2 },
+            { id: 90, part: 3, q: "Sau khi hoàn thành bài kiểm tra trắc nghiệm trên máy tính, màn hình hiển thị dòng chữ: \"Chúc mừng em đã đạt 10 điểm!\" kèm theo tiếng vỗ tay chúc mừng phát ra từ loa. Máy tính đã cung cấp thông tin cho em dưới những dạng nào?", options: ["Chỉ có dạng chữ", "Dạng chữ và dạng âm thanh", "Dạng hình ảnh và dạng âm thanh", "Chỉ có dạng âm thanh"], answer: 1 }
+        ];
+
+        const STORAGE_KEY = 'tinhoc3_kntt_quiz_state_v1';
+        const LETTERS = ['A', 'B', 'C', 'D'];
+
+        // State ứng dụng
+        let state = {
+            // items: [{ id, part, q, options: [{ text, isCorrect }] }]
+            items: [],
+            // answers: { [questionId]: selectedOptionIndexInShuffledArray }
+            answers: {},
+            submitted: false,
+            filter: 'all'
+        };
+
+        /**
+         * Thuật toán xáo trộn mảng Fisher-Yates
+         */
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        /**
+         * Kiểm tra xem một đáp án có phải là đáp án tổng hợp cần giữ cố định ở cuối không
+         * Ví dụ: "Cả A, B và C đều đúng", "Cả bạn A và bạn B", "Để cả 3 thư mục"
+         */
+        function isPinnedOption(text) {
+            const lower = text.toLowerCase();
+            return (
+                lower.includes('cả a, b và c') ||
+                lower.includes('cả bạn a và bạn b') ||
+                lower.includes('tất cả đều đúng') ||
+                lower.includes('tất cả các đáp án') ||
+                lower.includes('cả a và b') ||
+                lower.includes('đều đúng')
+            );
+        }
+
+        /**
+         * Tạo một đề thi mới đã đảo thứ tự câu hỏi và đảo thứ tự đáp án
+         */
+        function generateNewShuffledQuiz() {
+            const shuffledQuestions = shuffleArray(ORIGINAL_QUESTIONS);
+            return shuffledQuestions.map(qObj => {
+                // Gắn nhãn isCorrect cho từng đáp án trước khi đảo
+                const mappedOpts = qObj.options.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === qObj.answer
+                }));
+
+                // Tách các đáp án có thể đảo và các đáp án cố định ở cuối
+                const normalOpts = [];
+                const pinnedOpts = [];
+                mappedOpts.forEach(opt => {
+                    if (isPinnedOption(opt.text)) {
+                        pinnedOpts.push(opt);
+                    } else {
+                        normalOpts.push(opt);
+                    }
+                });
+
+                const finalOpts = [...shuffleArray(normalOpts), ...pinnedOpts];
+
+                return {
+                    id: qObj.id,
+                    part: qObj.part,
+                    q: qObj.q,
+                    options: finalOpts
+                };
+            });
+        }
+
+        /**
+         * Lưu state vào localStorage
+         */
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Không thể lưu vào localStorage:', e);
+            }
+        }
+
+        /**
+         * Đọc state từ localStorage
+         */
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.items) && parsed.items.length === ORIGINAL_QUESTIONS.length) {
+                        state = parsed;
+                        return true;
+                    }
+                }
+            } catch (e) {
+                console.warn('Lỗi đọc localStorage:', e);
+            }
+            return false;
+        }
+
+        /**
+         * Khởi tạo ứng dụng
+         */
+        function initApp() {
+            const loaded = loadState();
+            if (!loaded) {
+                state.items = generateNewShuffledQuiz();
+                state.answers = {};
+                state.submitted = false;
+                state.filter = 'all';
+                saveState();
+            }
+            updateFilterButtonsUI();
+            renderQuestions();
+            updateHeaderStats();
+            if (state.submitted) {
+                showResultBanner();
+            }
+        }
+
+        /**
+         * Trả về tên phần tiếng Việt
+         */
+        function getPartLabel(part) {
+            if (part === 1) return 'Phần I: Nhận biết';
+            if (part === 2) return 'Phần II: Thông hiểu';
+            return 'Phần III: Vận dụng';
+        }
+
+        /**
+         * Trả về style badge theo phần
+         */
+        function getPartBadgeClass(part) {
+            if (part === 1) return 'bg-sky-100 text-sky-700 border-sky-200';
+            if (part === 2) return 'bg-indigo-100 text-indigo-700 border-indigo-200';
+            return 'bg-purple-100 text-purple-700 border-purple-200';
+        }
+
+        /**
+         * Đặt bộ lọc phần
+         */
+        function setFilter(filterValue) {
+            state.filter = filterValue;
+            saveState();
+            updateFilterButtonsUI();
+            renderQuestions();
+        }
+
+        function updateFilterButtonsUI() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-filter') === state.filter;
+                if (isActive) {
+                    btn.className = 'filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer bg-sky-600 text-white border-sky-600 shadow-sm';
+                } else {
+                    btn.className = 'filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:border-sky-300';
+                }
+            });
+        }
+
+        /**
+         * Render toàn bộ danh sách câu hỏi theo bộ lọc hiện tại
+         */
+        function renderQuestions() {
+            const container = document.getElementById('questions-list');
+            container.innerHTML = '';
+
+            const filteredItems = state.items
+                .map((item, globalIdx) => ({ ...item, displayNumber: globalIdx + 1 }))
+                .filter(item => state.filter === 'all' || String(item.part) === state.filter);
+
+            filteredItems.forEach(item => {
+                const selectedIdx = state.answers[item.id];
+                const isAnswered = selectedIdx !== undefined;
+                const isCorrect = isAnswered && item.options[selectedIdx] && item.options[selectedIdx].isCorrect;
+                const correctOpt = item.options.find(o => o.isCorrect);
+
+                // Xác định màu viền / nền của thẻ câu hỏi
+                let cardClasses = 'bg-white border-slate-200';
+                let statusBadge = '';
+
+                if (state.submitted) {
+                    if (!isAnswered) {
+                        cardClasses = 'bg-amber-50/60 border-amber-400';
+                        statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300">Chưa làm</span>`;
+                    } else if (isCorrect) {
+                        cardClasses = 'bg-emerald-50/70 border-emerald-500';
+                        statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">✓ Đúng</span>`;
+                    } else {
+                        cardClasses = 'bg-rose-50/70 border-rose-500';
+                        statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300">✗ Sai</span>`;
+                    }
+                } else if (isAnswered) {
+                    cardClasses = 'bg-white border-sky-400';
+                }
+
+                const card = document.createElement('article');
+                card.id = `question-card-${item.id}`;
+                card.className = `question-card rounded-2xl border-2 p-4 sm:p-5 shadow-sm ${cardClasses}`;
+
+                // Tạo HTML cho các đáp án
+                const optionsHtml = item.options.map((opt, optIdx) => {
+                    const isSelected = selectedIdx === optIdx;
+                    let optClass = 'bg-slate-50 hover:bg-sky-50 border-slate-200 text-slate-700';
+                    let letterClass = 'bg-white text-slate-600 border-slate-300';
+
+                    if (!state.submitted) {
+                        if (isSelected) {
+                            optClass = 'bg-sky-100 border-sky-500 text-sky-950 font-bold';
+                            letterClass = 'bg-sky-600 text-white border-sky-600';
+                        }
+                    } else {
+                        // Sau khi nộp bài
+                        if (isSelected && opt.isCorrect) {
+                            optClass = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-bold';
+                            letterClass = 'bg-emerald-600 text-white border-emerald-600';
+                        } else if (isSelected && !opt.isCorrect) {
+                            optClass = 'bg-rose-100 border-rose-500 text-rose-950 font-bold';
+                            letterClass = 'bg-rose-600 text-white border-rose-600';
+                        } else if (opt.isCorrect) {
+                            optClass = 'bg-emerald-50 border-emerald-300 text-emerald-900 font-semibold';
+                            letterClass = 'bg-emerald-500 text-white border-emerald-500';
+                        } else {
+                            optClass = 'bg-white/60 border-slate-200 text-slate-500';
+                            letterClass = 'bg-slate-100 text-slate-400 border-slate-200';
+                        }
+                    }
+
+                    const disabledAttr = state.submitted ? 'disabled' : '';
+                    return `
+                        <button type="button" ${disabledAttr}
+                            onclick="selectOption(${item.id}, ${optIdx})"
+                            class="option-btn w-full text-left flex items-start gap-3 p-3 rounded-xl border-2 ${optClass} ${state.submitted ? 'cursor-default' : 'cursor-pointer'}">
+                            <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-sm font-extrabold flex-shrink-0 mt-0.5 ${letterClass}">
+                                ${LETTERS[optIdx]}
+                            </span>
+                            <span class="text-sm sm:text-base leading-snug pt-0.5">${escapeHtml(opt.text)}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                // Nếu làm sai hoặc chưa làm sau khi nộp -> chỉ hiện "Đáp án đúng là: [nội dung]"
+                let correctionHtml = '';
+                if (state.submitted && !isCorrect && correctOpt) {
+                    correctionHtml = `
+                        <div class="mt-3 pt-3 border-t border-slate-200/80 text-sm sm:text-base font-extrabold text-emerald-700">
+                            Đáp án đúng là: <span class="text-emerald-800">${escapeHtml(correctOpt.text)}</span>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm sm:text-base font-extrabold text-sky-700">Câu ${item.displayNumber}:</span>
+                            <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold border ${getPartBadgeClass(item.part)}">${getPartLabel(item.part)}</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-3.5 leading-snug">
+                        ${escapeHtml(item.q)}
+                    </h3>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        ${optionsHtml}
+                    </div>
+                    ${correctionHtml}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        /**
+         * Xử lý khi học sinh chọn 1 đáp án
+         */
+        function selectOption(questionId, optIdx) {
+            if (state.submitted) return;
+            state.answers[questionId] = optIdx;
+            saveState();
+            updateHeaderStats();
+
+            // Cập nhật nhanh lại card vừa chọn mà không phải render lại cả 90 câu
+            const itemIndex = state.items.findIndex(x => x.id === questionId);
+            if (itemIndex !== -1) {
+                const oldCard = document.getElementById(`question-card-${questionId}`);
+                if (oldCard) {
+                    const item = state.items[itemIndex];
+                    const displayNumber = itemIndex + 1;
+                    oldCard.className = 'question-card rounded-2xl border-2 p-4 sm:p-5 shadow-sm bg-white border-sky-400';
+                    const buttons = oldCard.querySelectorAll('button.option-btn');
+                    buttons.forEach((btn, idx) => {
+                        const badge = btn.querySelector('span:first-child');
+                        if (idx === optIdx) {
+                            btn.className = 'option-btn w-full text-left flex items-start gap-3 p-3 rounded-xl border-2 bg-sky-100 border-sky-500 text-sky-950 font-bold cursor-pointer';
+                            badge.className = 'w-7 h-7 rounded-lg border flex items-center justify-center text-sm font-extrabold flex-shrink-0 mt-0.5 bg-sky-600 text-white border-sky-600';
+                        } else {
+                            btn.className = 'option-btn w-full text-left flex items-start gap-3 p-3 rounded-xl border-2 bg-slate-50 hover:bg-sky-50 border-slate-200 text-slate-700 cursor-pointer';
+                            badge.className = 'w-7 h-7 rounded-lg border flex items-center justify-center text-sm font-extrabold flex-shrink-0 mt-0.5 bg-white text-slate-600 border-slate-300';
+                        }
+                    });
+                }
+            }
+        }
+
+        /**
+         * Cập nhật thống kê trên thanh header và thanh tiến độ
+         */
+        function updateHeaderStats() {
+            const total = state.items.length;
+            const answeredCount = Object.keys(state.answers).length;
+            const percent = Math.round((answeredCount / total) * 100);
+
+            document.getElementById('header-progress').textContent = `Đã làm: ${answeredCount}/${total}`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            const hCorrect = document.getElementById('header-correct');
+            const hWrong = document.getElementById('header-wrong');
+            const hUnans = document.getElementById('header-unanswered');
+            const submitBtn = document.getElementById('btn-submit');
+            const submitStatus = document.getElementById('submit-status-text');
+
+            if (state.submitted) {
+                const { correct, wrong, unanswered } = calculateScore();
+                hCorrect.textContent = `Đúng: ${correct}`;
+                hWrong.textContent = `Sai: ${wrong}`;
+                hUnans.textContent = `Chưa làm: ${unanswered}`;
+                hCorrect.classList.remove('hidden');
+                hWrong.classList.remove('hidden');
+                hUnans.classList.remove('hidden');
+
+                submitBtn.disabled = true;
+                submitBtn.className = 'w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-slate-300 text-slate-600 font-extrabold text-base sm:text-lg cursor-not-allowed';
+                submitBtn.textContent = '✓ Đã nộp bài';
+                submitStatus.textContent = 'Em có thể xem lại kết quả từng câu ở trên hoặc bấm "Làm lại" ở đầu trang để luyện đề mới!';
+            } else {
+                hCorrect.classList.add('hidden');
+                hWrong.classList.add('hidden');
+                hUnans.classList.add('hidden');
+
+                submitBtn.disabled = false;
+                submitBtn.className = 'w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-200 transition transform hover:-translate-y-0.5 cursor-pointer';
+                submitBtn.textContent = '📝 Nộp bài & Chấm điểm';
+                submitStatus.textContent = answeredCount === total
+                    ? 'Tuyệt vời! Em đã làm xong cả 90 câu. Hãy bấm nộp bài để xem điểm nhé!'
+                    : `Em đã làm ${answeredCount}/${total} câu. Hãy kiểm tra lại trước khi nộp bài nhé!`;
+            }
+        }
+
+        /**
+         * Tính toán số câu đúng, sai, chưa làm và điểm /10
+         */
+        function calculateScore() {
+            let correct = 0;
+            let wrong = 0;
+            let unanswered = 0;
+
+            state.items.forEach(item => {
+                const selectedIdx = state.answers[item.id];
+                if (selectedIdx === undefined) {
+                    unanswered++;
+                } else if (item.options[selectedIdx] && item.options[selectedIdx].isCorrect) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            const score = ((correct / state.items.length) * 10).toFixed(2).replace(/\.00$/, '');
+            return { correct, wrong, unanswered, score };
+        }
+
+        /**
+         * Hiển thị bảng kết quả tổng quan sau khi nộp bài
+         */
+        function showResultBanner() {
+            const { correct, wrong, unanswered, score } = calculateScore();
+            const banner = document.getElementById('result-banner');
+            banner.classList.remove('hidden');
+
+            document.getElementById('result-score').textContent = `${score}/10`;
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrong;
+            document.getElementById('stat-unanswered').textContent = unanswered;
+
+            const numericScore = parseFloat(score);
+            let msg = 'Em cố gắng ôn tập thêm và làm lại để đạt điểm cao hơn nhé!';
+            if (numericScore >= 9) msg = 'Xuất sắc! Em nắm kiến thức Tin học lớp 3 rất vững!';
+            else if (numericScore >= 7) msg = 'Làm tốt lắm! Hãy xem lại những câu sai để lần sau đạt 10 điểm nhé!';
+            else if (numericScore >= 5) msg = 'Khá tốt! Em hãy đọc kĩ lại các câu làm sai bên dưới nhé!';
+            document.getElementById('result-message').textContent = msg;
+        }
+
+        /**
+         * Lấy danh sách các câu chưa làm kèm số thứ tự hiển thị hiện tại
+         */
+        function getUnansweredList() {
+            const list = [];
+            state.items.forEach((item, idx) => {
+                if (state.answers[item.id] === undefined) {
+                    list.push({ id: item.id, displayNumber: idx + 1 });
+                }
+            });
+            return list;
+        }
+
+        /**
+         * Khi bấm nút "Nộp bài & Chấm điểm"
+         */
+        function handleSubmitClick() {
+            if (state.submitted) return;
+            const unansweredList = getUnansweredList();
+            if (unansweredList.length > 0) {
+                document.getElementById('modal-unanswered-count').textContent = unansweredList.length;
+                const listEl = document.getElementById('modal-unanswered-list');
+                listEl.innerHTML = unansweredList.map(u =>
+                    `<button type="button" onclick="jumpToQuestion(${u.id})" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-200 cursor-pointer transition">Câu ${u.displayNumber}</button>`
+                ).join('');
+                openModal('unanswered-modal');
+            } else {
+                finalizeSubmit();
+            }
+        }
+
+        /**
+         * Chấp nhận nộp bài ngay cả khi còn câu chưa làm
+         */
+        function confirmForceSubmit() {
+            closeModal('unanswered-modal');
+            finalizeSubmit();
+        }
+
+        /**
+         * Thực hiện chấm điểm & hiển thị kết quả
+         */
+        function finalizeSubmit() {
+            state.submitted = true;
+            state.filter = 'all';
+            saveState();
+            updateFilterButtonsUI();
+            renderQuestions();
+            updateHeaderStats();
+            showResultBanner();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Cuộn tới câu chưa làm đầu tiên
+         */
+        function scrollToFirstUnanswered() {
+            const list = getUnansweredList();
+            closeModal('unanswered-modal');
+            if (list.length > 0) {
+                jumpToQuestion(list[0].id);
+            }
+        }
+
+        /**
+         * Nhảy tới một câu hỏi cụ thể (tự chuyển về bộ lọc 'all' nếu cần)
+         */
+        function jumpToQuestion(questionId) {
+            closeModal('unanswered-modal');
+            if (state.filter !== 'all') {
+                state.filter = 'all';
+                updateFilterButtonsUI();
+                renderQuestions();
+            }
+            setTimeout(() => {
+                const el = document.getElementById(`question-card-${questionId}`);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    el.classList.add('ring-4', 'ring-amber-300');
+                    setTimeout(() => el.classList.remove('ring-4', 'ring-amber-300'), 1800);
+                }
+            }, 60);
+        }
+
+        /**
+         * Mở modal xác nhận làm lại
+         */
+        function openResetModal() {
+            openModal('reset-modal');
+        }
+
+        /**
+         * Thực hiện làm lại từ đầu (đảo lại câu hỏi và đáp án)
+         */
+        function confirmReset() {
+            closeModal('reset-modal');
+            state.items = generateNewShuffledQuiz();
+            state.answers = {};
+            state.submitted = false;
+            state.filter = 'all';
+            saveState();
+
+            document.getElementById('result-banner').classList.add('hidden');
+            updateFilterButtonsUI();
+            renderQuestions();
+            updateHeaderStats();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Helpers Modal
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        // Escape HTML để đảm bảo an toàn khi hiển thị text
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Khởi chạy khi trang tải xong
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
